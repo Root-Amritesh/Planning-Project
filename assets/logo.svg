@@ -1,67 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Xin">
   <defs>
-    <linearGradient id="xg" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7DF9FF"/>
-      <stop offset="0.45" stop-color="#22D3EE"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
+    <!-- brushed-steel: neutral grey only, no hue -->
+    <linearGradient id="steel" x1="0" y1="40" x2="0" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F6F8"/>
+      <stop offset="1" stop-color="#C7CDD4"/>
     </linearGradient>
-    <linearGradient id="xg2" x1="80" y1="80" x2="176" y2="176" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#67E8F9"/>
-      <stop offset="1" stop-color="#A78BFA"/>
-    </linearGradient>
-    <radialGradient id="core" cx="50%" cy="40%" r="65%">
-      <stop offset="0" stop-color="#F0FDFF"/>
-      <stop offset="0.4" stop-color="#67E8F9"/>
-      <stop offset="1" stop-color="#0891B2"/>
-    </radialGradient>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="4.5" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
+    <!-- the aperture: a vertical lens cut through the core of the X -->
+    <mask id="eye">
+      <rect width="256" height="256" fill="#FFFFFF"/>
+      <path d="M128 64 Q154 128 128 192 Q102 128 128 64 Z" fill="#000000"/>
+    </mask>
   </defs>
 
-  <!-- hex plate -->
-  <polygon points="246,128 187,230.2 69,230.2 10,128 69,25.8 187,25.8" fill="#04070E"/>
-  <ellipse cx="128" cy="128" rx="95" ry="95" fill="#22D3EE" opacity="0.13" filter="url(#soft)"/>
-  <polygon points="246,128 187,230.2 69,230.2 10,128 69,25.8 187,25.8" fill="none" stroke="url(#xg)" stroke-width="4"/>
-  <polygon points="232,128 180,217.9 76,217.9 24,128 76,38.1 180,38.1" fill="none" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- plate: stamped metal tag -->
+  <rect x="1" y="1" width="254" height="254" rx="4" fill="#0A0C10"/>
+  <rect x="1" y="1" width="254" height="254" rx="4" fill="none" stroke="#232830" stroke-width="1.5"/>
 
-  <!-- X blades: sharp, angular, no round caps -->
-  <g filter="url(#glow)">
-    <polygon points="64.1,64.1 83.2,64.8 191.2,172.8 191.9,191.9 172.8,191.2 64.8,83.2" fill="url(#xg)"/>
-    <polygon points="191.9,64.1 172.8,64.8 64.8,172.8 64.1,191.9 83.2,191.2 191.2,83.2" fill="url(#xg)"/>
+  <!-- X: two precise strokes, mitred flat, single piece -->
+  <g mask="url(#eye)" stroke="url(#steel)" stroke-width="30" stroke-linecap="butt" fill="none">
+    <line x1="54" y1="54" x2="202" y2="202"/>
+    <line x1="202" y1="54" x2="54" y2="202"/>
   </g>
 
-  <!-- aperture core -->
-  <circle cx="128" cy="128" r="46" fill="#04070E"/>
-  <polygon points="166,128 147,160.9 109,160.9 90,128 109,95.1 147,95.1" fill="none" stroke="url(#xg2)" stroke-width="5"/>
-
-  <!-- reticle ticks in the blade gaps -->
-  <g stroke="url(#xg2)" stroke-width="4" stroke-linecap="butt">
-    <line x1="128" y1="64" x2="128" y2="76"/>
-    <line x1="128" y1="180" x2="128" y2="192"/>
-    <line x1="64" y1="128" x2="76" y2="128"/>
-    <line x1="180" y1="128" x2="192" y2="128"/>
-  </g>
-
-  <!-- sentinel slit pupil -->
-  <ellipse cx="128" cy="128" rx="7" ry="20" fill="url(#core)" filter="url(#glow)"/>
-  <circle cx="133" cy="118" r="2.6" fill="#F0FDFF" opacity="0.95"/>
-
-  <!-- bolted joints -->
-  <g fill="#04070E" stroke="url(#xg)" stroke-width="2.5">
-    <circle cx="246" cy="128" r="4.5"/>
-    <circle cx="187" cy="230.2" r="4.5"/>
-    <circle cx="69" cy="230.2" r="4.5"/>
-    <circle cx="10" cy="128" r="4.5"/>
-    <circle cx="69" cy="25.8" r="4.5"/>
-    <circle cx="187" cy="25.8" r="4.5"/>
-  </g>
+  <!-- iris: the only color in the mark -->
+  <rect x="125" y="104" width="6" height="48" fill="#6EB8DC"/>
 </svg>
