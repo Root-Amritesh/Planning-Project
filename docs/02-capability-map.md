@@ -192,3 +192,68 @@ INCIDENT REPORT
 Continuously probes ARGUS itself: prompt injection resistance, tool-abuse resistance, scope
 escape attempts, hallucination audits, jailbreak suites.
 Detail → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-red-team.md)
+
+---
+
+## C9 · Computer Vision (cross-cutting, first-class)
+
+Vision as a **sense**, not a feature. Full specification → [14 · Computer Vision](14-computer-vision.md)
+
+| Module group | What it enables |
+|---|---|
+| **V1 Image OSINT** | Face/EXIF/hash/reverse-image pivoting (powers C2-B) |
+| **V2 Document & diagram** | OCR, key-value extraction, whiteboard → IaC, diagram → machine graph |
+| **V3 Screen & UI** | Operates GUI tools the way a human does — EDR consoles, event viewers, VDI sessions (major IR unlock) |
+| **V4 Video & surveillance** | Object tracking, event detection, video↔telemetry timeline correlation (scope-gated) |
+| **V5 Facility assessment** | Site imagery → layout, blind spots, access paths, 3D reconstruction |
+| **V6 Report visuals** | Charts, diagrams, attack-path animations, evidence exhibits |
+| **V7 Self-QA** | Vision reviews ARGUS's own reports and console for defects |
+
+**Latency:** single-image comprehension <3s; vision features fold into parent capability budgets.
+**Guardrails:** biometric/face matching opt-in + jurisdiction-gated; surveillance requires
+explicit engagement scope covering the systems involved.
+
+---
+
+## C10 · Simulation Engine (cross-cutting)
+
+Full specification → [13 · Simulation & 3D Engine](13-simulation-engine.md)
+
+| Mode | Purpose | Latency |
+|---|---|---|
+| **S1 What-if prediction** | Estimate outcome of an action *before* executing it | seconds |
+| **S2 Cyber range** | Reproducible practice worlds with ground truth — powers RL training | minutes–hours |
+| **S3 Digital twin** | Faithful model of a client's environment for safe rehearsal | hours–days |
+| **S4 3D immersive** | Real-time explorable 3D: network zones, attack paths, blast radius, facilities, time-scrubbed incident replay | interactive |
+
+---
+
+## C11 · Self-Teaching Engine (cross-cutting)
+
+Full specification → [12 · Self-Teaching Engine](12-self-learning-flywheel.md)
+
+| Stage | Function |
+|---|---|
+| **Acquire** | Continuous ingestion from **surface, deep, and dark web** (passive, provenance-tagged, malware-sandboxed) |
+| **Distill** | Raw data → entities → knowledge graph → lessons → candidate training examples |
+| **Self-generate** | Synthesize scenarios, trajectories, adversarial variants, QA — teaching material made by itself |
+| **Practice** | Drill in simulation (C10), especially **weakness-driven**: it finds its own gaps and trains them |
+| **Evaluate** | Held-out suites + safety suites + human audit |
+| **Promote** | **Human-gated release.** Weights never update in production. |
+
+> **The line that makes this defensible:** autonomy in *learning*, human authority in
+> *deployment*. See [12 §12.7](12-self-learning-flywheel.md).
+
+---
+
+## Capability × layer quick map
+
+| Capability | Primary layers |
+|---|---|
+| C1 Recon · C2 OSINT · C4 Intelligence | L0–L6, vision via L9 |
+| C3 Architecture + self-attack | L2, L3 (deep), L8, vision via L9 |
+| C5 Incident response | L7 host agent, L6 sandbox, vision via L9 (V3 screens) |
+| C6 Red team | L1 scope, L6 sandbox, simulation via L10 (rehearse first) |
+| C9 Vision | L9, feeds every other capability |
+| C10 Simulation | L10, feeds C3 (rehearsal), C5/C6 (practice), model training |
+| C11 Self-teaching | L11, feeds model training (L3) and memory (L4) |

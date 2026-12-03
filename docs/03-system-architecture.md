@@ -1,6 +1,6 @@
 # 03 · System Architecture
 
-This is the full design. Eight layers, cross-cutting concerns, and the concrete technology choices
+This is the full design. Twelve layers, cross-cutting concerns, and the concrete technology choices
 behind each.
 
 ---
@@ -8,6 +8,9 @@ behind each.
 ## 3.1 Layer stack
 
 ```
+L11 Knowledge Acquisition & Self-Learning (surface/deep/dark → practice → gated promotion)
+L10 Simulation Plane (what-if · range · digital twin · 3D immersive)
+L9  Vision Layer (first-class sense: image, document, screen, video, facility)
 L8  Reporting, Evidence & Audit
 L7  Host Agent (boot-time, privileged, policy-brokered)
 L6  Execution Plane (disposable isolation)
@@ -17,6 +20,16 @@ L3  Model Layer (router + specialized models)
 L2  Orchestration Core (plan → execute → verify → replan)
 L1  Identity, Authority & Policy Gate  ← THE CONSTITUTION
 L0  Operator Interface
+```
+
+**Data flow between the new layers:**
+
+```
+L11 ingests (surface/deep/dark) ──► distills ──► knowledge ──► L4
+L11 generates practice ──► L10 simulation ──► scored runs ──► training data ──► L3 (staged)
+L10 provides what-if prediction to L2 before consequential actions
+L10 provides 3D scenes to L8 (report rendering)
+L9 provides vision to every capability; L9's screen operation drives L6 tools
 ```
 
 ---
@@ -150,12 +163,14 @@ into the execution path, not layered on top.
 TaskSpec ──► ROUTER ──┬─► Fast model      (intent, extraction, classification, routing)
                       ├─► Deep model      (planning, reasoning, threat modeling, self-attack)
                       ├─► Code model      (exploit analysis, script gen, IaC, YARA/Sigma)
-                      ├─► Vision model    (image OSINT, diagram understanding, screenshot IR)
+                      ├─► Vision model    (image OSINT, diagram understanding, screen/UI
+                      │                    operation, video analysis, 3D scene gen)
                       └─► Long-context    (whole-log correlation, large codebase review)
 ```
 
 Routing criteria: task class, required context length, latency budget, cost ceiling, sensitivity
-(data never leaves the local boundary if classification demands it).
+(data never leaves the local boundary if classification demands it), **modality** (any
+image/video/screenshot input routes to the vision slot automatically).
 
 ### Model inventory (v1 plan)
 
@@ -323,6 +338,66 @@ isolation at near-container cost. This is non-negotiable for the malware-handlin
 | **Evidence chain** | Hash-chained (SHA-256 → previous hash), append-only, exportable for legal |
 | **Audit log** | Who, what, when, scope token, decision, result — every event, both allow and deny |
 | **Format renderers** | Markdown, HTML, PDF, DOCX, STIX 2.1 for IOC sharing |
+
+---
+
+## L9 · Vision Layer (first-class sense)
+
+**Job:** see and interpret the visual world for every capability.
+
+- **Model slot:** the vision slot in the L3 router handles multimodal comprehension; specialized
+  detection heads (UI elements, objects, faces) run alongside as tools on the L5 bus.
+- **Feeds:** image OSINT → C2; document/diagram reading → C4/C3; screen/UI operation → C5 (IR
+  inside GUI consoles, VDI sessions); video → C5/C6 timelines; facility imagery → C6 + L10.
+- **Evidence:** every image processed is content-addressed and hashed; visual findings cite the
+  source image (pixel-level provenance).
+- **Privacy:** biometric features jurisdiction-gated; images handled per engagement data policy;
+  in P0 air-gapped deployments all vision inference is local — no image leaves the boundary.
+
+Full spec → [14 · Computer Vision](14-computer-vision.md)
+
+---
+
+## L10 · Simulation Plane
+
+**Job:** model the future before touching it; build worlds to practice in; render them in 3D.
+
+| Mode | Role |
+|---|---|
+| **S1 What-if** | Runs *before* L1 commits a consequential action; high-risk predictions auto-escalate to L2 human approval |
+| **S2 Cyber range** | Reproducible scenario-as-code worlds with ground truth — the RL environment for L3 training |
+| **S3 Digital twin** | Client environment replica for rehearsing IR/red-team ops before touching production |
+| **S4 3D immersive** | Renders S2/S3 scenes: network zones, attack paths, blast radius, data flows, time-scrubbed incident replay, facility walkthroughs |
+
+**Key rule:** the 3D scene is generated from the *same data* as the report and the range — one
+source of truth, so visuals can never disagree with evidence.
+
+Full spec → [13 · Simulation & 3D Engine](13-simulation-engine.md)
+
+---
+
+## L11 · Knowledge Acquisition & Self-Learning
+
+**Job:** teach itself — continuously, safely, and under gates.
+
+```
+surface/deep/dark web ──► ingestion hygiene ──► distillation ──► L4 knowledge
+self-generated practice ──► L10 simulation ──► scored runs ──► staged training of L3
+weakness signals from evals ──► targeted drill generation ──► re-eval
+                                              │
+                                    HUMAN-GATED PROMOTION
+                                 (weights never update in production)
+```
+
+- **Acquisition:** passive collection from all three web layers, provenance-tagged, malware
+  sandboxed on ingest, PII-minimized, legal basis recorded.
+- **Self-generation:** ARGUS manufactures its own scenarios, trajectories, adversarial variants,
+  and self-play matchups — the teaching material is made by itself.
+- **Practice:** weakness-driven drilling — it finds its own gaps and trains them.
+- **The safety line:** learning is autonomous; **deployment of learned behavior is not.**
+  Every promotion passes held-out evals + safety suites + human sign-off.
+
+Full spec → [12 · Self-Teaching Engine](12-self-learning-flywheel.md)
 
 ---
 

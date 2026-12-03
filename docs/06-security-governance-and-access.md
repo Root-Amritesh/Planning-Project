@@ -227,7 +227,23 @@ operate.
 
 ---
 
-## 6.10 Compliance & third-party assurance
+## 6.10 Data acquisition governance (surface / deep / dark web)
+
+Self-teaching ([12](12-self-learning-flywheel.md)) ingests from all three web layers. Governance:
+
+| Rule | Detail |
+|---|---|
+| **Collection matrix reviewed by counsel** | Per deployment region; refreshed annually and on regulation change |
+| **Passive by default** | Dark-web monitoring only; no actor interaction, no purchases without dual control + legal sign-off |
+| **Provenance mandatory** | Every ingested object: source, time, hash, legal basis, confidence. No provenance → no entry |
+| **Malware hygiene** | Downloads detonate only in offline sandbox; ingest infrastructure never executes content |
+| **PII minimization** | Extract as references/hashes; bulk personal data retained only where engagement requires it |
+| **Anomaly monitoring** | Corpus-shift detection guards against deliberate poisoning |
+| **Promotion gate** | Nothing learned enters production without held-out eval pass + human approval |
+
+---
+
+## 6.11 Compliance & third-party assurance
 
 Target posture for enterprise/government sales:
 

@@ -17,6 +17,11 @@ pay them well, give them authority.
 **Hiring principle:** hire senior, hire few, hire people who've done it. This program cannot
 afford a learning curve on the security side — a junior mistake here is a legal incident.
 
+**Note on the three new pillars** (self-teaching, simulation/3D, computer vision): these add
+three specialist groups that most AI-security teams entirely lack — **ML data/continual-learning
+engineers**, **simulation/graphics engineers**, and **computer-vision engineers with security
+domain sense**. Hire leads for these during Phase 1–2, before the pillars are built, not after.
+
 ---
 
 ## 9.2 Headcount by phase
@@ -24,10 +29,10 @@ afford a learning curve on the security side — a junior mistake here is a lega
 | Phase | Period | Headcount | Focus |
 |---|---|---|---|
 | **Phase 0** | T0 → T+3 | **8–12** | Architecture, policy gate, evals, tool bus |
-| **Phase 1** | T+3 → T+9 | **20–30** | Capabilities C1–C4, planner, reporting |
-| **Phase 2** | T+6 → T+18 | **50–80** | Model training, cyber range, data pipeline |
-| **Phase 3** | T+12 → T+24 | **80–120** | Host agent, C5/C6, platforms, assurance |
-| **Phase 4** | T+18 → T+48 | **100–150** | Hardening, product, research, compliance |
+| **Phase 1** | T+3 → T+9 | **20–30** | Capabilities C1–C4, planner, reporting, vision v1 |
+| **Phase 2** | T+6 → T+18 | **50–80** | Model training, cyber range, data pipeline, self-teaching v1 |
+| **Phase 3** | T+12 → T+24 | **80–120** | Host agent, C5/C6, platforms, assurance, digital twins, 3D |
+| **Phase 4** | T+18 → T+48 | **100–150** | Hardening, product, research, compliance, full self-improvement |
 
 ---
 
@@ -61,13 +66,23 @@ Leadership (4–5)
 ├── Head of Product
 └── Head of Operations
 
-ML RESEARCH (25–30)
+ML RESEARCH (30–36)
 ├── Pretraining / DAPT team (4–5)
 ├── Post-training: SFT, RL, DPO (6–8)          ← highest priority hires
 ├── Cyber range / RL environments (4–5)
 ├── Evaluation & benchmarking (4–5)
 ├── Data engineering & corpus curation (5–6)
+├── Continual / self-teaching learning (3–4)     ← runs the autonomous learning loop
 └── Inference optimization (3–4)
+
+SIMULATION & 3D (8–10)
+├── Scenario-as-code / range engine (3–4)
+├── Digital twin construction (2–3)
+└── 3D rendering & immersive (2–3)               ← Three.js/Unreal-class talent
+
+COMPUTER VISION (4–5)
+├── Multimodal model tuning (2)
+└── Detection/segmentation heads, screen & UI operation (2–3)
 
 SECURITY ENGINEERING (30–35)
 ├── Capability: Recon & OSINT (5–6)
@@ -120,6 +135,21 @@ GO-TO-MARKET (Phase 4, 10–15)
 | Inference optimization | Advanced | vLLM, quantization, speculative decoding |
 | Eval design | Expert | Preventing contamination, held-out discipline |
 | Cybersecurity domain knowledge | Working → Advanced | Can read an ATTCK technique and understand it |
+| Continual / self-supervised learning | Advanced | Keeping a model improving without degrading it |
+| Data curation at scale | Advanced | Provenance, dedup, poisoning resistance |
+
+### Computer Vision & Simulation
+
+| Skill | Level | Notes |
+|---|---|---|
+| Multimodal model tuning | Advanced | Vision slot fine-tuning, VLM evals |
+| Detection/segmentation (YOLO-class, modern equivalents) | Expert | UI elements, objects, faces |
+| OCR / document understanding | Advanced | Degraded scans, multi-language |
+| Screen/UI agent operation | Advanced | GUI-native task execution — big IR unlock |
+| 3D rendering (Three.js / react-three-fiber, Unreal a plus) | Expert | Real-time, large scenes |
+| Scenario-as-code / infra simulation | Advanced | Network emulation, reproducible worlds |
+| Digital twin construction | Advanced | IaC/CMDB → faithful model |
+| Graphics/performance (LOD, instancing) | Advanced | 10K+ node scenes at 60fps |
 
 ### Security Engineering
 
@@ -172,6 +202,9 @@ GO-TO-MARKET (Phase 4, 10–15)
 8. **Data/Corpus Lead** — data quality is the model quality
 9. **Evaluation Lead** — builds the harness that everything else is measured against
 10. **Program Lead** — holds the vision and says no to scope creep
+11. **Self-Teaching Lead** — owns the autonomous learning loop and its gates
+12. **Simulation/3D Lead** — owns ranges, twins, and the immersive layer
+13. **Computer Vision Lead** — turns vision into a cross-cutting capability
 
 ---
 

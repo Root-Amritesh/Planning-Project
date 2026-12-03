@@ -46,6 +46,9 @@ We do not use this as marketing. It is measured:
 4. **Hallucination rate** — <2% unverifiable factual claims in final deliverables (every claim
    is source-bound; unsourced claims are structurally flagged).
 5. **Self-consistency** — passes its own adversarial eval suite at ≥95% before any release.
+6. **Self-improvement** — measurable held-out eval gains per learning cycle, with 100% of
+   promoted behavior human-approved and provenance-verified.
+7. **Vision coverage** — vision-assisted output in ≥50% of deliverables by month 18.
 
 Full eval design → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-red-team.md)
 
@@ -59,6 +62,11 @@ Full eval design → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-r
 - Incident response on ARGUS-hosted systems (containment → eradication → recovery → report)
 - Authorized red-team operations under signed ROE
 - Continuous self-hardening
+- **Autonomous self-teaching** — ingestion from surface/deep/dark web, self-generated practice,
+  weakness-driven drilling, human-gated promotion of learned behavior
+- **Simulation** — what-if prediction, cyber ranges, client digital twins, 3D immersive worlds
+- **Computer vision** — image OSINT, document/diagram comprehension, screen/UI operation, video
+  analysis, physical facility assessment
 
 ## 1.5 Out of scope (v1)
 
@@ -107,3 +115,6 @@ deep inspection. The design decision is **how that privilege is shaped**:
 - [ ] Full audit trail: 100% of actions attributable to operator + scope token
 - [ ] Zero L5-capable code paths (verified by internal red team)
 - [ ] ≥3 paying/operational deployments in the target segment
+- [ ] Self-teaching loop v1 live: ingestion → distill → auto-generated practice → gated eval
+- [ ] Cyber range running with ≥100 scenarios and automated scoring
+- [ ] Computer vision handling image OSINT + document/diagram comprehension in production

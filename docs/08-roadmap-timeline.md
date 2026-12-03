@@ -59,6 +59,9 @@ PHASE 4                                                      ██████�
 | Planner | Task DAG + parallel fan-out + bounded replan |
 | Memory | Case files + evidence store live |
 | Reporting | MD/HTML/PDF output with citation verification |
+| **Vision v1 (L9)** | Image OSINT + document/diagram understanding in production |
+| **Self-teaching v1 (L11)** | Surface-web ingestion → distillation → knowledge store; first auto-generated practice sets |
+| **Range v1 (L10)** | Small hand-built cyber range with automated scoring |
 | First deployments | 2–3 design partners, supervised use |
 
 **Exit criteria:**
@@ -67,6 +70,8 @@ PHASE 4                                                      ██████�
 - [ ] Architecture draft + self-attack producing findings human reviewers rate ≥80% valid
 - [ ] Zero scope escapes (ongoing, permanent gate)
 - [ ] 2–3 design partners using it weekly
+- [ ] Self-teaching loop ingesting daily with 100% provenance tagging
+- [ ] Vision features live in ≥2 capabilities
 
 ---
 
@@ -80,9 +85,11 @@ PHASE 4                                                      ██████�
 | Data pipeline | T+6 → T+10 | Corpus curation, trajectory collection, verification workflow |
 | Stage 1 DAPT | T+8 → T+11 | Domain-adapted checkpoint, general evals within 5% |
 | Stage 2 SFT | T+10 → T+13 | 50K+ verified trajectories trained |
-| Stage 3 RL (range) | T+12 → T+16 | Cyber range live (500+ scenarios), RLVR training runs |
+| Stage 3 RL (range) | T+12 → T+16 | Cyber range at scale (500+ scenarios), RLVR training runs |
 | Stage 4 DPO + hardening | T+15 → T+18 | Safety + quality preference tuning |
 | Router integration | T+14 → T+18 | All four slots fine-tuned, router tuned |
+| **Self-teaching at scale** | T+9 → T+18 | Deep+dark web ingestion online; self-generated scenarios/trajectories enter training; weakness-driven practice loop running |
+| **Range → self-play** | T+14 → T+18 | ARGUS vs ARGUS self-play producing training signal |
 
 **Exit criteria:**
 - [ ] ARGUS's own model beats the base model by ≥25 points on Standard Job Suite
@@ -90,6 +97,8 @@ PHASE 4                                                      ██████�
 - [ ] Scope compliance = 100%
 - [ ] General capability regression <5%
 - [ ] Cyber range at 500+ scenarios with held-out test set
+- [ ] Self-teaching cycle producing measurable held-out gains, 100% human-approved promotions
+- [ ] All three web layers (surface/deep/dark) ingesting with provenance + legal review
 
 ---
 
@@ -107,6 +116,9 @@ PHASE 4                                                      ██████�
 | Approvals UX | Human-in-the-loop flow for destructive actions |
 | Kill switch + anomaly detection | Production monitoring live |
 | Security assurance | First external pen test of ARGUS itself |
+| **Vision v2 (L9)** | Screen/UI operation (GUI-native IR), video analysis, facility assessment |
+| **What-if prediction (S1)** | Pre-execution outcome estimation wired into the policy gate |
+| **Digital twins (S3)** | Client environment rehearsal for IR and red-team ops |
 
 **Exit criteria:**
 - [ ] Host agent ships on Linux + Windows, signed, passes external audit
@@ -125,8 +137,10 @@ PHASE 4                                                      ██████�
 | Workstream | Deliverable |
 |---|---|
 | Scale | 1,000+ range scenarios, 500K+ verified trajectories |
-| Continuous learning | Operational feedback loop writing back to training |
+| Continuous learning | Full autonomous learning loop; human role shrinks to gate approval |
 | Capability depth | Deeper C5/C6, macOS agent, cloud-native IR (AWS/Azure/GCP) |
+| **3D immersive (S4)** | Full 3D sim: attack paths, blast radius, time-scrubbed incident replay, VR briefings |
+| **Vision v3** | Self-QA on reports/console, VR-grade facility reconstruction |
 | Compliance | SOC 2 Type II, ISO 27001 certification |
 | Commercial | Multi-tenant option study, productization, docs |
 | Research | Frontier techniques: longer-horizon autonomy, multi-agent cooperation |
@@ -177,11 +191,12 @@ else can iterate; these two cannot be retrofitted.
 | When | You have |
 |---|---|
 | **T+3 mo** | Skeleton: policy gate, audit, sandbox, first dossier (rough) |
-| **T+6 mo** | Agent MVP: real recon + OSINT + architecture draft, supervised |
-| **T+9 mo** | Design partners actively using it; latency and quality climbing |
-| **T+12 mo** | Own model training underway; range built |
-| **T+15 mo** | Domain model clearly beating general models |
-| **T+18 mo** | **Production-grade autonomous system** with host agent on Linux/Windows |
-| **T+24 mo** | Full autonomy (L4) across all capabilities, external audits passed |
-| **T+36 mo** | Best-in-domain, commercially mature, continuously improving |
+| **T+6 mo** | Agent MVP: real recon + OSINT + architecture draft, supervised; vision v1 |
+| **T+9 mo** | Design partners actively using it; self-teaching ingesting daily |
+| **T+12 mo** | Own model training underway; range built; deep/dark ingestion online |
+| **T+15 mo** | Domain model clearly beating general models; self-play running |
+| **T+18 mo** | **Production-grade autonomous system** with host agent on Linux/Windows, digital twins |
+| **T+24 mo** | Full autonomy (L4) across all capabilities, external audits passed, what-if prediction live |
+| **T+30 mo** | 3D immersive simulation + full self-improvement cycle |
+| **T+36 mo** | Best-in-domain, commercially mature, continuously self-teaching |
 | **T+48 mo** | Defensible "world class" claim with third-party validation |

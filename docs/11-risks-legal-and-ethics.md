@@ -108,6 +108,26 @@ unattributable by default.
 | Refuses legitimate task | Product doesn't work | Continuous eval on Standard Job Suite |
 | Complies with illegitimate request | Legal exposure | Scope gate independent of model judgment |
 
+### E. Self-teaching & data acquisition (new)
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| **Poisoned data from web ingestion** (deliberately planted bad knowledge) | **High** — adversaries will try | High | Provenance requirements, source-diversity checks, anomaly detection on corpus shifts, held-out sets untouched by ingestion, human-reviewed promotions |
+| Dark-web collection crosses a legal line | Medium | Severe | Passive-by-default, legal-reviewed collection matrix per jurisdiction, purchasing requires dual control + counsel |
+| Collected data contains malware | High | High | Sandboxed detonation on ingest; never execute on ingest infra |
+| Collected PII creates GDPR/CCPA obligations | Medium | High | PII minimization, reference/hash-only storage, retention policy, jurisdiction gates |
+| Autonomous learning degrades the model | Medium | High | **Weights never update in production**; held-out gates + human sign-off on every promotion |
+| Self-generated training data creates blind spots (model only knows itself) | Medium | Medium | Held-out human-authored test sets are the only score that counts |
+| Learning loop runaway (compute/cost) | Low | Medium | Hard budgets on training runs; learning loops are schedulers, not unbounded processes |
+
+### F. Simulation-specific
+
+| Risk | Consequence | Mitigation |
+|---|---|---|
+| Simulation treated as reality (operator trusts a rehearsal that doesn't match production) | Failed operations | Twin fidelity drift checks; clear labeling of predicted vs. observed |
+| 3D rendering leaks sensitive topology into reports shared externally | Data exposure | Classification labels flow into rendered exports; redaction in shareable versions |
+| Video/surveillance analysis used beyond scope | Legal + ethical breach | Engagement scope must explicitly cover camera systems; anomaly alerts |
+
 ---
 
 ## 11.4 Misuse resistance — design commitments

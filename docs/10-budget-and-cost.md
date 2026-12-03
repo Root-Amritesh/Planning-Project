@@ -11,7 +11,7 @@ Three scenarios, matching [§4.1 Model Strategy](04-model-strategy.md).
 |---|---|---|---|
 | **Strategy** | Open weights + best-in-class agent harness + evals | Open weights + full in-house post-training (DAPT/SFT/RL) | Pretrain your own base model |
 | **12-month cost** | **$4–8M** | **$15–30M** | **$60M+** |
-| **3-year cost** | **$25–50M** | **$80–150M** | **$150–500M+** |
+| **3-year cost** | **$26–54M** | **$85–165M** | **$150–500M+** |
 | **Team (peak)** | 30–50 | 60–80 | 150–250+ |
 | **Time to MVP** | 3–6 mo | 6–9 mo | 18–24 mo |
 | **Time to best-in-domain** | 18–24 mo (via data flywheel) | **12–18 mo** | 24–36 mo |
@@ -48,9 +48,11 @@ Reasoning:
 | **Tooling & data** | Threat intel / OSINT data feeds | $100–250K |
 | | Search / breach / image APIs | $50–150K |
 | | Security tooling licenses | $50–100K |
+| | **Web ingestion infra** (surface/deep/dark collectors, crawlers, proxy + Tor egress) | $40–100K |
 | **Security & compliance** | External pen test | $50–100K |
 | | SOC 2 / ISO 27001 (prep + audit) | $80–150K |
 | | Bug bounty program | $25–50K |
+| | **Legal review of web-collection matrix** (dark/deep web + GDPR) | $50–100K |
 | **Legal** | Counsel (engagements, privacy, terms) | $100–200K |
 | **Misc** | Recruiting, hardware keys, travel, software | $150–300K |
 | | **Contingency 15%** | $700K–1.2M |
@@ -63,15 +65,15 @@ Lean Year 1 to **$3–5M** — at the cost of slower velocity.
 
 | Category | Years 2–3 total |
 |---|---|
-| People (40–60 FTE growing) | $16–30M |
+| People (40–60 FTE growing, incl. vision/simulation/self-teaching teams) | $16–32M |
 | Compute (training scale-up: 8–16 nodes) | $2–5M |
 | Inference (production) | $1–3M |
-| Data feeds & tooling | $1–2M |
-| Compliance, legal, security assurance | $1–2M |
+| Data feeds & tooling (incl. deep/dark web collection ops) | $1.5–3M |
+| Compliance, legal, security assurance | $1–2.5M |
 | Misc + contingency | $1–3M |
-| **TOTAL YEARS 2–3** | **$21–42M** |
+| **TOTAL YEARS 2–3** | **$22–46M** |
 
-**3-year Lean total: $25–50M**
+**3-year Lean total: $26–54M**
 
 ---
 
@@ -88,9 +90,11 @@ Adds the full model-training program on top of Lean.
 | **Cyber range build** (scenario-as-code, 1000+ scenarios) | $500K–1.5M | $1.5–4M |
 | **Data acquisition & expert verification** | $300–800K | $1–2.5M |
 | **Evaluation infrastructure** | $200–500K | $600K–1.5M |
-| **Incremental total** | **$8–18M** | **$27–55M** |
+| **Self-teaching ops** (web ingestion at scale, 3 layers, legal review) | $200–500K | $600K–1.5M |
+| **Simulation/3D + vision teams** (+6–10 specialists) | $1.5–2.5M | $4.5–7.5M |
+| **Incremental total** | **$10–22M** | **$32–65M** |
 
-**Serious Year 1: $15–30M · 3-year total: $80–150M**
+**Serious Year 1: $15–30M · 3-year total: $85–165M**
 
 ### Where the money actually goes (Serious)
 
@@ -176,9 +180,9 @@ the product is ready.
 
 | You spend | You get |
 |---|---|
-| $4–8M, 12 months | A working autonomous security operator, supervised, in production |
-| $15–30M, 18 months | **Best-in-domain model + system, with a data moat competitors can't copy** |
-| $80–150M, 3 years | Scaled product, certified, market-leading, multiple platforms |
+| $4–8M, 12 months | A working autonomous security operator, supervised, in production — with vision v1 and self-teaching ingesting daily |
+| $15–30M, 18 months | **Best-in-domain model + system, self-teaching at scale, digital twins, with a data moat competitors can't copy** |
+| $80–165M, 3 years | Scaled product, certified, market-leading, 3D simulation, multiple platforms |
 | $150M+, 3 years | (Frontier) — usually the wrong call for a domain specialist |
 
 ---
@@ -186,10 +190,13 @@ the product is ready.
 ## 10.9 The bottom line
 
 > **Realistic budget for a genuinely world-class *domain* system:**
-> **$15–30M over 18 months, or $80–150M over 3 years.**
+> **$15–30M over 18 months, or $85–165M over 3 years.**
 >
 > **Realistic budget to prove the concept and reach first revenue:**
 > **$4–8M over 12 months.**
+>
+> **Added cost of the three new pillars** (self-teaching, simulation/3D, computer vision):
+> **+$2–5M/yr** — mostly specialist people and ingestion infrastructure, not compute.
 
 Anything meaningfully below that is a chatbot with a security skin — which is exactly what
 you said you don't want.

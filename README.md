@@ -22,9 +22,12 @@ You talk to it like you talk to a senior human operator:
 | *"Find everything on this company"* | Multi-source intelligence fusion with citations and confidence scores. |
 | *"This machine is infected — take it and clean it"* | Assumes host control through its privileged agent, performs containment, eradication, recovery, and emits a full timeline incident report. |
 | *"Run a red team op against this target (authorized)"* | Executes an engagement-scoped offensive operation under signed Rules of Engagement. |
+| *"Teach yourself new stuff"* | Ingests from **surface, deep, and dark web**, distills it into knowledge, generates its own practice scenarios, drills its weak spots, and improves — through a gated release cycle. |
+| *"Simulate what would happen if…"* | Runs what-if prediction, spins up full cyber ranges, builds a **digital twin** of a client environment, and renders **real 3D immersive simulations** of networks, attack paths, and facilities. |
+| *(any image, screenshot, video, document, diagram)* | **Computer vision** is a first-class function: image OSINT, document/diagram comprehension, screen/UI operation, video analysis, facility assessment. |
 
 The core idea: **one command = one complete job**, executed fast, with evidence, and without
-hand-holding.
+hand-holding — and a system that **gets better every week it runs**.
 
 ---
 
@@ -83,6 +86,23 @@ and designated leadership. Every action is authorized, scoped, logged, and attri
 │  MITRE ATT&CK-mapped reports · forensics timeline · signed artifacts  │
 └───────────────────────────────────────────────────────────────────────┘
 
+┌───────────────────────────────▼───────────────────────────────────────┐
+│  L9 · VISION LAYER (first-class sense)                                │
+│  image OSINT · document/diagram reading · screen/UI operation ·       │
+│  video analysis · facility assessment · report/3D generation          │
+└───────────────────────────────┬───────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼───────────────────────────────────────┐
+│  L10 · SIMULATION PLANE                                               │
+│  what-if prediction · cyber range · digital twins · 3D immersive sim  │
+└───────────────────────────────┬───────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼───────────────────────────────────────┐
+│  L11 · KNOWLEDGE ACQUISITION & SELF-LEARNING                          │
+│  surface/deep/dark web ingestion → distill → self-generate practice   │
+│  → drill weak spots → evaluate → HUMAN-GATED promotion                │
+└───────────────────────────────┘
+
         ┌───────────────────────────────────────────────┐
         │  CROSS-CUTTING · SELF-EVALUATION LOOP          │
         │  red-team-the-system · adversarial evals ·     │
@@ -99,8 +119,11 @@ and designated leadership. Every action is authorized, scoped, logged, and attri
 | Milestone | When |
 |---|---|
 | Working agent MVP (recon + OSINT, human-supervised) | **3–6 months** |
-| Domain-specialized model (clearly beats a generic LLM on cyber tasks) | **9–15 months** |
+| Self-teaching loop v1 (ingestion + auto-generated practice) | **6–12 months** |
+| Cyber range at scale + RL-trained domain model | **9–15 months** |
+| Digital twins + computer vision across all capabilities | **12–18 months** |
 | Autonomous multi-stage ops + privileged host agent | **12–24 months** |
+| 3D immersive simulation + full self-improvement cycle | **18–30 months** |
 | Genuinely world-class / best-in-class | **24–48 months** |
 
 There is no shortcut to "world class." Anyone who tells you otherwise is selling something.
@@ -113,8 +136,9 @@ But you do **not** need to train a frontier model from scratch to get 90% of the
 |---|---|
 | Phase 0 — Foundation | 8–12 |
 | Phase 1 — Agent MVP | 20–30 |
-| Phase 2 — Model + autonomy | 50–80 |
-| Phase 3 — World-class scale | 100–150 |
+| Phase 2 — Model + self-teaching | 50–80 |
+| Phase 3 — Autonomy + twins/vision/3D | 80–120 |
+| Phase 4 — World-class scale | 100–150 |
 
 Detailed skill matrix → [Team & Hiring](docs/09-team-and-hiring.md)
 
@@ -122,8 +146,8 @@ Detailed skill matrix → [Team & Hiring](docs/09-team-and-hiring.md)
 
 | Path | 12-month cost | 3-year cost |
 |---|---|---|
-| **Lean** (open-weights + strong agent harness + evals) | $4–8M | $25–50M |
-| **Serious** (in-house post-training on own cluster) | $15–30M | $80–150M |
+| **Lean** (open-weights + strong agent harness + evals) | $4–8M | $26–54M |
+| **Serious** (in-house post-training on own cluster) | $15–30M | $85–165M |
 | **Frontier from scratch** (pretrain your own base model) | $60M+ | **$150M–$500M+** |
 
 Detailed breakdown → [Budget & Cost](docs/10-budget-and-cost.md)
@@ -139,7 +163,7 @@ and gives you the data flywheel you'd need before spending frontier money.
 |---|---|
 | [01 · Vision & Scope](docs/01-vision-and-scope.md) | The thesis, the product definition, what "done" looks like |
 | [02 · Capability Map](docs/02-capability-map.md) | Every capability broken into modules with inputs/outputs |
-| [03 · System Architecture](docs/03-system-architecture.md) | The full 8-layer design, data flows, tech choices |
+| [03 · System Architecture](docs/03-system-architecture.md) | The full 12-layer design, data flows, tech choices |
 | [04 · Model Strategy](docs/04-model-strategy.md) | How to actually build the LLM — pretraining → SFT → RL → evals |
 | [05 · Agent Runtime & Tools](docs/05-agent-runtime-and-tools.md) | Planner, tool bus, sandboxing, memory, integration catalog |
 | [06 · Security, Governance & Access](docs/06-security-governance-and-access.md) | The gatekeeping model, ROE tokens, audit, kill switch |
@@ -148,6 +172,9 @@ and gives you the data flywheel you'd need before spending frontier money.
 | [09 · Team & Hiring](docs/09-team-and-hiring.md) | Roles, headcount, skill sets, seniority mix |
 | [10 · Budget & Cost](docs/10-budget-and-cost.md) | Full cost model: people, compute, infra, tooling |
 | [11 · Risks, Legal & Ethics](docs/11-risks-legal-and-ethics.md) | Failure modes, legal exposure, misuse resistance |
+| [12 · Self-Teaching Engine](docs/12-self-learning-flywheel.md) | Autonomous learning: surface/deep/dark ingestion, self-generated practice, gated promotion |
+| [13 · Simulation & 3D Engine](docs/13-simulation-engine.md) | What-if prediction, cyber ranges, digital twins, real 3D immersive simulation |
+| [14 · Computer Vision](docs/14-computer-vision.md) | Vision as a first-class function across every capability |
 
 ---
 
@@ -161,6 +188,11 @@ and gives you the data flywheel you'd need before spending frontier money.
    not grant blanket root.
 6. **The system attacks itself first.** No release ships without surviving its own red team.
 7. **Boring reliability beats clever autonomy.** Deterministic replan, no infinite loops.
+8. **It teaches itself — but never promotes itself.** Learning is autonomous; deployment of
+   what it learned always passes through a human-gated release cycle.
+9. **Rehearse before you act.** Any consequential action can be simulated first — including in
+   full 3D.
+10. **It has eyes.** Computer vision is a first-class sense, not an add-on.
 
 ---
 

@@ -140,6 +140,11 @@ actions in the range, gets scored, updates.
 - Two-sided range: **blue scenarios** (IR, with planted malware) and **red scenarios**
   (authorized targets to compromise).
 - Ground truth known by construction → automatic reward, no human labeling.
+- **Scenarios are largely self-generated** — ARGUS synthesizes and mutates its own practice
+  material ([12 §12.5](12-self-learning-flywheel.md)), including **self-play** (ARGUS-red vs
+  ARGUS-blue), so the environment grows without human authoring.
+- **Digital twins** of real client environments ([13 §S3](13-simulation-engine.md)) add
+  realistic, high-fidelity scenarios drawn from actual infrastructure patterns.
 
 **Scale:** 10K–100K scenario runs per training iteration.
 
@@ -164,6 +169,26 @@ Every operational run produces verified training data. The system that gets depl
 seed; the system that gets *good* is trained on its own operational history (with human
 verification). This is the moat — **competitors can download the same base model; they cannot
 download your verified trajectory corpus and your cyber range.**
+
+### The full self-teaching loop (three data sources feeding one pipeline)
+
+| Source | Volume | Role |
+|---|---|---|
+| **Operational history** | grows with use | Real task trajectories, verified outcomes |
+| **Web acquisition** (surface/deep/dark) | continuous | Threat knowledge, TTPs, exposures → distilled into knowledge + QA + scenario seeds |
+| **Self-generation** | effectively unbounded | Synthetic scenarios, trajectories, adversarial variants, self-play results |
+
+```
+operational runs ─────────┐
+web ingestion (3 layers) ─┼─► distill & verify ─► staged training ─► eval gates ─► HUMAN PROMOTION
+self-generated practice ──┘                                              │
+                                                                         └─► never auto-deploy
+```
+
+Full detail → [12 · Self-Teaching Engine](12-self-learning-flywheel.md)
+
+**Critical rule:** weights are **never updated in production**. All learning happens in staging;
+promotion requires held-out eval pass + safety suite pass + human sign-off.
 
 ---
 
