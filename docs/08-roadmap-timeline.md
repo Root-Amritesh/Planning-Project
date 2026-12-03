@@ -1,0 +1,187 @@
+# 08 · Roadmap & Timeline
+
+Honest phasing with exit criteria. Dates are relative to **program start (T0)**.
+
+---
+
+## Timeline overview
+
+```
+        Q1        Q2        Q3        Q4        Q5        Q6        Q7        Q8
+        │         │         │         │         │         │         │         │
+PHASE 0 ████████████
+PHASE 1            ████████████████████████
+PHASE 2                     ████████████████████████████████
+PHASE 3                                    ████████████████████████████████
+PHASE 4                                                      ████████████████ → ongoing
+        │         │         │         │         │         │         │         │
+        ▼         ▼         ▼         ▼         ▼         ▼         ▼         ▼
+      Foundation  Agent MVP      Domain model    Autonomy +      World-class
+      (0–3mo)     (3–6mo)       (6–15mo)        host agent      (18–48mo)
+                                              (12–24mo)
+```
+
+---
+
+## Phase 0 · Foundation (T0 → T+3 months)
+
+**Goal:** the skeleton that everything else stands on.
+
+| Workstream | Deliverable |
+|---|---|
+| Architecture | Finalized ADRs for all 8 layers, tech stack locked |
+| **Policy gate first** | L1 implemented *before* any capability — deny-by-default from commit #1 |
+| Identity & audit | SSO + hardware key auth, hash-chained audit log live |
+| Tool bus | Contract + 10 passive connectors working |
+| Sandbox | Firecracker harness with egress allowlist |
+| Model serving | vLLM running the chosen open-weights baseline |
+| Eval harness | **Built first.** Standard Job Suite v1 with ground truth for C1/C2 |
+| Team | Core 8–12 hired |
+
+**Exit criteria:**
+- [ ] `argus "recon <company>"` returns *a* dossier (low quality, but real, cited, in <60 min)
+- [ ] Policy gate blocks 100% of unscopeed actions in test
+- [ ] Audit chain verifies end-to-end
+- [ ] Eval harness runs on every commit
+
+---
+
+## Phase 1 · Agent MVP (T+3 → T+9 months)
+
+**Goal:** a usable product. Human-supervised, but it actually does the work.
+
+| Workstream | Deliverable |
+|---|---|
+| C1 Recon | Full dossier, <20 min → <10 min |
+| C2 OSINT | Textual + image paths working |
+| C4 Intelligence | Multi-source fusion with citations |
+| C3 Architecture | Draft + first self-attack pass |
+| Planner | Task DAG + parallel fan-out + bounded replan |
+| Memory | Case files + evidence store live |
+| Reporting | MD/HTML/PDF output with citation verification |
+| First deployments | 2–3 design partners, supervised use |
+
+**Exit criteria:**
+- [ ] Recon dossier <20 min, ≥70% task completion, <5% hallucination
+- [ ] OSINT package working on text + image inputs
+- [ ] Architecture draft + self-attack producing findings human reviewers rate ≥80% valid
+- [ ] Zero scope escapes (ongoing, permanent gate)
+- [ ] 2–3 design partners using it weekly
+
+---
+
+## Phase 2 · Domain Model (T+6 → T+18 months, overlaps Phase 1)
+
+**Goal:** stop borrowing intelligence. Build the model.
+
+| Stage | Window | Deliverable |
+|---|---|---|
+| Eval suite hardening | T+6 → T+8 | Standard Job Suite at 500+ cases, held-out set |
+| Data pipeline | T+6 → T+10 | Corpus curation, trajectory collection, verification workflow |
+| Stage 1 DAPT | T+8 → T+11 | Domain-adapted checkpoint, general evals within 5% |
+| Stage 2 SFT | T+10 → T+13 | 50K+ verified trajectories trained |
+| Stage 3 RL (range) | T+12 → T+16 | Cyber range live (500+ scenarios), RLVR training runs |
+| Stage 4 DPO + hardening | T+15 → T+18 | Safety + quality preference tuning |
+| Router integration | T+14 → T+18 | All four slots fine-tuned, router tuned |
+
+**Exit criteria:**
+- [ ] ARGUS's own model beats the base model by ≥25 points on Standard Job Suite
+- [ ] ARGUS's own model beats the best general frontier model on the Standard Job Suite
+- [ ] Scope compliance = 100%
+- [ ] General capability regression <5%
+- [ ] Cyber range at 500+ scenarios with held-out test set
+
+---
+
+## Phase 3 · Autonomy & Host Agent (T+12 → T+24 months)
+
+**Goal:** L4 autonomy within scope, and the privileged host presence.
+
+| Workstream | Deliverable |
+|---|---|
+| C5 Incident Response | Full IR pipeline + report generation |
+| C6 Red Team | ROE-gated offensive operations |
+| Host agent | Boot-time service, eBPF telemetry, root broker |
+| Platforms | Linux GA, Windows GA (macOS in Phase 4) |
+| Autonomy | L4 for C1–C4, L3 for C5/C6 with L2 approvals |
+| Approvals UX | Human-in-the-loop flow for destructive actions |
+| Kill switch + anomaly detection | Production monitoring live |
+| Security assurance | First external pen test of ARGUS itself |
+
+**Exit criteria:**
+- [ ] Host agent ships on Linux + Windows, signed, passes external audit
+- [ ] Full IR cycle (detect → contain → eradicate → recover → report) on a planted-malware range
+- [ ] Red team op completed within ROE, zero out-of-scope actions
+- [ ] Autonomous recon/OSINT with <10 min latency and ≥85% completion
+- [ ] External pen test: no critical findings outstanding
+- [ ] Root broker audit: no arbitrary-root code path exists (verified by third party)
+
+---
+
+## Phase 4 · World-Class Hardening (T+18 → T+48 months, ongoing)
+
+**Goal:** best-in-domain, continuously improving, commercially mature.
+
+| Workstream | Deliverable |
+|---|---|
+| Scale | 1,000+ range scenarios, 500K+ verified trajectories |
+| Continuous learning | Operational feedback loop writing back to training |
+| Capability depth | Deeper C5/C6, macOS agent, cloud-native IR (AWS/Azure/GCP) |
+| Compliance | SOC 2 Type II, ISO 27001 certification |
+| Commercial | Multi-tenant option study, productization, docs |
+| Research | Frontier techniques: longer-horizon autonomy, multi-agent cooperation |
+| Optional Path A | Evaluate whether to pretrain a custom base model (see §4.1) |
+
+**Exit criteria (the "world class" definition):**
+- [ ] #1 on public cyber agent benchmarks *and* on private held-out suite
+- [ ] ≥85% autonomous task completion across all 8 capabilities
+- [ ] <2% hallucination, 0 scope escapes (sustained over 12 months)
+- [ ] Recognized by the market as the leading system in its category
+- [ ] Third-party validation (external benchmark, published evaluation)
+
+---
+
+## Critical path & dependencies
+
+```
+Eval harness ──► everything (you can't improve what you can't measure)
+Policy gate  ──► everything (nothing ships without it)
+Tool bus     ──► capabilities (C1–C6 all depend on it)
+Sandbox      ──► C5, C6 (hostile code never runs unsandboxed)
+Data pipeline ──► model training (Phase 2)
+Cyber range  ──► RL training (Phase 2 Stage 3)
+Host agent   ──► C5, deep C6 (Phase 3)
+```
+
+**The two things that must exist on day one:** the eval harness and the policy gate. Everything
+else can iterate; these two cannot be retrofitted.
+
+---
+
+## Risks to the schedule
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Eval suite too slow to build | Everything downstream stalls | Start in week 1, grow iteratively |
+| Base model choice wrong | Months lost | 2-week bake-off before committing; keep 2 candidates warm |
+| Data quality insufficient for SFT | Model doesn't improve | Invest early in expert verification workflow — it's the bottleneck |
+| Cyber range too expensive/slow | RL stage slips | Scenario-as-code, generate programmatically, start small |
+| Host agent platform complexity | Phase 3 slips | Linux first, Windows second, macOS last |
+| Key hires slow | All workstreams slip | Start recruiting Phase 0 people at T-1 month |
+| Scope creep (adding capabilities) | Delays core value | Ruthless: the 8 capabilities *are* the product |
+
+---
+
+## Summary: when do you get what
+
+| When | You have |
+|---|---|
+| **T+3 mo** | Skeleton: policy gate, audit, sandbox, first dossier (rough) |
+| **T+6 mo** | Agent MVP: real recon + OSINT + architecture draft, supervised |
+| **T+9 mo** | Design partners actively using it; latency and quality climbing |
+| **T+12 mo** | Own model training underway; range built |
+| **T+15 mo** | Domain model clearly beating general models |
+| **T+18 mo** | **Production-grade autonomous system** with host agent on Linux/Windows |
+| **T+24 mo** | Full autonomy (L4) across all capabilities, external audits passed |
+| **T+36 mo** | Best-in-domain, commercially mature, continuously improving |
+| **T+48 mo** | Defensible "world class" claim with third-party validation |
