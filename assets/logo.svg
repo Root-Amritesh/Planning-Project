@@ -1,27 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Xin">
-  <defs>
-    <!-- brushed-steel: neutral grey only, no hue -->
-    <linearGradient id="steel" x1="0" y1="40" x2="0" y2="216" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F4F6F8"/>
-      <stop offset="1" stop-color="#C7CDD4"/>
-    </linearGradient>
-    <!-- the aperture: a vertical lens cut through the core of the X -->
-    <mask id="eye">
-      <rect width="256" height="256" fill="#FFFFFF"/>
-      <path d="M128 64 Q154 128 128 192 Q102 128 128 64 Z" fill="#000000"/>
-    </mask>
-  </defs>
+  <!-- One mark: an X with an eye cut into its core.
+       Bold mass, flat colour, a single accent. No effects. -->
 
-  <!-- plate: stamped metal tag -->
-  <rect x="1" y="1" width="254" height="254" rx="4" fill="#0A0C10"/>
-  <rect x="1" y="1" width="254" height="254" rx="4" fill="none" stroke="#232830" stroke-width="1.5"/>
+  <!-- tile -->
+  <rect width="256" height="256" rx="10" fill="#0B0E13"/>
 
-  <!-- X: two precise strokes, mitred flat, single piece -->
-  <g mask="url(#eye)" stroke="url(#steel)" stroke-width="30" stroke-linecap="butt" fill="none">
-    <line x1="54" y1="54" x2="202" y2="202"/>
-    <line x1="202" y1="54" x2="54" y2="202"/>
+  <!-- X -->
+  <g stroke="#F2F5F8" stroke-width="46" stroke-linecap="butt" fill="none">
+    <line x1="50" y1="50" x2="206" y2="206"/>
+    <line x1="206" y1="50" x2="50" y2="206"/>
   </g>
 
-  <!-- iris: the only color in the mark -->
-  <rect x="125" y="104" width="6" height="48" fill="#6EB8DC"/>
+  <!-- eye opening (tile colour, so it can never clip or artefact) -->
+  <path d="M128 96 Q162 128 128 160 Q94 128 128 96 Z" fill="#0B0E13"/>
+
+  <!-- pupil: the only colour in the identity -->
+  <circle cx="128" cy="128" r="12" fill="#22D3EE"/>
 </svg>

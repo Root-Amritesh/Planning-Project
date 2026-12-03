@@ -1,50 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif">
-  <defs>
-    <linearGradient id="steel" x1="0" y1="40" x2="0" y2="216" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F4F6F8"/>
-      <stop offset="1" stop-color="#C7CDD4"/>
-    </linearGradient>
-    <mask id="eye">
-      <rect width="256" height="256" fill="#FFFFFF"/>
-      <path d="M128 64 Q154 128 128 192 Q102 128 128 64 Z" fill="#000000"/>
-    </mask>
-  </defs>
-
-  <!-- ground -->
+  <!-- Ground -->
   <rect width="1200" height="320" fill="#07090D"/>
-  <!-- technical column rules, barely there -->
-  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
-    <line x1="300" y1="0" x2="300" y2="320"/>
-    <line x1="600" y1="0" x2="600" y2="320"/>
-    <line x1="900" y1="0" x2="900" y2="320"/>
-  </g>
-  <line x1="0" y1="319" x2="1200" y2="319" stroke="#141920" stroke-width="1"/>
 
-  <!-- corner registration ticks -->
-  <g stroke="#2A3038" stroke-width="1.5" fill="none">
-    <path d="M24 44 L24 24 L44 24"/>
-    <path d="M1176 276 L1176 296 L1156 296"/>
-  </g>
-
-  <!-- ===== emblem ===== -->
-  <g transform="translate(96,80) scale(0.625)">
-    <rect x="1" y="1" width="254" height="254" rx="4" fill="#0A0C10"/>
-    <rect x="1" y="1" width="254" height="254" rx="4" fill="none" stroke="#232830" stroke-width="1.5"/>
-    <g mask="url(#eye)" stroke="url(#steel)" stroke-width="30" stroke-linecap="butt" fill="none">
-      <line x1="54" y1="54" x2="202" y2="202"/>
-      <line x1="202" y1="54" x2="54" y2="202"/>
+  <!-- Mark -->
+  <g transform="translate(80,64) scale(0.75)">
+    <rect width="256" height="256" rx="10" fill="#0B0E13"/>
+    <g stroke="#F2F5F8" stroke-width="46" stroke-linecap="butt" fill="none">
+      <line x1="50" y1="50" x2="206" y2="206"/>
+      <line x1="206" y1="50" x2="50" y2="206"/>
     </g>
-    <rect x="125" y="104" width="6" height="48" fill="#6EB8DC"/>
+    <path d="M128 96 Q162 128 128 160 Q94 128 128 96 Z" fill="#0B0E13"/>
+    <circle cx="128" cy="128" r="12" fill="#22D3EE"/>
   </g>
 
-  <!-- divider -->
-  <line x1="320" y1="96" x2="320" y2="224" stroke="#1C2128" stroke-width="1"/>
+  <!-- Divider -->
+  <line x1="320" y1="88" x2="320" y2="232" stroke="#1C2128" stroke-width="1"/>
 
-  <!-- ===== wordmark ===== -->
-  <text x="372" y="172" font-size="104" font-weight="800" letter-spacing="20" fill="#F2F4F7">XIN</text>
-  <rect x="376" y="196" width="54" height="2" fill="#6EB8DC"/>
-  <text x="376" y="230" font-size="16" font-weight="500" letter-spacing="5.5" fill="#8A93A0">THE AUTONOMOUS CYBER INTELLIGENCE SYSTEM</text>
+  <!-- Wordmark -->
+  <text x="376" y="164" font-size="96" font-weight="800" letter-spacing="16" fill="#F2F5F8">XIN</text>
 
-  <!-- right axis: tagline -->
-  <text x="1140" y="230" font-size="14" font-weight="500" letter-spacing="3.5" fill="#5A6472" text-anchor="end">ONE COMMAND → ONE COMPLETE JOB</text>
+  <!-- Accent rule -->
+  <rect x="380" y="186" width="56" height="3" fill="#22D3EE"/>
+
+  <!-- Subtitle -->
+  <text x="380" y="220" font-size="17" font-weight="500" letter-spacing="4.5" fill="#9AA3AF">THE AUTONOMOUS CYBER INTELLIGENCE SYSTEM</text>
+
+  <!-- Tagline: right side, clear of everything -->
+  <text x="1148" y="286" font-size="15" font-weight="600" letter-spacing="3" fill="#5A6472" text-anchor="end">NOT A CHATBOT. NOT A COPILOT. AN OPERATOR.</text>
 </svg>
