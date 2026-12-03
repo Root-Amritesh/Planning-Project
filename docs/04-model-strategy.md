@@ -6,6 +6,15 @@ How to actually build the LLM — the part everyone underestimates.
 
 ## 4.1 The strategic decision: **do not pretrain from scratch**
 
+> **Zero-budget reality:** we run this on our own hardware + free tiers. Our primary brain is
+> the **Amazon Ergo** open-weights model (released Dec 2026, 1.1T MoE / 55B active, 1M context,
+> free-of-charge license permitting commercial use) accessed **via API** — its weights are
+> 626GB+ even at MXFP4, so local hosting is a post-revenue option. Local slots run quantized
+> 3–14B models on the Victus/Legion/team laptops, with free API tiers as fallback.
+> **Ergo is text-only**, so vision uses a separate open multimodal model. Details:
+> **[§15.6](15-infrastructure-zero-budget.md)**. Full model-slot plan below still applies —
+> we judge every model by **our own evals**, not marketing.
+
 Let's be blunt about the three paths:
 
 | Path | Cost | Time | Outcome |

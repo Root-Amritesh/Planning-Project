@@ -20,6 +20,12 @@ All figures in USD.
 built by the founding team. People cost is therefore **zero** for the entire development
 programme.
 
+> **How it's actually run:** on our own systems — the HP Victus 15 as an always-on Ubuntu
+> server, the founder's Legion 5, and every member's laptop — with GitHub as our control
+> plane ("our servers"), Hugging Face for datasets/weights, and free-tier GPU programmes for
+> training. **$0/month recurring by design.** Full plan:
+> **[§15 — Zero-Budget Infrastructure](15-infrastructure-zero-budget.md)**
+
 ### What actually costs money
 
 | Category | 🆓 Zero-cost route | 🟢 Minimal | 🟡 Comfortable |

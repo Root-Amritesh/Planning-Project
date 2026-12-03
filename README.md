@@ -238,6 +238,11 @@ professional. We can't hire that profile — so we cross-train into it.
 
 > The constraint in the founding phase is **time, not money** — we pay with pace, never with
 > quality.
+>
+> **How we actually run it:** our own machines (HP Victus 15 as an always-on Ubuntu server,
+> the founder's Legion 5, every member's laptop) + **GitHub as our control plane / "servers"**
+> + free-tier GPUs and the Amazon Ergo API for deep reasoning — **$0/month by design**.
+> ➡️ [Full zero-budget infrastructure plan](docs/15-infrastructure-zero-budget.md)
 
 **Reference — what it costs a funded company (post-commercialisation):**
 
@@ -361,6 +366,7 @@ download.
 | [12](docs/12-self-learning-flywheel.md) | 🧠 **Self-Teaching Engine** | Surface/deep/dark ingestion → practice → gated promotion |
 | [13](docs/13-simulation-engine.md) | 🎮 **Simulation & 3D** | What-if · range · digital twin · immersive 3D |
 | [14](docs/14-computer-vision.md) | 👁️ **Computer Vision** | Vision as a first-class function |
+| [15](docs/15-infrastructure-zero-budget.md) | 🖥️ **Zero-Budget Infrastructure** | Our own systems + GitHub as servers + free-tier compute |
 
 </div>
 
