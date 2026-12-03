@@ -36,7 +36,7 @@ PHASE 4                                                      ██████�
 | Sandbox | Firecracker harness with egress allowlist |
 | Model serving | vLLM running the chosen open-weights baseline |
 | Eval harness | **Built first.** Standard Job Suite v1 with ground truth for C1/C2 |
-| Team | Core 8–12 hired |
+| Team | Founding team of 8–10 (us) confirmed — no hiring |
 
 **Exit criteria:**
 - [ ] `Xin "recon <company>"` returns *a* dossier (low quality, but real, cited, in <60 min)
@@ -181,7 +181,7 @@ else can iterate; these two cannot be retrofitted.
 | Data quality insufficient for SFT | Model doesn't improve | Invest early in expert verification workflow — it's the bottleneck |
 | Cyber range too expensive/slow | RL stage slips | Scenario-as-code, generate programmatically, start small |
 | Host agent platform complexity | Phase 3 slips | Linux first, Windows second, macOS last |
-| Key hires slow | All workstreams slip | Start recruiting Phase 0 people at T-1 month |
+| Founding member bandwidth (studies + build) | Slower progress on some workstreams | Cross-training so every domain has ≥2 people; timeline stretches, quality never does (§9.5) |
 | Scope creep (adding capabilities) | Delays core value | Ruthless: the 8 capabilities *are* the product |
 
 ---

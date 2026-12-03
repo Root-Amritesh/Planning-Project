@@ -1,18 +1,67 @@
 # 10 · Budget & Cost
 
-All figures in USD. Ranges reflect location, seniority mix, and build-vs-buy choices.
-Three scenarios, matching [§4.1 Model Strategy](04-model-strategy.md).
+All figures in USD.
+
+> **Two budgets, kept strictly separate:**
+>
+> 1. **Founding phase (now)** — the entire project is built by **us, the 8–10 founding
+>    members** ([§9](09-team-and-hiring.md)). **$0 payroll.** No salaries, no hiring, no funded
+>    headcount. Our real costs are compute, data, infrastructure and tooling — and most of
+>    those can be driven to ~$0.
+> 2. **Funded reference (post-commercialisation)** — what this work would cost a company with
+>    a paid team. Retained as planning reference for the day revenue or investment funds
+>    hiring. **Nothing here is a current requirement.**
 
 ---
 
-## 10.1 The three paths
+## 10.1 Founding phase (now) — $0 payroll
+
+**The whole project will be completed by us.** Every capability, every layer, every document —
+built by the founding team. People cost is therefore **zero** for the entire development
+programme.
+
+### What actually costs money
+
+| Category | 🆓 Zero-cost route | 🟢 Minimal | 🟡 Comfortable |
+|---|---|---|---|
+| **Compute** (training/inference) | Free tiers: Colab, Kaggle, HF, academic grants | $50–250/mo burst GPUs for runs | $250–700/mo consistent access |
+| **Infrastructure** (CI, storage, DB) | Free tiers (GitHub, cloud free tiers) | ~$20–80/mo | ~$80–250/mo |
+| **Data & OSINT feeds** | Open sources: CT logs, CVE/NVD, public datasets | +$0–100/mo (a few paid APIs) | +$100–300/mo |
+| **Tooling** | Open-source throughout | $0 | $0–50/mo |
+| **Legal review** | Self-research + templates initially | Sporadic reviews as needed | Review before going live |
+| **People** | **$0 — we are the team** | **$0** | **$0** |
+| **Monthly total** | **$0** | **~$70–430/mo** | **~$430–1.3K/mo** |
+| **Annual total** | **$0** | **~$1–5K/yr** | **~$5–16K/yr** |
+
+### What each tier delivers
+
+- 🆓 **Zero-cost:** every capability is buildable; training limited to free-tier quotas and
+  smaller models — slower iteration and queue waits, but nothing essential is impossible.
+- 🟢 **Minimal:** comfortable MVP development, periodic fine-tuning runs, real evals.
+- 🟡 **Comfortable:** in-house ("Serious"-style) training runs become practical — the moat
+  starts forming.
+
+### Rules of the founding budget
+
+1. **No salaries in this phase.** Hiring starts only post-commercialisation ([§9.10](09-team-and-hiring.md)).
+2. **Free before paid.** Every dollar must be justified by time saved or capability unlocked.
+3. **Grants & credits first.** Academic programmes, cloud education/startup credits, open-source
+   credits — exhaust these before paying.
+4. **The constraint is time, not money.** We pay with pace, never with quality ([§9.5](09-team-and-hiring.md)).
+
+---
+
+## 10.2 The three strategic paths (applies to us)
+
+Strategy ≠ budget. The path choice still governs *what we build*:
 
 | | 🟢 **Lean** | 🟡 **Serious** | 🔴 **Frontier** |
 |---|---|---|---|
-| **Strategy** | Open weights + best-in-class agent harness + evals | Open weights + full in-house post-training (DAPT/SFT/RL) | Pretrain your own base model |
-| **12-month cost** | **$4–8M** | **$15–30M** | **$60M+** |
-| **3-year cost** | **$26–54M** | **$85–165M** | **$150–500M+** |
-| **Team (peak)** | 30–50 | 60–80 | 150–250+ |
+| **Strategy** | Open weights + best-in-class harness + evals | Open weights + in-house post-training (DAPT/SFT/RL) | Pretrain your own base model |
+| **Our founding cost** | **$0–5K/yr** | **$5–16K/yr** (compute-bound) | ❌ impossible unfunded |
+| **Funded reference (12-mo)** | $4–8M | $14–30M | $60M+ |
+| **Funded reference (3-yr)** | $26–54M | $58–119M | $150–500M+ |
+| **Future team (post-commercialisation)** | 30–50 | 60–80 | 150–250+ |
 | **Time to MVP** | 3–6 mo | 6–9 mo | 18–24 mo |
 | **Time to best-in-domain** | 18–24 mo (via data flywheel) | **12–18 mo** | 24–36 mo |
 | **Outcome** | Strong product, model ceiling limited | **Best-in-domain, defensible moat** | Global frontier player |
@@ -20,26 +69,29 @@ Three scenarios, matching [§4.1 Model Strategy](04-model-strategy.md).
 
 ### Recommendation
 
-**Start Lean, graduate to Serious at month 6–9, evaluate Frontier only at month 24.**
+**Start Lean, adopt Serious-style training as compute budget allows, never consider Frontier
+unfunded.**
 
-Reasoning:
-- **Lean months 0–6** gets a real product in front of users fast, generating revenue and — more
-  importantly — generating the *verified operational data* that only you will have.
-- **Serious at month 6** is where the moat is built: your trajectory corpus + your cyber range
-  are not downloadable.
-- **Frontier** is only justified if, at month 24, the open-weights ceiling is demonstrably
-  blocking you. Most domain specialists never reach that point.
+- **Lean** covers everything needed to build the full system — MVP through autonomy — on a
+  founding budget.
+- **Serious** is where the moat is built (your trajectory corpus + cyber range are not
+  downloadable). Fund it with grants, credits, revenue or investment — **not** salaries.
+- **Frontier** is only justified for a funded company where (a) $200M+ is raised, (b) the
+  open-weights ceiling is proven to block progress, and (c) a decade-long commitment is
+  intended. Most domain specialists never reach that point.
 
 ---
 
-## 10.2 Detailed cost breakdown — 🟢 LEAN path
+## 10.3 Reference breakdown — 🟢 LEAN (funded company)
 
-### Year 1 ($4–8M)
+> ⚠️ **Post-commercialisation reference only.** The People line applies only when the company
+> exists and can pay it. Our founding phase is §10.1.
+
+### Year 1 (funded): $4–8M
 
 | Category | Item | Annual cost |
 |---|---|---|
-| **People** (25–35 FTE, blended $260K fully-loaded) | | **$6.5–9.0M** * |
-| | *(adjust: smaller/remote team → $4–6M)* | |
+| **People** ⚠️ *post-commercialisation only* | 15–25 FTE, blended $170K fully-loaded (remote-global) | $2.6–4.3M |
 | **Compute** | Dev/training GPUs (2–4× 8-GPU nodes) | $300–600K |
 | | Inference (dev + staging) | $150–300K |
 | | Cyber range infrastructure | $50–100K |
@@ -48,59 +100,58 @@ Reasoning:
 | **Tooling & data** | Threat intel / OSINT data feeds | $100–250K |
 | | Search / breach / image APIs | $50–150K |
 | | Security tooling licenses | $50–100K |
-| | **Web ingestion infra** (surface/deep/dark collectors, crawlers, proxy + Tor egress) | $40–100K |
+| | Web ingestion infra (surface/deep/dark collectors, proxy + Tor egress) | $40–100K |
 | **Security & compliance** | External pen test | $50–100K |
 | | SOC 2 / ISO 27001 (prep + audit) | $80–150K |
 | | Bug bounty program | $25–50K |
-| | **Legal review of web-collection matrix** (dark/deep web + GDPR) | $50–100K |
+| | Legal review of web-collection matrix (dark/deep web + GDPR) | $50–100K |
 | **Legal** | Counsel (engagements, privacy, terms) | $100–200K |
-| **Misc** | Recruiting, hardware keys, travel, software | $150–300K |
-| | **Contingency 15%** | $700K–1.2M |
-| | **TOTAL YEAR 1** | **$4–8M** |
+| **Misc** | Recruiting, hardware keys, travel, software | $100–200K |
+| | **Contingency 15%** | $550K–1.1M |
+| | **TOTAL YEAR 1 (funded)** | **$4–8M** |
 
-\* People is the dominant cost. A tighter 15–20 person team in a lower-cost region can bring
-Lean Year 1 to **$3–5M** — at the cost of slower velocity.
-
-### Years 2–3 ($21–42M additional)
+### Years 2–3 (funded): $22–46M additional
 
 | Category | Years 2–3 total |
 |---|---|
-| People (40–60 FTE growing, incl. vision/simulation/self-teaching teams) | $16–32M |
+| People ⚠️ *post-commercialisation only* (40–60 FTE, incl. vision/simulation/self-teaching teams) | $16–32M |
 | Compute (training scale-up: 8–16 nodes) | $2–5M |
 | Inference (production) | $1–3M |
 | Data feeds & tooling (incl. deep/dark web collection ops) | $1.5–3M |
 | Compliance, legal, security assurance | $1–2.5M |
 | Misc + contingency | $1–3M |
-| **TOTAL YEARS 2–3** | **$22–46M** |
+| **TOTAL YEARS 2–3 (funded)** | **$22–46M** |
 
-**3-year Lean total: $26–54M**
+**3-year Lean reference total: $26–54M**
 
 ---
 
-## 10.3 Detailed cost breakdown — 🟡 SERIOUS path
+## 10.4 Reference breakdown — 🟡 SERIOUS (funded company)
 
-Adds the full model-training program on top of Lean.
+Adds the full model-training programme on top of Lean. **The compute/data rows are achievable
+by us on the founding budget (§10.1 🟡); the People rows are post-commercialisation only.**
 
 ### Incremental costs vs. Lean
 
-| Category | Annual | 3-year |
-|---|---|---|
-| **ML research team** (+15–25 specialists) | $5–9M | $16–27M |
-| **Training compute** (16–64 GPU cluster, multi-month runs) | $2–6M | $8–20M |
-| **Cyber range build** (scenario-as-code, 1000+ scenarios) | $500K–1.5M | $1.5–4M |
-| **Data acquisition & expert verification** | $300–800K | $1–2.5M |
-| **Evaluation infrastructure** | $200–500K | $600K–1.5M |
-| **Self-teaching ops** (web ingestion at scale, 3 layers, legal review) | $200–500K | $600K–1.5M |
-| **Simulation/3D + vision teams** (+6–10 specialists) | $1.5–2.5M | $4.5–7.5M |
-| **Incremental total** | **$10–22M** | **$32–65M** |
+| Category | Annual | 3-year | Applies to us now? |
+|---|---|---|---|
+| **Training compute** (16–64 GPU cluster, multi-month runs) | $2–6M | $8–20M | 🟡 scaled down to founding tier |
+| **Cyber range build** (scenario-as-code, 1000+ scenarios) | $500K–1.5M | $1.5–4M | ✅ built by us |
+| **Data acquisition & expert verification** | $300–800K | $1–2.5M | ✅ mostly open sources |
+| **Evaluation infrastructure** | $200–500K | $600K–1.5M | ✅ built by us |
+| **Self-teaching ops** (web ingestion at scale, 3 layers, legal review) | $200–500K | $600K–1.5M | ✅ built by us |
+| **Subtotal — compute & programme** | **$3.2–9.3M** | **$12.2–29.5M** | founding tier: $5–16K/yr |
+| **ML research team** (+15–25 specialists) ⚠️ | $5–9M | $16–27M | ❌ post-commercialisation |
+| **Simulation/3D + vision teams** (+6–10 specialists) ⚠️ | $1.5–2.5M | $4.5–7.5M | ❌ post-commercialisation |
+| **Incremental total (funded)** | **$10–22M** | **$32–65M** | |
 
-**Serious Year 1: $15–30M · 3-year total: $85–165M**
+**Serious funded reference: Year 1 $14–30M · 3-year total $58–119M**
 
-### Where the money actually goes (Serious)
+### Where the money goes (funded Serious)
 
 ```
-People ████████████████████████████████████  55–60%
-Compute ██████████████████  20–25%
+People (post-comm only) ████████████████████████████████  52–65%
+Compute ██████████████████  18–25%
 Data & range ████████  8–12%
 Infra/tools █████  5–8%
 Assurance/legal ███  3–5%
@@ -108,14 +159,15 @@ Assurance/legal ███  3–5%
 
 ---
 
-## 10.4 🔴 FRONTIER path — pretraining a base model
+## 10.5 🔴 FRONTIER path — pretraining a base model (funded only)
 
-**Only relevant if you choose Path A from [§4.1](04-model-strategy.md).**
+**Only relevant if you choose Path A from [§4.1](04-model-strategy.md). Impossible without
+major capital — never a founding-phase option.**
 
 | Component | Cost |
 |---|---|
 | Compute (10K–50K GPU class, months of training) | $40–250M |
-| Research team (50–100 specialists) | $30–80M / yr |
+| Research team (50–100 specialists) ⚠️ | $30–80M / yr |
 | Data pipeline at frontier scale | $5–20M / yr |
 | Evaluation & safety at frontier scale | $5–15M / yr |
 | Infrastructure (storage, networking, power/cooling) | $10–40M / yr |
@@ -133,7 +185,7 @@ Assurance/legal ███  3–5%
 
 ---
 
-## 10.5 Unit economics — cost to operate
+## 10.6 Unit economics — cost to operate (post-deployment)
 
 | Metric | Lean/Serious estimate |
 |---|---|
@@ -147,56 +199,70 @@ Assurance/legal ███  3–5%
 
 ---
 
-## 10.6 Funding strategy
+## 10.7 Funding strategy (future)
 
-| Stage | Amount | Milestone to raise on |
-|---|---|---|
-| **Pre-seed** | $1–2M | Architecture + eval harness + first dossier |
-| **Seed** | $4–8M | Agent MVP, design partners using it |
-| **Series A** | $15–30M | Domain model trained, beating general models on private evals |
-| **Series B** | $40–80M | Host agent GA, production deployments, revenue |
+Our sequence: **build → validate → demonstrate → contracts → revenue → hire**
+([§9.10](09-team-and-hiring.md)). Funding is raised *after* we have something real, to buy
+compute and scale — never to fund salaries during development.
 
-**Alternative:** fund from revenue. Lean path at $4–8M/yr is reachable with 5–10 enterprise
-engagements at $150–400K/yr — slower, but no dilution and no pressure to grow headcount before
-the product is ready.
+| Stage | Amount | When | Milestone to raise on |
+|---|---|---|---|
+| **Founding** | $0 payroll · $0–16K/yr direct | **Now** | Build the entire system ourselves |
+| **Grants & credits** (non-dilutive) | $0–100K | Anytime | GPU credits, academic/research programmes |
+| **Pre-seed** | $1–2M | After MVP validation | Architecture + eval harness + first dossier |
+| **Seed** | $4–8M | After design partners | Agent MVP in production use |
+| **Series A** | $15–30M | After domain model wins | Best-in-domain on private evals |
+| **Series B** | $40–80M | After revenue | Host agent GA, production deployments |
+
+**Primary alternative:** fund from revenue — 5–10 enterprise engagements at $150–400K/yr.
+Slower, no dilution, no pressure to grow before the product is ready.
+
+**Rule:** hiring begins only when revenue or investment can sustain it — not before.
 
 ---
 
-## 10.7 Cost control levers
+## 10.8 Cost control levers
 
 | Lever | Savings |
 |---|---|
-| Remote-first team (non-SF/NYC) | 15–25% on people |
+| **$0 payroll — the founding team builds it** | Eliminates the single largest cost category entirely |
+| **Free GPU tiers + academic/startup credits** | Up to 100% of development compute |
+| **Grants & non-dilutive programmes** | Capital without dilution |
 | Buy OSINT data rather than scrape | Legal safety + often cheaper at scale |
 | Aggressive eval-first (kill bad ideas early) | Avoids months of wasted training |
 | Quantized fast-slot model (FP8/AWQ) | 2–4× inference cost reduction |
 | Content-addressed result caching | Repeat queries ~free |
 | Start with 2 model slots instead of 4 | Defer vision/code slots to Phase 2 |
-| Open-source tooling over commercial | $100–300K/yr |
+| Open-source tooling over commercial | $100–300K/yr (funded reference) |
 
 ---
 
-## 10.8 What you're actually buying
+## 10.9 What you're actually buying
 
 | You spend | You get |
 |---|---|
-| $4–8M, 12 months | A working autonomous security operator, supervised, in production — with vision v1 and self-teaching ingesting daily |
-| $15–30M, 18 months | **Best-in-domain model + system, self-teaching at scale, digital twins, with a data moat competitors can't copy** |
-| $80–165M, 3 years | Scaled product, certified, market-leading, 3D simulation, multiple platforms |
-| $150M+, 3 years | (Frontier) — usually the wrong call for a domain specialist |
+| **$0 payroll, $0–16K/yr** | **The entire system — all 12 layers, all capabilities — built by us** |
+| *Funded reference:* $4–8M, 12 months | A working autonomous security operator in production, with vision v1 and self-teaching ingesting daily |
+| *Funded reference:* $14–30M, 18 months | **Best-in-domain model + system, self-teaching at scale, digital twins, with a data moat competitors can't copy** |
+| *Funded reference:* $58–119M, 3 years | Scaled product, certified, market-leading, 3D simulation, multiple platforms |
+| *Funded reference:* $150M+, 3 years | (Frontier) — usually the wrong call for a domain specialist |
 
 ---
 
-## 10.9 The bottom line
+## 10.10 The bottom line
 
-> **Realistic budget for a genuinely world-class *domain* system:**
-> **$15–30M over 18 months, or $85–165M over 3 years.**
+> **Our budget right now: $0 payroll. The whole project is built by us — the 8–10 founding
+> members.**
 >
-> **Realistic budget to prove the concept and reach first revenue:**
-> **$4–8M over 12 months.**
+> **Real out-of-pocket: $0 to ~$1.3K/month** (free tiers → comfortable), i.e.
+> **$0–16K/year.**
 >
-> **Added cost of the three new pillars** (self-teaching, simulation/3D, computer vision):
-> **+$2–5M/yr** — mostly specialist people and ingestion infrastructure, not compute.
+> The millions in this document are **post-commercialisation reference** — what a funded
+> company would spend to buy what we are building ourselves. They do not describe our current
+> requirements.
+>
+> When we do need capital: **grants and credits first, revenue or investment later — and
+> hiring only then** ([§9.10](09-team-and-hiring.md)).
 
-Anything meaningfully below that is a chatbot with a security skin — which is exactly what
-you said you don't want.
+One thing that does **not** change with budget: the engineering standard. Anything built below
+the quality bar in [§9.5](09-team-and-hiring.md) isn't worth building at all.

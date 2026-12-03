@@ -235,10 +235,14 @@ No model version ships unless:
 
 ## 4.5 What "world class" costs, honestly
 
-| Level | What it means | Investment |
+> **Founding phase (now): built by us — the 8–10 founding members — for $0 payroll.** The
+> figures below are what a *funded company* would spend to buy the same outcome
+> ([§10](10-budget-and-cost.md)).
+
+| Level | What it means | Investment (funded reference) |
 |---|---|---|
 | **Competitive** | Beats general chatbots on cyber tasks | $3–8M, 6–9 mo |
-| **Best-in-domain** | Top of every cyber benchmark, operational product | $15–30M, 12–18 mo |
+| **Best-in-domain** | Top of every cyber benchmark, operational product | $14–30M, 12–18 mo |
 | **Frontier** | Arguably the best security AI system on earth | $100M+, 24–48 mo |
 
 **The realistic claim for Xin at Path B, 18 months in:** *best-in-domain* — measurably better

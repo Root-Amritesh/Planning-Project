@@ -201,43 +201,65 @@ gantt
 > There is no shortcut to "world class." But you do **not** need to pretrain a frontier model
 > to get 90% of the value — see [Model Strategy](docs/04-model-strategy.md).
 
-### 👥 How big a team?
+### 👥 Who's building it?
 
-| Phase | Headcount | Focus |
+**Us — the founding team: 8–10 college members, including the founder.** The entire project is
+built by us, collaboratively, at our own pace. No hired team, no funded headcount — every member
+owns multiple technical domains and contributes directly to building the technology.
+
+| Phase | Team | Focus of the founding team |
 |:---|:---:|:---|
-| **0 · Foundation** | 8–12 | Architecture, policy gate, evals, tool bus |
-| **1 · Agent MVP** | 20–30 | Capabilities, planner, reporting, vision v1 |
-| **2 · Model + self-teaching** | 50–80 | Training, cyber range, data pipeline |
-| **3 · Autonomy** | 80–120 | Host agent, IR, red team, twins, 3D |
-| **4 · World-class** | 100–150 | Hardening, product, research, compliance |
+| **0 · Foundation** | **8–10** | Architecture, policy gate, evals, tool bus |
+| **1 · Agent MVP** | **8–10** | Capabilities, planner, reporting, vision v1 |
+| **2 · Model + self-teaching** | **8–10** | Training, cyber range, data pipeline |
+| **3 · Autonomy** | **8–10** | Host agent, IR, red team, twins, 3D |
+| **4 · World-class** | **8–10** | Hardening, research depth, compliance groundwork |
 
-**The rarest hire:** someone who is *both* a strong ML engineer and a practicing security
-professional. There are perhaps a few hundred on earth — find them, pay them well.
+**Hiring happens later** — only after commercialisation, funded by revenue or investment, and only
+as the business genuinely requires it.
 
-➡️ [Full skill matrix & priority hires](docs/09-team-and-hiring.md)
+**Our rarest asset:** someone who is *both* a strong ML engineer and a practicing security
+professional. We can't hire that profile — so we cross-train into it.
+
+➡️ [Founding seats, skill matrix & future hiring](docs/09-team-and-hiring.md)
 
 ### 💰 How much?
 
+**Right now: $0 payroll.** We build the entire project ourselves — the costs below are what a
+*funded company* would spend, kept as reference for the day we commercialise.
+
+**Our actual founding-phase out-of-pocket costs:**
+
+| Budget tier | Cost | What it covers |
+|:---|---:|:---|
+| 🆓 **Zero-cost** | **$0** | Free GPU tiers (Colab/Kaggle/HF), free cloud, open data, OSS everything |
+| 🟢 **Minimal** | **$50–250/mo** | Burst GPU for training runs, a domain, a few paid APIs |
+| 🟡 **Comfortable** | **$250–1K/mo** | Consistent GPU access, paid data feeds, occasional legal review |
+
+> The constraint in the founding phase is **time, not money** — we pay with pace, never with
+> quality.
+
+**Reference — what it costs a funded company (post-commercialisation):**
+
 ```mermaid
 xychart-beta
-    title "Cost by path (USD millions)"
+    title "Funded-company reference cost (USD millions)"
     x-axis ["Lean 1yr", "Lean 3yr", "Serious 1yr", "Serious 3yr", "Frontier 3yr"]
     y-axis "USD M" 0 --> 500
-    bar [6, 40, 22, 125, 325]
+    bar [6, 40, 22, 88, 325]
 ```
 
-| Path | 12-month | 3-year | What you get |
+| Path (funded reference) | 12-month | 3-year | What you get |
 |:---|---:|---:|:---|
-| 🟢 **Lean** — open weights + great harness | **$4–8M** | $26–54M | Working operator in year one |
-| 🟡 **Serious** — in-house post-training | **$15–30M** | $85–165M | **Best-in-domain + a moat nobody can copy** |
+| 🟢 **Lean** — open weights + great harness | $4–8M | $26–54M | Working operator in year one |
+| 🟡 **Serious** — in-house post-training | $14–30M | $58–119M | **Best-in-domain + a moat nobody can copy** |
 | 🔴 **Frontier** — pretrain your own base | $60M+ | $150–500M+ | Usually the wrong call for a specialist |
 
-**The three new pillars** (self-teaching, simulation/3D, vision) add **+$2–5M/yr** — mostly
-specialist people, not compute.
-
-**Recommendation: start Lean, go Serious at month 6–9.** Your moat isn't the base model —
-everyone can download the same one. It's your **verified trajectory corpus + your cyber range**,
-which competitors cannot download.
+**Strategy still applies to us now:** we follow the **Lean** approach (open weights + strong
+harness + evals), graduate to **Serious**-style in-house training as compute budget allows, and
+never consider **Frontier** unfunded. The moat isn't the base model — everyone can download the
+same one. It's your **verified trajectory corpus + your cyber range**, which competitors cannot
+download.
 
 ➡️ [Full cost model](docs/10-budget-and-cost.md)
 
@@ -333,8 +355,8 @@ which competitors cannot download.
 | [06](docs/06-security-governance-and-access.md) | **Governance & Access** | Roles, scope tokens, audit, kill switch |
 | [07](docs/07-self-evaluation-and-red-team.md) | **Self-Evaluation** | How Xin attacks its own architecture |
 | [08](docs/08-roadmap-timeline.md) | **Roadmap & Timeline** | Phase-by-phase with exit criteria |
-| [09](docs/09-team-and-hiring.md) | **Team & Hiring** | Headcount, skill matrix, comp, priority hires |
-| [10](docs/10-budget-and-cost.md) | **Budget & Cost** | Line-item cost model, 3 scenarios |
+| [09](docs/09-team-and-hiring.md) | **Team & Hiring** | 8–10 founding seats, skill matrix, future hiring |
+| [10](docs/10-budget-and-cost.md) | **Budget & Cost** | Founding $0-payroll budget + funded reference scenarios |
 | [11](docs/11-risks-legal-and-ethics.md) | **Risks, Legal & Ethics** | Threat model, legal design rules, misuse resistance |
 | [12](docs/12-self-learning-flywheel.md) | 🧠 **Self-Teaching Engine** | Surface/deep/dark ingestion → practice → gated promotion |
 | [13](docs/13-simulation-engine.md) | 🎮 **Simulation & 3D** | What-if · range · digital twin · immersive 3D |
