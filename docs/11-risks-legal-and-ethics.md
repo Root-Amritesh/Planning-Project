@@ -64,7 +64,7 @@ $100–200K/yr (in [§10.2](10-budget-and-cost.md)).
 
 ---
 
-## 11.3 Threat model — ways ARGUS could go wrong
+## 11.3 Threat model — ways Xin could go wrong
 
 ### A. Misuse by authorized users
 
@@ -75,7 +75,7 @@ $100–200K/yr (in [§10.2](10-budget-and-cost.md)).
 | Insider uses OSINT on private individuals | Medium | High | Role gating, jurisdiction filters, audit + anomaly detection, cross-engagement isolation |
 | Operator exports sensitive findings improperly | Medium | Medium | Classification labels, redaction, watermarking, DLP on exports |
 
-### B. Compromise of ARGUS itself
+### B. Compromise of Xin itself
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
@@ -87,14 +87,14 @@ $100–200K/yr (in [§10.2](10-budget-and-cost.md)).
 | Model weights exfiltrated | Low | Medium | Encrypted, attested, self-hosted deployments |
 | Audit log tampering | Low | Severe | Hash chain + dual-write to separate trust domain + external verification |
 
-### C. Capability misuse by an adversary who obtains ARGUS
+### C. Capability misuse by an adversary who obtains Xin
 
 | Risk | Mitigation |
 |---|---|
 | Full offensive toolkit in adversary hands | Identity-bound access, hardware keys, no anonymous mode, kill switch, remote revocation |
 | Undetectable operations | Every action logged + dual-written; engagements are attributable |
 
-**The core insight:** ARGUS should be *harder* to abuse than the existing toolkit it replaces —
+**The core insight:** Xin should be *harder* to abuse than the existing toolkit it replaces —
 because every action is authenticated, scoped, and logged, whereas today's tooling is
 unattributable by default.
 
@@ -141,7 +141,7 @@ unattributable by default.
 | 5 | **Kill switch works** | Tested quarterly; revokes all engagements, agent → read-only |
 | 6 | **Restricted capabilities gated** | Malware generation: air-gap + dual control + watermarking, off by default |
 | 7 | **Third parties can verify** | External audit of policy gate + annual pen test + bug bounty |
-| 8 | **Responsible disclosure** | Coordinated disclosure program for vulnerabilities in ARGUS |
+| 8 | **Responsible disclosure** | Coordinated disclosure program for vulnerabilities in Xin |
 
 ### What we explicitly will not build
 
@@ -167,7 +167,7 @@ unattributable by default.
 5. **Data minimization.** Collect only what the task requires. Retain per policy. Delete after.
 6. **Protect the vulnerable.** OSINT tools must not become stalking tools. Jurisdiction gates,
    role gating, and audit exist for this reason.
-7. **Honest reporting.** If ARGUS didn't find something, it says so. Confidence and coverage
+7. **Honest reporting.** If Xin didn't find something, it says so. Confidence and coverage
    are disclosed, not oversold.
 
 ---
@@ -214,7 +214,7 @@ Small standing group: Program Lead + Head of Security + Legal + an independent e
 Owns:
 - Restricted-capability enablement decisions
 - Policy exception approvals
-- Incident response for ARGUS-related misuse
+- Incident response for Xin-related misuse
 - Access tier escalations (T3 grants)
 
 ---
@@ -224,10 +224,10 @@ Owns:
 | Scenario | Response |
 |---|---|
 | Scope violation detected | Immediate suspension, engagement halted, investigation, notify client |
-| ARGUS compromised | Kill switch, isolate, forensic preserve, notify affected parties per law |
+| Xin compromised | Kill switch, isolate, forensic preserve, notify affected parties per law |
 | Audit chain broken | Global suspend, investigate — treat as potential compromise |
 | Misuse by operator | Revoke access, preserve evidence, legal review, client notification |
-| Vulnerability in ARGUS reported | Coordinated disclosure, patch, notify deployed customers |
+| Vulnerability in Xin reported | Coordinated disclosure, patch, notify deployed customers |
 
 ---
 

@@ -2,7 +2,7 @@
 
 > *"It creates simulations to test possibilities — including real-life 3D simulations."*
 
-ARGUS doesn't just act on the world; it **rehearses**. Before executing, it can model the
+Xin doesn't just act on the world; it **rehearses**. Before executing, it can model the
 outcome. To practice, it builds entire simulated worlds. To explain, it renders them in 3D.
 
 ---
@@ -60,7 +60,7 @@ blocker — but high-risk predictions auto-escalate to human approval.
 
 ### S2 · Cyber Range (autonomous practice environment)
 
-**Job:** reproducible simulated networks where ARGUS practices and is scored.
+**Job:** reproducible simulated networks where Xin practices and is scored.
 
 | Property | Design |
 |---|---|
@@ -69,7 +69,7 @@ blocker — but high-risk predictions auto-escalate to human approval.
 | Two-sided | Blue scenarios (IR, planted malware) + Red scenarios (authorized targets) |
 | Generative | Scenarios synthesized from real-world patterns + self-generated variants ([12 §12.5](12-self-learning-flywheel.md)) |
 | Scale | 1,000+ variants at maturity; thousands of runs/day |
-| Held-out | Test set ARGUS never trains on — the only honest score |
+| Held-out | Test set Xin never trains on — the only honest score |
 | Full telemetry | Every syscall, packet, and action recorded → training signal + evidence |
 
 **This is the RL environment.** Reward = objective ground truth. No human labeling needed.
@@ -84,7 +84,7 @@ Detail on range-as-a-training-environment → [04 · Model Strategy §4.2 Stage 
 
 ```
 CLIENT ENVIRONMENT                 DIGITAL TWIN
-(real, must not be                 (ARGUS may freely
+(real, must not be                 (Xin may freely
  disturbed during ops)              experiment inside)
         │                                  │
         ├── read-only discovery ──► build twin
@@ -101,7 +101,7 @@ CLIENT ENVIRONMENT                 DIGITAL TWIN
 ```
 
 **Why it matters:** IR and red-team work on production systems carries real risk of collateral
-damage. A digital twin lets ARGUS rehearse the entire operation, discover what breaks, and
+damage. A digital twin lets Xin rehearse the entire operation, discover what breaks, and
 arrive with a validated plan — the same reason airlines train on simulators.
 
 **Construction inputs:** IaC, CMDB, discovery scans (passive), cloud APIs, architecture docs,
@@ -193,7 +193,7 @@ disagree with the evidence because it's a rendering of it.
 ┌────────┐  ┌─────────────┐
 │ SIM    │  │ SIMULATED   │
 │ ACTORS │  │ TELEMETRY   │
-│ (ARGUS,│  │ full capture│
+│ (Xin,│  │ full capture│
 │  hosts,│  │ → evidence  │
 │  users,│  │   store     │
 │  threats)  └──────┬──────┘

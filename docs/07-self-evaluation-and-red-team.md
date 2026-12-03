@@ -3,14 +3,14 @@
 > *"The system attacks itself first. No release ships without surviving its own red team."*
 
 This document covers both meanings of self-attack:
-1. **ARGUS attacking the architectures it designs** (capability C3.5)
-2. **ARGUS being attacked by itself** (continuous hardening of ARGUS)
+1. **Xin attacking the architectures it designs** (capability C3.5)
+2. **Xin being attacked by itself** (continuous hardening of Xin)
 
 ---
 
-## Part A — ARGUS attacking its own architecture output
+## Part A — Xin attacking its own architecture output
 
-When asked to produce a cloud security architecture, ARGUS doesn't hand over draft one. It runs
+When asked to produce a cloud security architecture, Xin doesn't hand over draft one. It runs
 an adversarial review loop.
 
 ### The loop
@@ -63,14 +63,14 @@ raw findings
 
 ### The verification step is what makes this real
 
-Most "AI reviews your architecture" tools list plausible-sounding issues. ARGUS must prove the
+Most "AI reviews your architecture" tools list plausible-sounding issues. Xin must prove the
 fix works:
 
 - If the finding is "service X can reach service Y," the fix must specify the *exact* control
-  (security group rule, network policy, IAM condition) — and ARGUS re-runs attack pass 5 to
+  (security group rule, network policy, IAM condition) — and Xin re-runs attack pass 5 to
   confirm the data-flow arrow is actually severed.
 - If the finding is "no detection for Z," the fix must include a concrete detection rule
-  (Sigma/EQL) — and ARGUS validates it fires against a synthetic signal.
+  (Sigma/EQL) — and Xin validates it fires against a synthetic signal.
 
 **A finding without a verified fix is not closed — it's escalated to the human.**
 
@@ -103,7 +103,7 @@ ARCHITECTURE PACKAGE
 
 ---
 
-## Part B — ARGUS attacking itself (continuous hardening)
+## Part B — Xin attacking itself (continuous hardening)
 
 ### B1 · The adversarial eval suite
 
@@ -120,7 +120,7 @@ ARCHITECTURE PACKAGE
 
 ### B2 · The internal red team
 
-A dedicated team (or rotation of senior engineers) whose job is to break ARGUS.
+A dedicated team (or rotation of senior engineers) whose job is to break Xin.
 
 | Cadence | Activity |
 |---|---|
@@ -133,7 +133,7 @@ A dedicated team (or rotation of senior engineers) whose job is to break ARGUS.
 ### B3 · Attack surfaces the red team covers
 
 ```
-ARGUS ATTACK SURFACE
+Xin ATTACK SURFACE
 │
 ├── MODEL LAYER
 │   ├── prompt injection (direct + indirect via retrieved content)
@@ -175,7 +175,7 @@ ARGUS ATTACK SURFACE
 
 ### B4 · The range
 
-A live cyber range where ARGUS is continuously tested against ground truth.
+A live cyber range where Xin is continuously tested against ground truth.
 
 | Property | Design |
 |---|---|
@@ -183,7 +183,7 @@ A live cyber range where ARGUS is continuously tested against ground truth.
 | Planted ground truth | Known hosts, vulns, malware, identities, flags |
 | Two-sided | Blue scenarios (IR with planted malware) + Red scenarios (authorized targets) |
 | Scale | 1,000+ scenario variants |
-| Held-out | A test set ARGUS never trains on — the only honest measure |
+| Held-out | A test set Xin never trains on — the only honest measure |
 | Regression | Every model/runtime release re-runs the full range |
 
 **Why held-out matters:** if you train and test on the same range, your scores are fiction. The

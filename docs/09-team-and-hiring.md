@@ -89,7 +89,7 @@ SECURITY ENGINEERING (30–35)
 ├── Capability: Architecture & threat modeling (4–5)
 ├── Capability: Incident response (5–6)
 ├── Capability: Red team ops (5–6)
-├── Internal red team — attacks ARGUS (4–5)     ← never cut this
+├── Internal red team — attacks Xin (4–5)     ← never cut this
 ├── Malware analysis / reverse engineering (3–4)
 └── Threat intel & detection engineering (3–4)
 
@@ -198,7 +198,7 @@ GO-TO-MARKET (Phase 4, 10–15)
 4. **Agent Runtime Lead** — the difference between a demo and a product
 5. **Cyber Range Lead** — without a range, RL is impossible
 6. **Host Agent / Systems Lead** — kernel work is unforgiving; needs a real expert
-7. **Internal Red Team Lead** — someone whose full-time job is breaking ARGUS
+7. **Internal Red Team Lead** — someone whose full-time job is breaking Xin
 8. **Data/Corpus Lead** — data quality is the model quality
 9. **Evaluation Lead** — builds the harness that everything else is measured against
 10. **Program Lead** — holds the vision and says no to scope creep

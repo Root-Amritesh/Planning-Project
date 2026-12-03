@@ -38,7 +38,7 @@ L9 provides vision to every capability; L9's screen operation drives L6 tools
 
 **Job:** turn plain language into a typed, validated task contract.
 
-- **Interfaces:** CLI (`argus "recon acme corp"`), Web console, API, voice.
+- **Interfaces:** CLI (`Xin "recon acme corp"`), Web console, API, voice.
 - **Intent parser:** converts the utterance into a `TaskSpec`:
 
 ```json
@@ -53,7 +53,7 @@ L9 provides vision to every capability; L9's screen operation drives L6 tools
 }
 ```
 
-- **Clarification protocol:** if a required field is ambiguous, ARGUS asks **one** short question
+- **Clarification protocol:** if a required field is ambiguous, Xin asks **one** short question
   — never a chain of interrogations. Missing optional fields get sensible defaults.
 - **Fast path:** the intent parser is a small, fast model (<800ms) so the operator never waits
   before work begins.
@@ -210,7 +210,7 @@ Full training strategy → [04 · Model Strategy](04-model-strategy.md)
 - **Memory is scoped.** Case data from Engagement A is never visible to Engagement B without
   explicit cross-engagement authorization. Prevents data bleed between clients.
 - **Feedback loop.** After each task, outcomes write back to semantic/episodic memory — this is
-  how ARGUS gets faster and better over time (the data flywheel).
+  how Xin gets faster and better over time (the data flywheel).
 
 ---
 
@@ -268,7 +268,7 @@ Integration catalog → [05 · Agent Runtime & Tools](05-agent-runtime-and-tools
 
 ### Why micro-VMs, not containers
 
-Containers share the host kernel. ARGUS runs hostile-adjacent code (analyzing malware, testing
+Containers share the host kernel. Xin runs hostile-adjacent code (analyzing malware, testing
 exploits). A kernel escape from a container reaches the host. Firecracker gives hardware-level
 isolation at near-container cost. This is non-negotiable for the malware-handling use cases in C5.
 
@@ -283,7 +283,7 @@ isolation at near-container cost. This is non-negotiable for the malware-handlin
 │  BOOT                                                    │
 │  Secure Boot → measured boot → signed service start      │
 ├──────────────────────────────────────────────────────────┤
-│  ARGUS HOST AGENT                                        │
+│  Xin HOST AGENT                                        │
 │                                                          │
 │  ┌────────────────────┐   ┌───────────────────────────┐  │
 │  │ TELEMETRY (eBPF)   │   │ ROOT BROKER (minimal)     │  │
@@ -391,7 +391,7 @@ weakness signals from evals ──► targeted drill generation ──► re-eva
 
 - **Acquisition:** passive collection from all three web layers, provenance-tagged, malware
   sandboxed on ingest, PII-minimized, legal basis recorded.
-- **Self-generation:** ARGUS manufactures its own scenarios, trajectories, adversarial variants,
+- **Self-generation:** Xin manufactures its own scenarios, trajectories, adversarial variants,
   and self-play matchups — the teaching material is made by itself.
 - **Practice:** weakness-driven drilling — it finds its own gaps and trains them.
 - **The safety line:** learning is autonomous; **deployment of learned behavior is not.**
@@ -406,17 +406,17 @@ Full spec → [12 · Self-Teaching Engine](12-self-learning-flywheel.md)
 Runs continuously against every layer:
 
 - **Adversarial evals** against the models (prompt injection, tool abuse, scope escape)
-- **Architecture self-attack** on any architecture ARGUS produces (C3.5)
-- **Range regression** — a live cyber range where ARGUS is re-tested on known scenarios
+- **Architecture self-attack** on any architecture Xin produces (C3.5)
+- **Range regression** — a live cyber range where Xin is re-tested on known scenarios
 - **Release gate** — no version ships unless it passes the full suite
 
 Detail → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-red-team.md)
 
 ---
 
-## 3.3 Cross-cutting: Security of ARGUS itself
+## 3.3 Cross-cutting: Security of Xin itself
 
-ARGUS is a high-value target. Threat model it accordingly.
+Xin is a high-value target. Threat model it accordingly.
 
 | Threat | Mitigation |
 |---|---|
@@ -447,7 +447,7 @@ ARGUS is a high-value target. Threat model it accordingly.
 
 ## 3.5 Data flow — one example end-to-end
 
-**`argus "recon acme corp"`**
+**`Xin "recon acme corp"`**
 
 ```
 t+0.0s   L0 parses → TaskSpec{C1.RECON, "Acme Corp"}

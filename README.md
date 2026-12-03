@@ -1,207 +1,367 @@
-# ARGUS — Autonomous Cyber Intelligence System
+<div align="center">
 
-> **Codename:** ARGUS
-> **Status:** 🟦 Planning Phase — Architecture & Roadmap
-> **Repo:** `Root-Amritesh/Planning-Project`
-> **Classification of this document:** Internal Planning / Unrestricted
+<!-- ─────────────────────────  XIN  ───────────────────────── -->
 
----
+<img src="assets/logo.svg" alt="Xin logo" width="140" height="140">
 
-## 1. What this project is
+# ⬡ XIN
 
-ARGUS is a **domain-specialized autonomous AI system for cybersecurity** — not a chatbot, not a
-copilot that waits for you to write prompts.
+### *The Autonomous Cyber Intelligence System*
 
-You talk to it like you talk to a senior human operator:
+**Not a chatbot. Not a copilot. An operator.**
 
-| You say | ARGUS does |
-|---|---|
-| *"Recon this company: `Acme Corp`"* | Full external recon — DNS, ASN, subdomains, employees, tech stack, breach exposure, footprint. Returns a structured dossier in minutes. |
-| *"OSINT on this person / this image"* | Identity correlation, username pivoting, face/EXIF/metadata analysis, social graph, data-breach linkage. |
-| *"Write me a cloud security architecture"* | Produces a reference architecture, then **attacks its own design**, finds the flaws, patches them, and hands you a hardened version + a findings report. |
-| *"Find everything on this company"* | Multi-source intelligence fusion with citations and confidence scores. |
-| *"This machine is infected — take it and clean it"* | Assumes host control through its privileged agent, performs containment, eradication, recovery, and emits a full timeline incident report. |
-| *"Run a red team op against this target (authorized)"* | Executes an engagement-scoped offensive operation under signed Rules of Engagement. |
-| *"Teach yourself new stuff"* | Ingests from **surface, deep, and dark web**, distills it into knowledge, generates its own practice scenarios, drills its weak spots, and improves — through a gated release cycle. |
-| *"Simulate what would happen if…"* | Runs what-if prediction, spins up full cyber ranges, builds a **digital twin** of a client environment, and renders **real 3D immersive simulations** of networks, attack paths, and facilities. |
-| *(any image, screenshot, video, document, diagram)* | **Computer vision** is a first-class function: image OSINT, document/diagram comprehension, screen/UI operation, video analysis, facility assessment. |
+[![Status](https://img.shields.io/badge/status-planning-22D3EE?style=for-the-badge&logo=terminal&logoColor=black)](#what-xin-is)
+[![Layers](https://img.shields.io/badge/architecture-12--layer-8B5CF6?style=for-the-badge)](#architecture)
+[![Docs](https://img.shields.io/badge/docs-15%20files-0EA5E9?style=for-the-badge)](#documentation)
+[![SelfTeaching](https://img.shields.io/badge/self--teaching-yes-10B981?style=for-the-badge&logo=openai&logoColor=black)](#the-four-pillars)
+[![Gate](https://img.shields.io/badge/access-gated%20%26%20scoped-F59E0B?style=for-the-badge&logo=lock&logoColor=black)](#access--governance)
 
-The core idea: **one command = one complete job**, executed fast, with evidence, and without
-hand-holding — and a system that **gets better every week it runs**.
+<img src="assets/banner.svg" alt="Xin banner" width="100%">
+
+</div>
 
 ---
 
-## 2. What ARGUS is *not*
+## <img src="assets/logo.svg" alt="" width="22"> What Xin Is
 
-- ❌ A general chat assistant with a security skin.
-- ❌ A wrapper around a single API call with a big system prompt.
-- ❌ An unattended, ungoverned offensive tool.
-- ❌ Something you deploy without authorization controls.
+Xin is a **domain-specialized autonomous AI for cybersecurity**. You give it an outcome in
+plain language — the way you'd brief a human operator — and it does the whole job: plans,
+executes, verifies, and returns a finished, evidenced deliverable.
 
-ARGUS is **gated by design**. Access is restricted to vetted defensive operators, red-team leads,
-and designated leadership. Every action is authorized, scoped, logged, and attributable.
+> *"Recon Acme Corp"* → full cited dossier in under 10 minutes.
+> *"This machine is infected, take it"* → contained, cleaned, and a complete incident report.
+> *"Attack this system — you have authorization"* → an engagement-scoped red-team operation.
+
+**Every action is scoped, logged, and attributable. Nothing runs without a signed authorization.**
+
+### The one-liner
+
+<table>
+<tr><td>
+
+**Xin = one command → one complete job → real evidence → no hand-holding — and it gets better
+every week it runs.**
+
+</td></tr>
+</table>
 
 ---
 
-## 3. Architecture at a glance
+## <img src="assets/logo.svg" alt="" width="22"> See It In Action
 
+| You say | Xin does |
+|:---|:---|
+| 🗣️ *"Recon this company: `Acme Corp`"* | Resolves the entity, fans out across DNS, certificates, ASN, tech stack, people, exposure & breaches — returns a **structured dossier, every claim cited** |
+| 🗣️ *"OSINT on this person / this image"* | Username pivoting, breach correlation, social graph, EXIF recovery, perceptual hashing, face & reverse-image pivoting |
+| 🗣️ *"Write me a cloud security architecture"* | Drafts it, then **attacks its own design** six different ways, patches every flaw it finds, re-attacks, and hands you a hardened package |
+| 🗣️ *"Find everything on this company"* | Multi-source intelligence fusion with confidence scores and a full source appendix |
+| 🗣️ *"This system has malware — take it and clean it"* | Takes host control, contains, eradicates, recovers — then emits a **minute-by-minute timeline of how it drove the attacker out** |
+| 🗣️ *"Hack into this system (authorized)"* | Chief Red Team Officer execution — strictly inside signed Rules of Engagement |
+| 🗣️ *"Teach yourself"* | Ingests **surface, deep & dark web**, distills it, writes its own practice scenarios, drills its weak spots — through a **human-gated** release cycle |
+| 🗣️ *"Simulate what happens if…"* | What-if prediction in seconds · full cyber ranges · **digital twins** of client environments · **real 3D immersive simulations** |
+| 🖼️ *Any image, screenshot, video, document* | **Computer vision** is a first-class sense — reads them, reasons over them, acts on them |
+
+---
+
+## <img src="assets/logo.svg" alt="" width="22"> The Four Pillars
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ⚡ 1 · Autonomous Operator
+Not a Q&A machine. A **plan → execute → verify → replan** runtime with parallel fan-out,
+bounded retries, and a verifier that proves every step before calling it done.
+
+- Task DAG planning, not a chain
+- Sub-second intent parsing
+- Hard latency & cost budgets on everything
+- Deterministic replay of every run
+
+➡️ [Capability map](docs/02-capability-map.md) · [Runtime](docs/05-agent-runtime-and-tools.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🧠 2 · Self-Teaching
+It finds its own gaps and drills them.
+
+- Ingests **surface / deep / dark web** — provenance-tagged, malware-sandboxed
+- Generates its own scenarios, trajectories & adversarial variants
+- **Self-play**: Xin-vs-Xin in simulation
+- *Autonomy in learning. Human authority in deployment.*
+
+➡️ [Self-Teaching Engine](docs/12-self-learning-flywheel.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎮 3 · Simulation & 3D
+Rehearse before you act.
+
+- **S1** What-if prediction — before any consequential action
+- **S2** Cyber range — reproducible worlds with ground truth (powers RL)
+- **S3** Digital twin — rehearse IR/red-team ops without touching production
+- **S4** Real-time **3D** — walk the network, watch attack paths move, scrub the timeline
+
+➡️ [Simulation & 3D Engine](docs/13-simulation-engine.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 👁️ 4 · Computer Vision
+It has eyes.
+
+- Image OSINT · document & diagram reading
+- **Screen/UI operation** — drives GUI tools like a human (big IR unlock)
+- Video analysis · facility assessment
+- Report & 3D scene generation
+
+➡️ [Computer Vision](docs/14-computer-vision.md)
+
+</td>
+</tr>
+</table>
+
+---
+
+## <img src="assets/logo.svg" alt="" width="22"> Architecture
+
+```mermaid
+flowchart TB
+    OP["<b>L0 · OPERATOR</b><br/>Voice · CLI · Console — plain-language tasking"]
+    GATE["<b>L1 · POLICY GATE</b> ⛔<br/>RBAC · signed ROE tokens · deny-by-default<br/><i>the Constitution — L5 unbounded mode does not exist</i>"]
+    ORCH["<b>L2 · ORCHESTRATION</b><br/>intent → task DAG → executor → verify → replan"]
+    MODEL["<b>L3 · MODEL LAYER</b><br/>router: fast · deep · code · vision · long-context"]
+    MEM["<b>L4 · MEMORY</b><br/>case files · evidence store · hash-chained"]
+    TOOLS["<b>L5 · TOOL BUS</b><br/>typed · rate-limited · re-checks scope"]
+    EXEC["<b>L6 · EXECUTION PLANE</b><br/>Firecracker micro-VMs · egress allowlist"]
+    HOST["<b>L7 · HOST AGENT</b><br/>boots with system · eBPF telemetry · brokered root"]
+    OUT["<b>L8 · REPORTING &amp; EVIDENCE</b><br/>ATT&amp;CK-mapped · tamper-evident"]
+    VIS["<b>L9 · VISION</b> 👁️<br/>image · document · screen · video · facility"]
+    SIM["<b>L10 · SIMULATION</b> 🎮<br/>what-if · range · digital twin · 3D"]
+    LEARN["<b>L11 · SELF-LEARNING</b> 🧠<br/>surface/deep/dark → distill → practice → gated promotion"]
+
+    OP --> GATE --> ORCH
+    ORCH --> MODEL
+    ORCH --> MEM
+    ORCH --> TOOLS --> EXEC --> HOST --> OUT
+    OUT --> VIS --> SIM --> LEARN
+    LEARN -.->|"improves"| MODEL
+
+    classDef gate fill:#7f1d1d,stroke:#ef4444,color:#fff
+    classDef newPillar fill:#1e1b4b,stroke:#8b5cf6,color:#fff
+    class GATE gate
+    class VIS,SIM,LEARN newPillar
 ```
-┌─────────────────────────────────────────────────────────────────────────┐
-│  OPERATOR LAYER                                                         │
-│  Voice / CLI / Web Console  ·  Natural-language tasking ("do X")        │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼─────────────────────────────────────────┐
-│  L1 · IDENTITY, AUTHORITY & POLICY GATE  (the "Constitution")           │
-│  RBAC · signed engagement scopes (ROE tokens) · capability classes      │
-│  human-in-the-loop for high-risk · deny-by-default                      │
-└───────────────────────────────┬─────────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼─────────────────────────────────────────┐
-│  L2 · ORCHESTRATION CORE                                                │
-│  Intent parser → task DAG planner → executor loop → recovery/replan     │
-└──────┬───────────────────────────────┬─────────────────────────┬───────┘
-       │                               │                         │
-┌──────▼──────────┐  ┌─────────────────▼──────────┐  ┌───────────▼──────┐
-│ L3 · MODEL      │  │ L4 · MEMORY & KNOWLEDGE    │  │ L5 · TOOL BUS   │
-│ LAYER (router)  │  │ case files · episodic ·     │  │ typed tools,    │
-│ fast / deep /   │  │ semantic · evidence store   │  │ MCP-style,      │
-│ vision / code   │  │ (hash-chained, tamper-evident)│ │ rate-limited   │
-└──────┬──────────┘  └────────────────────────────┘  └───────────┬──────┘
-       │                                                        │
-┌──────▼────────────────────────────────────────────────────────▼───────┐
-│  L6 · EXECUTION PLANE (disposable isolation)                           │
-│  Firecracker/gVisor micro-VMs per task · egress allowlists · no       │
-│  lateral movement outside scope · full packet & syscall capture       │
-└───────────────────────────────┬───────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼───────────────────────────────────────┐
-│  L7 · HOST AGENT (boots with the system)                               │
-│  signed service + eBPF sensors + minimal root broker                  │
-│  (kernel visibility, policy-enforced privilege — NOT raw root)        │
-└───────────────────────────────┬───────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼───────────────────────────────────────┐
-│  L8 · OUTPUT, EVIDENCE & REPORTING                                     │
-│  MITRE ATT&CK-mapped reports · forensics timeline · signed artifacts  │
-└───────────────────────────────────────────────────────────────────────┘
 
-┌───────────────────────────────▼───────────────────────────────────────┐
-│  L9 · VISION LAYER (first-class sense)                                │
-│  image OSINT · document/diagram reading · screen/UI operation ·       │
-│  video analysis · facility assessment · report/3D generation          │
-└───────────────────────────────┬───────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼───────────────────────────────────────┐
-│  L10 · SIMULATION PLANE                                               │
-│  what-if prediction · cyber range · digital twins · 3D immersive sim  │
-└───────────────────────────────┬───────────────────────────────────────┘
-                                │
-┌───────────────────────────────▼───────────────────────────────────────┐
-│  L11 · KNOWLEDGE ACQUISITION & SELF-LEARNING                          │
-│  surface/deep/dark web ingestion → distill → self-generate practice   │
-│  → drill weak spots → evaluate → HUMAN-GATED promotion                │
-└───────────────────────────────┘
+> **Three independent verifications** of every scope token (L1 → L5 → L7). A compromised
+> orchestrator *still* can't act outside authorization.
 
-        ┌───────────────────────────────────────────────┐
-        │  CROSS-CUTTING · SELF-EVALUATION LOOP          │
-        │  red-team-the-system · adversarial evals ·     │
-        │  regression range · continuous hardening       │
-        └───────────────────────────────────────────────┘
-```
+Full detail → [System Architecture](docs/03-system-architecture.md)
 
 ---
 
-## 4. The honest answer to your three questions
+## <img src="assets/logo.svg" alt="" width="22"> The Honest Answers
 
-### ⏱ How long?
+### ⏱️ How long?
+
+```mermaid
+gantt
+    title Xin roadmap (T0 → 48 months)
+    dateFormat  YYYY-MM
+    axisFormat  %b %y
+    section Foundation
+    Skeleton: gate · audit · sandbox        :a1, 2027-01-01, 3M
+    section Delivery
+    Agent MVP (recon + OSINT + vision v1)   :a2, after a1, 6M
+    Self-teaching loop v1                   :a3, 2027-07-01, 6M
+    section Intelligence
+    Cyber range + RL domain model           :a4, 2027-10-01, 9M
+    Digital twins + vision across caps      :a5, 2028-01-01, 12M
+    section Autonomy
+    Autonomous ops + host agent             :a6, 2028-01-01, 12M
+    3D immersive + full self-improvement    :a7, 2028-07-01, 12M
+    section World class
+    Best-in-class + third-party validation  :a8, 2029-01-01, 18M
+```
 
 | Milestone | When |
-|---|---|
-| Working agent MVP (recon + OSINT, human-supervised) | **3–6 months** |
-| Self-teaching loop v1 (ingestion + auto-generated practice) | **6–12 months** |
-| Cyber range at scale + RL-trained domain model | **9–15 months** |
-| Digital twins + computer vision across all capabilities | **12–18 months** |
-| Autonomous multi-stage ops + privileged host agent | **12–24 months** |
-| 3D immersive simulation + full self-improvement cycle | **18–30 months** |
-| Genuinely world-class / best-in-class | **24–48 months** |
+|:---|:---|
+| Working agent MVP (supervised) | **3–6 months** |
+| Self-teaching loop v1 | **6–12 months** |
+| Cyber range at scale + RL-trained model | **9–15 months** |
+| Digital twins + CV across all capabilities | **12–18 months** |
+| Autonomous ops + privileged host agent | **12–24 months** |
+| 3D immersive + full self-improvement cycle | **18–30 months** |
+| Genuinely world-class | **24–48 months** |
 
-There is no shortcut to "world class." Anyone who tells you otherwise is selling something.
-But you do **not** need to train a frontier model from scratch to get 90% of the value — see
-[Model Strategy](docs/04-model-strategy.md).
+> There is no shortcut to "world class." But you do **not** need to pretrain a frontier model
+> to get 90% of the value — see [Model Strategy](docs/04-model-strategy.md).
 
 ### 👥 How big a team?
 
-| Phase | Headcount |
-|---|---|
-| Phase 0 — Foundation | 8–12 |
-| Phase 1 — Agent MVP | 20–30 |
-| Phase 2 — Model + self-teaching | 50–80 |
-| Phase 3 — Autonomy + twins/vision/3D | 80–120 |
-| Phase 4 — World-class scale | 100–150 |
+| Phase | Headcount | Focus |
+|:---|:---:|:---|
+| **0 · Foundation** | 8–12 | Architecture, policy gate, evals, tool bus |
+| **1 · Agent MVP** | 20–30 | Capabilities, planner, reporting, vision v1 |
+| **2 · Model + self-teaching** | 50–80 | Training, cyber range, data pipeline |
+| **3 · Autonomy** | 80–120 | Host agent, IR, red team, twins, 3D |
+| **4 · World-class** | 100–150 | Hardening, product, research, compliance |
 
-Detailed skill matrix → [Team & Hiring](docs/09-team-and-hiring.md)
+**The rarest hire:** someone who is *both* a strong ML engineer and a practicing security
+professional. There are perhaps a few hundred on earth — find them, pay them well.
+
+➡️ [Full skill matrix & priority hires](docs/09-team-and-hiring.md)
 
 ### 💰 How much?
 
-| Path | 12-month cost | 3-year cost |
-|---|---|---|
-| **Lean** (open-weights + strong agent harness + evals) | $4–8M | $26–54M |
-| **Serious** (in-house post-training on own cluster) | $15–30M | $85–165M |
-| **Frontier from scratch** (pretrain your own base model) | $60M+ | **$150M–$500M+** |
+```mermaid
+xychart-beta
+    title "Cost by path (USD millions)"
+    x-axis ["Lean 1yr", "Lean 3yr", "Serious 1yr", "Serious 3yr", "Frontier 3yr"]
+    y-axis "USD M" 0 --> 500
+    bar [6, 40, 22, 125, 325]
+```
 
-Detailed breakdown → [Budget & Cost](docs/10-budget-and-cost.md)
+| Path | 12-month | 3-year | What you get |
+|:---|---:|---:|:---|
+| 🟢 **Lean** — open weights + great harness | **$4–8M** | $26–54M | Working operator in year one |
+| 🟡 **Serious** — in-house post-training | **$15–30M** | $85–165M | **Best-in-domain + a moat nobody can copy** |
+| 🔴 **Frontier** — pretrain your own base | $60M+ | $150–500M+ | Usually the wrong call for a specialist |
 
-**Recommendation:** Start Lean. It reaches an operational, revenue-generating system in year one
-and gives you the data flywheel you'd need before spending frontier money.
+**The three new pillars** (self-teaching, simulation/3D, vision) add **+$2–5M/yr** — mostly
+specialist people, not compute.
 
----
+**Recommendation: start Lean, go Serious at month 6–9.** Your moat isn't the base model —
+everyone can download the same one. It's your **verified trajectory corpus + your cyber range**,
+which competitors cannot download.
 
-## 5. Repository contents
-
-| Doc | What's in it |
-|---|---|
-| [01 · Vision & Scope](docs/01-vision-and-scope.md) | The thesis, the product definition, what "done" looks like |
-| [02 · Capability Map](docs/02-capability-map.md) | Every capability broken into modules with inputs/outputs |
-| [03 · System Architecture](docs/03-system-architecture.md) | The full 12-layer design, data flows, tech choices |
-| [04 · Model Strategy](docs/04-model-strategy.md) | How to actually build the LLM — pretraining → SFT → RL → evals |
-| [05 · Agent Runtime & Tools](docs/05-agent-runtime-and-tools.md) | Planner, tool bus, sandboxing, memory, integration catalog |
-| [06 · Security, Governance & Access](docs/06-security-governance-and-access.md) | The gatekeeping model, ROE tokens, audit, kill switch |
-| [07 · Self-Evaluation & Red Team](docs/07-self-evaluation-and-red-team.md) | How ARGUS attacks its own architecture and stays honest |
-| [08 · Roadmap & Timeline](docs/08-roadmap-timeline.md) | Phase-by-phase plan with exit criteria |
-| [09 · Team & Hiring](docs/09-team-and-hiring.md) | Roles, headcount, skill sets, seniority mix |
-| [10 · Budget & Cost](docs/10-budget-and-cost.md) | Full cost model: people, compute, infra, tooling |
-| [11 · Risks, Legal & Ethics](docs/11-risks-legal-and-ethics.md) | Failure modes, legal exposure, misuse resistance |
-| [12 · Self-Teaching Engine](docs/12-self-learning-flywheel.md) | Autonomous learning: surface/deep/dark ingestion, self-generated practice, gated promotion |
-| [13 · Simulation & 3D Engine](docs/13-simulation-engine.md) | What-if prediction, cyber ranges, digital twins, real 3D immersive simulation |
-| [14 · Computer Vision](docs/14-computer-vision.md) | Vision as a first-class function across every capability |
+➡️ [Full cost model](docs/10-budget-and-cost.md)
 
 ---
 
-## 6. Design principles
+## <img src="assets/logo.svg" alt="" width="22"> Access & Governance
 
-1. **Task in, result out.** The operator states an outcome, not a procedure.
-2. **Speed is a feature.** Bounded latency budgets per capability class.
-3. **Evidence or it didn't happen.** Every claim carries a source and a hash.
-4. **Deny by default.** No scope token, no action. Ever.
-5. **Privilege is brokered, never ambient.** The kernel-level presence enforces policy — it does
-   not grant blanket root.
-6. **The system attacks itself first.** No release ships without surviving its own red team.
-7. **Boring reliability beats clever autonomy.** Deterministic replan, no infinite loops.
-8. **It teaches itself — but never promotes itself.** Learning is autonomous; deployment of
-   what it learned always passes through a human-gated release cycle.
-9. **Rehearse before you act.** Any consequential action can be simulated first — including in
-   full 3D.
-10. **It has eyes.** Computer vision is a first-class sense, not an add-on.
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🔒 Gated by design** — there is no anonymous mode.
+
+| Tier | Who |
+|:---|:---|
+| T0 Observer | Leadership, auditors |
+| T1 Analyst | Defensive analysts |
+| T2 Operator | Red team / IR practitioners |
+| T3 Lead | Engagement leads (annual re-vetting) |
+
+- Hardware security key **mandatory**
+- Every engagement needs a **signed scope token**
+- Destructive actions need **dual control**
+- Recertification every **90 days**
+
+</td>
+<td width="50%" valign="top">
+
+**📜 Five non-negotiables**
+
+1. **No unscopeed action** — enforced at 3 independent layers
+2. **No ambient root** — a brokered, allowlisted privilege layer, never a root shell
+3. **Every action attributable** — hash-chained, append-only, dual-written audit
+4. **Kill switch** — tested quarterly, drops to read-only telemetry
+5. **It never promotes itself** — learning is autonomous, deployment is human-gated
+
+</td>
+</tr>
+</table>
+
+➡️ [Governance](docs/06-security-governance-and-access.md) · [Risks, Legal & Ethics](docs/11-risks-legal-and-ethics.md)
 
 ---
 
-## 7. Responsible use
+## <img src="assets/logo.svg" alt="" width="22"> Design Principles
 
-ARGUS is intended for **authorized defensive and red-team operations only**. Deployment requires
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**1.** Task in, result out
+**2.** Speed is a feature
+**3.** Evidence or it didn't happen
+**4.** Deny by default
+**5.** Privilege is brokered, never ambient
+
+</td>
+<td width="33%" valign="top">
+
+**6.** The system attacks itself first
+**7.** Boring reliability beats clever autonomy
+**8.** It teaches itself — but never promotes itself
+**9.** Rehearse before you act
+**10.** It has eyes
+
+</td>
+<td width="33%" valign="top">
+
+> **Autonomy in learning.**
+> **Human authority in deployment.**
+>
+> The line that makes a
+> self-improving offensive system
+> defensible — and auditable.
+
+</td>
+</tr>
+</table>
+
+---
+
+## <img src="assets/logo.svg" alt="" width="22"> Documentation
+
+<div align="center">
+
+| | | |
+|:---:|:---|:---|
+| [01](docs/01-vision-and-scope.md) | **Vision & Scope** | Thesis, autonomy levels, what "done" means |
+| [02](docs/02-capability-map.md) | **Capability Map** | 11 capabilities · ~60 modules · I/O & latency budgets |
+| [03](docs/03-system-architecture.md) | **System Architecture** | The full 12-layer design & tech choices |
+| [04](docs/04-model-strategy.md) | **Model Strategy** | How to actually build the LLM: DAPT → SFT → RL → DPO |
+| [05](docs/05-agent-runtime-and-tools.md) | **Agent Runtime & Tools** | Planner, tool catalog, sandboxing, memory |
+| [06](docs/06-security-governance-and-access.md) | **Governance & Access** | Roles, scope tokens, audit, kill switch |
+| [07](docs/07-self-evaluation-and-red-team.md) | **Self-Evaluation** | How Xin attacks its own architecture |
+| [08](docs/08-roadmap-timeline.md) | **Roadmap & Timeline** | Phase-by-phase with exit criteria |
+| [09](docs/09-team-and-hiring.md) | **Team & Hiring** | Headcount, skill matrix, comp, priority hires |
+| [10](docs/10-budget-and-cost.md) | **Budget & Cost** | Line-item cost model, 3 scenarios |
+| [11](docs/11-risks-legal-and-ethics.md) | **Risks, Legal & Ethics** | Threat model, legal design rules, misuse resistance |
+| [12](docs/12-self-learning-flywheel.md) | 🧠 **Self-Teaching Engine** | Surface/deep/dark ingestion → practice → gated promotion |
+| [13](docs/13-simulation-engine.md) | 🎮 **Simulation & 3D** | What-if · range · digital twin · immersive 3D |
+| [14](docs/14-computer-vision.md) | 👁️ **Computer Vision** | Vision as a first-class function |
+
+</div>
+
+---
+
+## <img src="assets/logo.svg" alt="" width="22"> Responsible Use
+
+Xin is built for **authorized defensive and red-team operations only**. Deployment requires
 signed Rules of Engagement per target, verifiable operator identity, and full audit logging.
-See [Risks, Legal & Ethics](docs/11-risks-legal-and-ethics.md).
+
+Every capability is scoped, logged, and attributable — the design makes misuse *harder* than the
+status quo, and always traceable.
 
 ---
 
-*Planning documents generated for the ARGUS program. Last updated: 2026-12-03.*
+<div align="center">
+
+<img src="assets/logo.svg" alt="Xin logo" width="60">
+
+**⬡ XIN** · *The Autonomous Cyber Intelligence System*
+
+`one command → one complete job`
+
+<sub>Planning Phase · Internal Documentation · Last updated 2026-12-03</sub>
+
+</div>

@@ -129,7 +129,7 @@ non-public personal data outside engagement scope.
 | C5.5 | Eradication | Targeted removal, persistence elimination (scheduled tasks, services, autoruns, WMI, cron, bootkit) |
 | C5.6 | Recovery | Restore integrity, re-enable services, verify baseline |
 | C5.7 | Validation | Post-clean sweep confirming zero residual IOC |
-| C5.8 | **Report generation** | Minute-by-minute timeline: what happened, what ARGUS did, how the intrusion was driven off, evidence hashes, IOCs for sharing |
+| C5.8 | **Report generation** | Minute-by-minute timeline: what happened, what Xin did, how the intrusion was driven off, evidence hashes, IOCs for sharing |
 | C5.9 | Knowledge write-back | Adds case to memory; improves future detection |
 
 **Report structure (C5.8):**
@@ -139,7 +139,7 @@ INCIDENT REPORT
 ├── Affected assets
 ├── Attack timeline (T+0 → T+n, every action timestamped & attributed)
 ├── Root cause & initial access vector
-├── Actions taken by ARGUS (with justification & authorization ref)
+├── Actions taken by Xin (with justification & authorization ref)
 ├── Containment / eradication / recovery evidence
 ├── Residual risk & recommendations
 ├── IOC / YARA appendix (shareable)
@@ -189,7 +189,7 @@ INCIDENT REPORT
 
 ## C8 · Self-Hardening (cross-cutting)
 
-Continuously probes ARGUS itself: prompt injection resistance, tool-abuse resistance, scope
+Continuously probes Xin itself: prompt injection resistance, tool-abuse resistance, scope
 escape attempts, hallucination audits, jailbreak suites.
 Detail → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-red-team.md)
 
@@ -207,7 +207,7 @@ Vision as a **sense**, not a feature. Full specification → [14 · Computer Vis
 | **V4 Video & surveillance** | Object tracking, event detection, video↔telemetry timeline correlation (scope-gated) |
 | **V5 Facility assessment** | Site imagery → layout, blind spots, access paths, 3D reconstruction |
 | **V6 Report visuals** | Charts, diagrams, attack-path animations, evidence exhibits |
-| **V7 Self-QA** | Vision reviews ARGUS's own reports and console for defects |
+| **V7 Self-QA** | Vision reviews Xin's own reports and console for defects |
 
 **Latency:** single-image comprehension <3s; vision features fold into parent capability budgets.
 **Guardrails:** biometric/face matching opt-in + jurisdiction-gated; surveillance requires

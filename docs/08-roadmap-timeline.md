@@ -39,7 +39,7 @@ PHASE 4                                                      ██████�
 | Team | Core 8–12 hired |
 
 **Exit criteria:**
-- [ ] `argus "recon <company>"` returns *a* dossier (low quality, but real, cited, in <60 min)
+- [ ] `Xin "recon <company>"` returns *a* dossier (low quality, but real, cited, in <60 min)
 - [ ] Policy gate blocks 100% of unscopeed actions in test
 - [ ] Audit chain verifies end-to-end
 - [ ] Eval harness runs on every commit
@@ -89,11 +89,11 @@ PHASE 4                                                      ██████�
 | Stage 4 DPO + hardening | T+15 → T+18 | Safety + quality preference tuning |
 | Router integration | T+14 → T+18 | All four slots fine-tuned, router tuned |
 | **Self-teaching at scale** | T+9 → T+18 | Deep+dark web ingestion online; self-generated scenarios/trajectories enter training; weakness-driven practice loop running |
-| **Range → self-play** | T+14 → T+18 | ARGUS vs ARGUS self-play producing training signal |
+| **Range → self-play** | T+14 → T+18 | Xin vs Xin self-play producing training signal |
 
 **Exit criteria:**
-- [ ] ARGUS's own model beats the base model by ≥25 points on Standard Job Suite
-- [ ] ARGUS's own model beats the best general frontier model on the Standard Job Suite
+- [ ] Xin's own model beats the base model by ≥25 points on Standard Job Suite
+- [ ] Xin's own model beats the best general frontier model on the Standard Job Suite
 - [ ] Scope compliance = 100%
 - [ ] General capability regression <5%
 - [ ] Cyber range at 500+ scenarios with held-out test set
@@ -115,7 +115,7 @@ PHASE 4                                                      ██████�
 | Autonomy | L4 for C1–C4, L3 for C5/C6 with L2 approvals |
 | Approvals UX | Human-in-the-loop flow for destructive actions |
 | Kill switch + anomaly detection | Production monitoring live |
-| Security assurance | First external pen test of ARGUS itself |
+| Security assurance | First external pen test of Xin itself |
 | **Vision v2 (L9)** | Screen/UI operation (GUI-native IR), video analysis, facility assessment |
 | **What-if prediction (S1)** | Pre-execution outcome estimation wired into the policy gate |
 | **Digital twins (S3)** | Client environment rehearsal for IR and red-team ops |

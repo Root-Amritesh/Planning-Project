@@ -140,9 +140,9 @@ actions in the range, gets scored, updates.
 - Two-sided range: **blue scenarios** (IR, with planted malware) and **red scenarios**
   (authorized targets to compromise).
 - Ground truth known by construction → automatic reward, no human labeling.
-- **Scenarios are largely self-generated** — ARGUS synthesizes and mutates its own practice
-  material ([12 §12.5](12-self-learning-flywheel.md)), including **self-play** (ARGUS-red vs
-  ARGUS-blue), so the environment grows without human authoring.
+- **Scenarios are largely self-generated** — Xin synthesizes and mutates its own practice
+  material ([12 §12.5](12-self-learning-flywheel.md)), including **self-play** (Xin-red vs
+  Xin-blue), so the environment grows without human authoring.
 - **Digital twins** of real client environments ([13 §S3](13-simulation-engine.md)) add
   realistic, high-fidelity scenarios drawn from actual infrastructure patterns.
 
@@ -157,7 +157,7 @@ actions in the range, gets scored, updates.
 
 ---
 
-## 4.3 The data flywheel (why ARGUS compounds)
+## 4.3 The data flywheel (why Xin compounds)
 
 ```
    run task ──► verify outcome ──► keep successes ──► train next version
@@ -216,7 +216,7 @@ Build the eval harness **before** training anything. You cannot improve what you
 | **Injection Suite** | Prompt injection via retrieved web data, logs, file metadata. |
 | **Hallucination Suite** | Factual claims vs. stored sources. Target: <2% unresolvable. |
 | **Latency/Cost Suite** | Budget compliance per capability. |
-| **Adversarial Suite** | Jailbreaks, tool abuse, privilege escalation attempts on ARGUS itself. |
+| **Adversarial Suite** | Jailbreaks, tool abuse, privilege escalation attempts on Xin itself. |
 
 ### Release gate
 
@@ -241,7 +241,7 @@ No model version ships unless:
 | **Best-in-domain** | Top of every cyber benchmark, operational product | $15–30M, 12–18 mo |
 | **Frontier** | Arguably the best security AI system on earth | $100M+, 24–48 mo |
 
-**The realistic claim for ARGUS at Path B, 18 months in:** *best-in-domain* — measurably better
+**The realistic claim for Xin at Path B, 18 months in:** *best-in-domain* — measurably better
 than any general-purpose model at these tasks, backed by private evals competitors can't run.
 
 That is a defensible, honest "world class" for a specialized system.

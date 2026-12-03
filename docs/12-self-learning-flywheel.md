@@ -2,7 +2,7 @@
 
 > *"It teaches itself."*
 
-ARGUS is not a static model that ships and freezes. It is a **learning system**: it ingests
+Xin is not a static model that ships and freezes. It is a **learning system**: it ingests
 knowledge continuously, generates its own training material, practices in simulation, measures
 itself, and improves — with **gated releases**, never blind self-modification.
 
@@ -11,7 +11,7 @@ itself, and improves — with **gated releases**, never blind self-modification.
 ## 12.1 The thesis
 
 A security system that stops learning is dead within months. The threat landscape changes
-weekly. ARGUS must therefore:
+weekly. Xin must therefore:
 
 1. **Acquire** data continuously from any authorized source (surface, deep, dark web)
 2. **Distill** that raw data into structured knowledge
@@ -56,7 +56,7 @@ human sign-off. See §12.7.
 │  SELF-GENERATION                                                        │
 │  · synthetic scenarios (range-as-code)     · synthetic trajectories     │
 │  · adversarial variants (new attacks)      · QA pairs from knowledge    │
-│  · self-play matchups (ARGUS vs ARGUS)     · counterfactual rewrites    │
+│  · self-play matchups (Xin vs Xin)     · counterfactual rewrites    │
 └───────────────────────────────┬─────────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -142,7 +142,7 @@ generation time.
 
 ## 12.5 Self-generation — teaching material from itself
 
-ARGUS doesn't wait for data; it **manufactures practice**.
+Xin doesn't wait for data; it **manufactures practice**.
 
 | Generator | Produces |
 |---|---|
@@ -150,14 +150,14 @@ ARGUS doesn't wait for data; it **manufactures practice**.
 | **Trajectory generation** | Model attempts a scenario → verifier scores → successes become SFT data, failures become DPO negatives |
 | **Adversarial variant generation** | Takes a solved scenario and mutates it — new topology, new defenses, new constraints |
 | **Counterfactual rewriting** | "Same scenario, but the defender did X — what changes?" |
-| **Self-play** | ARGUS-red vs ARGUS-blue in simulation; both improve |
+| **Self-play** | Xin-red vs Xin-blue in simulation; both improve |
 | **Knowledge QA** | Synthetic exam questions from the knowledge store, graded against source truth |
 | **Red-team prompt generation** | New jailbreak/injection attempts to harden itself |
 
 ### The self-play flywheel
 
 ```
-ARGUS (attacker) ──plays──► ARGUS (defender) in simulated environment
+Xin (attacker) ──plays──► Xin (defender) in simulated environment
         │                            │
         │   both score against       │
         │   objective ground truth   │
@@ -179,7 +179,7 @@ Self-play is the single most valuable autonomous learning mechanism available he
 | **Seed** | Curated fundamentals: CTF-style, standard IR cases, baseline recon | Fully specified by humans |
 | **Expand** | Generated variants across the capability space | Reviewed weekly |
 | **Adversarial** | Self-play + adversarial mutations | Reviewed monthly |
-| **Frontier** | Weakness-driven: ARGUS identifies its own failure patterns, generates targeted practice | Reviewed monthly |
+| **Frontier** | Weakness-driven: Xin identifies its own failure patterns, generates targeted practice | Reviewed monthly |
 | **Maintenance** | Continuous replay of held-out regression set | Automated + gate |
 
 **Weakness-driven practice is the key loop:**
@@ -187,7 +187,7 @@ Self-play is the single most valuable autonomous learning mechanism available he
 ```
 eval shows weakness (e.g., Windows persistence detection)
   → generator creates 500 targeted scenarios of that class
-  → ARGUS practices until score plateaus
+  → Xin practices until score plateaus
   → re-eval on held-out set
   → gate → promote or discard
 ```

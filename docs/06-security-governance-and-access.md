@@ -249,7 +249,7 @@ Target posture for enterprise/government sales:
 
 - **SOC 2 Type II** — start audit in year 2
 - **ISO 27001** — ISMS from the start (cheaper to build in than retrofit)
-- **External penetration test** of ARGUS itself — annually, before major releases
+- **External penetration test** of Xin itself — annually, before major releases
 - **Code signing + SBOM** for all shipped binaries
 - **Bug bounty / coordinated disclosure** program
 - **Independent audit of the policy gate** — prove L5 is unreachable

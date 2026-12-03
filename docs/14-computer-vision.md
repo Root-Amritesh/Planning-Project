@@ -1,8 +1,8 @@
 # 14 · Computer Vision (First-Class Function)
 
-> Computer vision is not a feature bolted onto ARGUS — it is one of its senses.
+> Computer vision is not a feature bolted onto Xin — it is one of its senses.
 
-Vision is what lets ARGUS work with the *physical and visual* world: images, video, screens,
+Vision is what lets Xin work with the *physical and visual* world: images, video, screens,
 documents, facilities, diagrams, and imagery-derived intelligence.
 
 ---
@@ -58,7 +58,7 @@ and scope-token-bound. See [06 §6.9](06-security-governance-and-access.md).
 
 ### V3 · Screen & UI Understanding (GUI-native operation)
 
-This is what lets ARGUS **operate systems the way a human does** — critical for IR on machines
+This is what lets Xin **operate systems the way a human does** — critical for IR on machines
 where CLI access isn't available or for legacy/GUI-only tooling.
 
 | Module | Function |
@@ -112,7 +112,7 @@ systems. Never used for general-purpose monitoring of individuals outside author
 | Module | Function |
 |---|---|
 | V7.1 Report visual QA | Check reports: broken diagrams, unreadable evidence, layout failures |
-| V7.2 UI testing of ARGUS itself | Vision agent exercises ARGUS's own console — catching UX regressions |
+| V7.2 UI testing of Xin itself | Vision agent exercises Xin's own console — catching UX regressions |
 | V7.3 Simulation scene validation | Verify generated 3D scenes match scenario definitions |
 
 ---
@@ -155,7 +155,7 @@ Vision's real value is **fusion with the other layers**:
 | Vision + Architecture | Whiteboard sketch → IaC draft → self-attack cycle |
 | Vision + Simulation | Facility imagery → 3D twin → rehearsed physical entry path |
 | Vision + Timeline | CCTV frame + host telemetry → single correlated incident narrative |
-| Vision + Self-teaching | Vision agent reviews ARGUS's own report visuals → quality feedback loop |
+| Vision + Self-teaching | Vision agent reviews Xin's own report visuals → quality feedback loop |
 
 ---
 

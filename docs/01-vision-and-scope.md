@@ -9,14 +9,14 @@ order, fuse the results, and hand back a finished deliverable.
 
 Current "AI for security" products are chatbots. They answer questions. They do not **do the job**.
 
-ARGUS closes that gap.
+Xin closes that gap.
 
-> **One sentence:** ARGUS is an autonomous cyber operator that accepts a plain-language outcome
+> **One sentence:** Xin is an autonomous cyber operator that accepts a plain-language outcome
 > and returns a completed, evidenced, reviewable work product.
 
 ## 1.2 What "autonomous" actually means here
 
-Autonomy is a spectrum. ARGUS operates at **Level 3–4** of the autonomy ladder below for routine
+Autonomy is a spectrum. Xin operates at **Level 3–4** of the autonomy ladder below for routine
 work, and drops to Level 1–2 for high-consequence actions.
 
 | Level | Name | Behavior |
@@ -59,7 +59,7 @@ Full eval design → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-r
 - Image/visual intelligence and metadata forensics
 - Reference architecture authoring with adversarial self-review
 - Threat intelligence and company intelligence reporting
-- Incident response on ARGUS-hosted systems (containment → eradication → recovery → report)
+- Incident response on Xin-hosted systems (containment → eradication → recovery → report)
 - Authorized red-team operations under signed ROE
 - Continuous self-hardening
 - **Autonomous self-teaching** — ingestion from surface/deep/dark web, self-generated practice,
@@ -82,10 +82,10 @@ Full eval design → [07 · Self-Evaluation & Red Team](07-self-evaluation-and-r
 |---|---|---|
 | **P0 · Air-gapped** | Full offline, local model weights, no egress | Classified / high-sensitivity clients |
 | **P1 · Private cloud** | Dedicated VPC, egress through allowlist proxy | Enterprise red team |
-| **P2 · On-prem appliance** | ARGUS host agent + local inference node | IR / DFIR teams |
+| **P2 · On-prem appliance** | Xin host agent + local inference node | IR / DFIR teams |
 | **P3 · Vendor-secured SaaS** | Multi-tenant (post-v1, requires mature governance) | Future |
 
-v1 targets **P0–P2**. This is deliberate: the customers who need ARGUS most handle the most
+v1 targets **P0–P2**. This is deliberate: the customers who need Xin most handle the most
 sensitive data, and self-hosting is a sales requirement, not just a safety one.
 
 ## 1.7 The host agent question (kernel-level presence)
@@ -101,7 +101,7 @@ deep inspection. The design decision is **how that privilege is shaped**:
   service control) through a policy-checked RPC.
 - ❌ **Not** a general-purpose root shell handed to the model.
 
-> **Rationale:** "Full root" is a liability, not a feature. A compromised or confused ARGUS with
+> **Rationale:** "Full root" is a liability, not a feature. A compromised or confused Xin with
 > ambient root is a company-ending breach. A brokered, allowlisted, fully-audited privilege layer
 > gives you the same *operational* capability with a fraction of the risk — and it makes the
 > audit story defensible to any client's security team.
