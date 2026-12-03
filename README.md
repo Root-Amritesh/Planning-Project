@@ -228,20 +228,25 @@ professional. We can't hire that profile — so we cross-train into it.
 **Right now: $0 payroll.** We build the entire project ourselves — the costs below are what a
 *funded company* would spend, kept as reference for the day we commercialise.
 
-**Our actual founding-phase out-of-pocket costs:**
+**Our actual founding-phase budget:**
 
-| Budget tier | Cost | What it covers |
-|:---|---:|:---|
-| 🆓 **Zero-cost** | **$0** | Free GPU tiers (Colab/Kaggle/HF), free cloud, open data, OSS everything |
-| 🟢 **Minimal** | **$50–250/mo** | Burst GPU for training runs, a domain, a few paid APIs |
-| 🟡 **Comfortable** | **$250–1K/mo** | Consistent GPU access, paid data feeds, occasional legal review |
+| What we spend | Cost |
+|:---|---:|
+| **Everything during development** — compute, CI, storage, data, models, tooling | **$0** — free tiers (Colab/Kaggle/HF) + our own machines |
+| **Extra storage, when disks fill up** | **Ad-hoc, as needed** — a drive now and then (~$30–100 each) |
+| **Recurring monthly cost** | **$0 — always** |
+
+**No money exists until we sell the fully completed project.** Until then the *only* thing
+this project ever buys is extra storage when we need it — nothing else, ever.
 
 > The constraint in the founding phase is **time, not money** — we pay with pace, never with
 > quality.
 >
 > **How we actually run it:** our own machines (HP Victus 15 as an always-on Ubuntu server,
 > the founder's Legion 5, every member's laptop) + **GitHub as our control plane / "servers"**
-> + free-tier GPUs and the Amazon Ergo API for deep reasoning — **$0/month by design**.
+> + free-tier GPUs and free-tier model APIs — **$0/month, always**. Paid model APIs (including
+> Ergo) unlock **only after the first sale**. The one thing we ever buy: extra storage, when
+> disks fill up.
 > ➡️ [Full zero-budget infrastructure plan](docs/15-infrastructure-zero-budget.md)
 
 **Reference — what it costs a funded company (post-commercialisation):**

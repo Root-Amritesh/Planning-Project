@@ -13,8 +13,10 @@
    not a GPU; big data and weights live elsewhere (free), compute comes from laptops + free tiers.
 3. **Free ≠ lower quality.** Acceptance criteria ([§9.5](09-team-and-hiring.md)) do not change
    because resources are free. We pay with time, never with standards.
-4. **Zero recurring cost, by design.** Target: **$0/month**, with an optional $0–20/month
-   pocket-budget for API pennies — entirely optional, everything works without it.
+4. **Zero recurring cost, by design.** **$0/month, always.** No paid APIs, no subscriptions,
+   no cloud — free tiers and our own machines only. **The one permitted spend: extra storage,
+   bought ad-hoc when disks fill up** (~$30–100, logged and reimbursed from first revenue).
+   Money only exists after the completed project is sold.
 5. **Revenue buys the physical upgrade** — and pays the 8–10 of us (§15.11).
 
 ---
@@ -123,26 +125,31 @@ know exactly what every capability costs.
 | **Honest caveat** | Its own model card says it **trails the strongest closed models** on some benchmarks — it's not literally "above Claude" everywhere. We judge every model by **our own evals**, not by marketing |
 | **Honest caveat 2** | **Text-only — no vision.** Our vision slot needs a separate open multimodal model |
 | **Hardware reality** | Weights: MXFP4 **626GB** · MXFP8 1.17TB · BF16 2.22TB → **API only for us**, self-hosting is a post-revenue option |
-| Access | Amazon Bedrock: **$1 in / $3 out per million tokens** ($0.03/M cached input) · also HuggingFace/OpenRouter endpoints |
-| Cost per Xin task | A full recon dossier ≈ **$0.30–0.80**; OSINT ≈ $0.10–0.40. Pennies per job |
+| Access (post-sale) | Amazon Bedrock: **$1 in / $3 out per million tokens** ($0.03/M cached input) · also HuggingFace/OpenRouter endpoints — **paid access unlocks only after the first sale** |
+| Cost per Xin task (post-sale) | A full recon dossier ≈ **$0.30–0.80**; OSINT ≈ **$0.10–0.40**. Pennies per job |
+| Cost during founding | **$0** — free-tier APIs + local models serve every slot |
 
 ### How we use it without a budget
 
 ```
                  ┌── FREE local models (Victus/Legion/team) ── fast slot:
                  │    intent, classification, embeddings, triage
-TASK ── router ──┼── FREE API tiers (Groq/Cerebras/Gemini/HF) ── high-volume light work
+TASK ── router ──┼── FREE API tiers (Groq/Cerebras/Gemini/HF/OpenRouter :free)
+                 │    ── deep reasoning, planning, code, long-context (now, $0)
                  │
-                 └── ERGO API ── deep reasoning, planning, code, self-attack,
-                                long-log correlation (1M context), teacher model
+                 └── ERGO PAID API ── deep/code/teacher slots at full quality
+                                      UNLOCKS ONLY AFTER THE FIRST SALE (§15.9 U1)
 ```
 
-1. **Ergo = deep/code/long-context slots via API.** Budget: **$0–20/month out of pocket —
-   optional.** Every task has a token budget; free-tier models serve as fallback if the API
-   budget is exhausted. **The system degrades gracefully — it never stops working.**
-2. **Ergo as the teacher.** We generate training trajectories *from Ergo's outputs* (pennies)
-   and distill them into our own small models trained on free GPUs
-   ([§4.2 Stage 2–3](04-model-strategy.md)). The API spend buys us the data, not the dependency.
+1. **Ergo = deep/code/long-context slots — paid API only AFTER the first sale.** Before
+   revenue: **$0, always** — free-tier model APIs (Groq/Cerebras/Gemini/HF/OpenRouter `:free`)
+   and local models serve every slot. Every task has a token budget; free-tier models are the
+   *default*, not the fallback. **The system degrades gracefully — it never stops working,
+   and it never costs a cent.** Paid Ergo API unlocks with revenue (§15.9 U1).
+2. **Ergo as the teacher (post-sale).** We generate training trajectories *from Ergo's outputs*
+   (pennies) and distill them into our own small models trained on free GPUs
+   ([§4.2 Stage 2–3](04-model-strategy.md)). Until then, free-tier models generate the
+   trajectories — slower and smaller-scale, same pipeline.
 3. **Ergo never enters training data licensing trouble** — its license permits commercial use,
    so products built on distillates are clean.
 4. **Fallback chain (quality insurance):** Ergo → other open-weights APIs → local models.
@@ -150,11 +157,11 @@ TASK ── router ──┼── FREE API tiers (Groq/Cerebras/Gemini/HF) ─�
 
 ### The free fleet (model slots, zero-budget edition)
 
-| Slot | Choice | Run where | Fine-tune where |
+| Slot | Choice (founding phase, $0) | Run where | Fine-tune where |
 |---|---|---|---|
-| **Deep / long-context** | **Amazon Ergo** (API) | Bedrock/HF/OpenRouter | Never locally (626GB) — distill instead |
+| **Deep / long-context** | Free-tier API models now; **Amazon Ergo (paid API) after first sale** | HF/OpenRouter free → Bedrock post-sale | Never locally (626GB) — distill instead |
 | **Fast** | 7–9B open instruct (Qwen/Llama-class, permissive license) | Local Q4 on Victus + free APIs | QLoRA: Kaggle/Colab free GPUs |
-| **Code** | **Ergo API** (primary) + 14B code model local fallback | API + local | Code SFT on free GPUs |
+| **Code** | Best free code model now; **Ergo API + 14B local fallback after first sale** | API + local | Code SFT on free GPUs |
 | **Vision** | Open multimodal 4–14B (Qwen3-VL/InternVL-class) — **because Ergo is text-only** | Local Q4 + HF free inference | Vision SFT on free GPUs |
 
 Base-model bake-off ([§4.2](04-model-strategy.md)) still applies: test candidates on **our**
@@ -168,7 +175,7 @@ Standard Job Suite before committing. Popularity is not a selection criterion.
 |---|---|
 | **Data collection** | Self-teaching ingestion ([§12](12-self-learning-flywheel.md)) on our own bandwidth — free by definition |
 | **DAPT / SFT (3–9B)** | QLoRA on **Kaggle 30 GPU-hrs/week** + Colab; 14B only if free tiers allow, else distill from Ergo |
-| **Trajectory generation** | **Ergo API as teacher** — a few dollars buys tens of thousands of verified examples |
+| **Trajectory generation** | **Free-tier models as teacher now ($0)**; Ergo API as teacher **after first sale** — then a few dollars buys tens of thousands of verified examples |
 | **Eval runs** | Local models on Victus/Legion — evals are cheap, they're just runs |
 | **RL (Stage 3)** | Small-model RL in our cyber range on free GPUs at reduced scale; **full-scale RL waits for revenue** — and that's honest, not a downgrade: the eval gates don't move |
 | **Release** | Same gates as everyone: §4.4 / §9.5. **Free resources never relax a single criterion.** |
@@ -197,7 +204,8 @@ Standard Job Suite before committing. Popularity is not a selection criterion.
 | Phase | Trigger | What we buy | Approx. cost |
 |---|---|---|---|
 | **U0 · Now** | — | Current gear (Victus + Legion + team laptops) | **$0** |
-| **U1 · First revenue** | First contract/sale | **+2TB NVMe & +32GB RAM for Victus** (storage/RAM pain relief), small UPS, backups drives | ~$150–300 |
+| **U0+ · Storage, ad-hoc** | A disk fills up | **Extra storage drives, time to time, only when needed** — the single thing we ever buy before the sale | ~$30–100 each, as needed |
+| **U1 · First revenue** | First contract/sale | **+2TB NVMe & +32GB RAM for Victus** (storage/RAM pain relief), small UPS, backups drives · paid model APIs (Ergo) unlock | ~$150–300 |
 | **U2 · First real revenue** | Recurring customers | **GPU workstation** (used RTX 3090 24GB class + 64GB RAM) → local 14–32B Q4 inference + serious QLoRA | ~$1.5–3K |
 | **U3 · Growing revenue** | Multiple contracts | **Dual-GPU node** (2× 3090/A6000 class) → 70B-class Q4 + real RL loops at scale | ~$6–15K |
 | **U4 · Scale** | Matches [§10 funded reference](10-budget-and-cost.md) | Multi-GPU server, paid compute, office | per §10 |
@@ -222,8 +230,10 @@ On the **first receipts**, allocate (then refine as revenue grows):
 - Member payment terms are **agreed in writing before the first sale** — contribution shares,
   split method, and vesting documented in the repo (a `GOVERNANCE.md`). No handshake deals.
 - Salaries-as-such begin only at sustained revenue, benchmarked to [§9.12](09-team-and-hiring.md).
-- **Nobody pays for anything out of pocket** to make the company run. If it can't be done on
-  free resources, it waits for revenue — it never becomes a personal expense.
+- **Nobody pays for anything out of pocket** to make the company run — with **one exception:
+  storage drives**, bought ad-hoc when disks fill up, **logged in the repo and reimbursed
+  from first revenue**. Everything else (APIs, compute, tooling) is free-tier now and waits
+  for revenue — it never becomes a personal expense.
 
 ---
 
@@ -234,7 +244,7 @@ On the **first receipts**, allocate (then refine as revenue grows):
 | Victus disk failure (512GB, single disk) | Medium | 3-2-1 backups from day one; U1 adds second disk; HF/Zenodo for artifacts |
 | Home power/broadband outage | Medium | Everything restartable from GitHub; small UPS at U1; work continues offline (local models) |
 | Free-tier rate limits / queue times | High | Multi-provider fallback chain; Kaggle weekly quota planned around; local models absorb overflow |
-| Ergo API cost creep or price change | Low | Hard per-task token budgets + cost ledger; fallback to free providers |
+| Ergo paid-API unlock delayed or price change | Low | Founding phase needs it $0 anyway — free-tier models serve every slot; hard per-task token budgets + cost ledger once paid |
 | GitHub outage | Low | Local clones on every machine; Victus mirrors; work is never blocked |
 | LFS/size limits hit by accident | Medium | Pre-commit size hooks (block >50MB files); datasets live on HF, not Git |
 | Single-maintainer bus factor | Medium | §9.3 backup seats; every domain ≥2 people |

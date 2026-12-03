@@ -5,16 +5,16 @@ All figures in USD.
 > **Two budgets, kept strictly separate:**
 >
 > 1. **Founding phase (now)** — the entire project is built by **us, the 8–10 founding
->    members** ([§9](09-team-and-hiring.md)). **$0 payroll.** No salaries, no hiring, no funded
->    headcount. Our real costs are compute, data, infrastructure and tooling — and most of
->    those can be driven to ~$0.
+>    members** ([§9](09-team-and-hiring.md)). **$0 payroll, $0 recurring, ever.** No salaries,
+>    no hiring, no subscriptions, no paid APIs. The only thing we ever buy: **extra storage,
+>    ad-hoc, when disks fill up.** No money arrives until the completed project is sold.
 > 2. **Funded reference (post-commercialisation)** — what this work would cost a company with
 >    a paid team. Retained as planning reference for the day revenue or investment funds
 >    hiring. **Nothing here is a current requirement.**
 
 ---
 
-## 10.1 Founding phase (now) — $0 payroll
+## 10.1 Founding phase (now) — $0, storage only
 
 **The whole project will be completed by us.** Every capability, every layer, every document —
 built by the founding team. People cost is therefore **zero** for the entire development
@@ -28,31 +28,37 @@ programme.
 
 ### What actually costs money
 
-| Category | 🆓 Zero-cost route | 🟢 Minimal | 🟡 Comfortable |
-|---|---|---|---|
-| **Compute** (training/inference) | Free tiers: Colab, Kaggle, HF, academic grants | $50–250/mo burst GPUs for runs | $250–700/mo consistent access |
-| **Infrastructure** (CI, storage, DB) | Free tiers (GitHub, cloud free tiers) | ~$20–80/mo | ~$80–250/mo |
-| **Data & OSINT feeds** | Open sources: CT logs, CVE/NVD, public datasets | +$0–100/mo (a few paid APIs) | +$100–300/mo |
-| **Tooling** | Open-source throughout | $0 | $0–50/mo |
-| **Legal review** | Self-research + templates initially | Sporadic reviews as needed | Review before going live |
-| **People** | **$0 — we are the team** | **$0** | **$0** |
-| **Monthly total** | **$0** | **~$70–430/mo** | **~$430–1.3K/mo** |
-| **Annual total** | **$0** | **~$1–5K/yr** | **~$5–16K/yr** |
+**Recurring spend: $0/month — always.** There are no paid tiers, no subscriptions, and no
+paid APIs in this phase. No money arrives until the **fully completed project is sold**.
 
-### What each tier delivers
+| Category | Founding-phase cost |
+|---|---|
+| **Compute** (training/inference) | **$0** — free tiers (Colab, Kaggle, HF) + our own GPUs |
+| **Infrastructure** (CI, storage, DB) | **$0** — GitHub free tier + the Victus server |
+| **Data & OSINT feeds** | **$0** — open sources: CT logs, CVE/NVD, public datasets |
+| **Tooling** | **$0** — open-source throughout |
+| **Model APIs** | **$0** — free-tier models only; paid API access waits for revenue |
+| **Legal review** | **$0** — self-research + templates initially |
+| **People** | **$0 — we are the team** |
+| **Extra storage** ⭐ *the one exception* | **Ad-hoc as needed** — a drive now and then when disks fill up (~$30–100 each, one-off) |
+| **Recurring total** | **$0/month — always** |
 
-- 🆓 **Zero-cost:** every capability is buildable; training limited to free-tier quotas and
-  smaller models — slower iteration and queue waits, but nothing essential is impossible.
-- 🟢 **Minimal:** comfortable MVP development, periodic fine-tuning runs, real evals.
-- 🟡 **Comfortable:** in-house ("Serious"-style) training runs become practical — the moat
-  starts forming.
+### The one rule: storage only
+
+- **Extra storage is the only thing this project ever buys before first sale.** A disk fills
+  up → we buy a drive. Nothing else — no subscriptions, no paid APIs, no cloud, no
+  "just this one tool".
+- Storage purchases are **logged in the repo** and **reimbursed from first revenue** — no
+  member quietly funds the company.
+- Every capability is buildable at $0. Free tiers are slower (queue waits, quotas, smaller
+  models) — that costs us **time**, never quality ([§9.5](09-team-and-hiring.md)).
 
 ### Rules of the founding budget
 
 1. **No salaries in this phase.** Hiring starts only post-commercialisation ([§9.10](09-team-and-hiring.md)).
-2. **Free before paid.** Every dollar must be justified by time saved or capability unlocked.
-3. **Grants & credits first.** Academic programmes, cloud education/startup credits, open-source
-   credits — exhaust these before paying.
+2. **$0 recurring.** The only permitted spend is storage, ad-hoc, when disks fill up.
+3. **Free before paid — and paid only after the sale.** Academic programmes, student credits,
+   open-source credits: exhaust every free route first; paid capacity unlocks with revenue.
 4. **The constraint is time, not money.** We pay with pace, never with quality ([§9.5](09-team-and-hiring.md)).
 
 ---
@@ -64,7 +70,7 @@ Strategy ≠ budget. The path choice still governs *what we build*:
 | | 🟢 **Lean** | 🟡 **Serious** | 🔴 **Frontier** |
 |---|---|---|---|
 | **Strategy** | Open weights + best-in-class harness + evals | Open weights + in-house post-training (DAPT/SFT/RL) | Pretrain your own base model |
-| **Our founding cost** | **$0–5K/yr** | **$5–16K/yr** (compute-bound) | ❌ impossible unfunded |
+| **Our founding cost** | **$0** (free tiers + own hardware) | **$0** (free tiers + own hardware; compute-bound) | ❌ impossible unfunded |
 | **Funded reference (12-mo)** | $4–8M | $14–30M | $60M+ |
 | **Funded reference (3-yr)** | $26–54M | $58–119M | $150–500M+ |
 | **Future team (post-commercialisation)** | 30–50 | 60–80 | 150–250+ |
@@ -146,7 +152,7 @@ by us on the founding budget (§10.1 🟡); the People rows are post-commerciali
 | **Data acquisition & expert verification** | $300–800K | $1–2.5M | ✅ mostly open sources |
 | **Evaluation infrastructure** | $200–500K | $600K–1.5M | ✅ built by us |
 | **Self-teaching ops** (web ingestion at scale, 3 layers, legal review) | $200–500K | $600K–1.5M | ✅ built by us |
-| **Subtotal — compute & programme** | **$3.2–9.3M** | **$12.2–29.5M** | founding tier: $5–16K/yr |
+| **Subtotal — compute & programme** | **$3.2–9.3M** | **$12.2–29.5M** | founding tier: **$0** (free tiers + own hardware) |
 | **ML research team** (+15–25 specialists) ⚠️ | $5–9M | $16–27M | ❌ post-commercialisation |
 | **Simulation/3D + vision teams** (+6–10 specialists) ⚠️ | $1.5–2.5M | $4.5–7.5M | ❌ post-commercialisation |
 | **Incremental total (funded)** | **$10–22M** | **$32–65M** | |
@@ -213,7 +219,7 @@ compute and scale — never to fund salaries during development.
 
 | Stage | Amount | When | Milestone to raise on |
 |---|---|---|---|
-| **Founding** | $0 payroll · $0–16K/yr direct | **Now** | Build the entire system ourselves |
+| **Founding** | **$0** — no payroll, no recurring spend (storage drives only) | **Now** | Build the entire system ourselves, then sell it |
 | **Grants & credits** (non-dilutive) | $0–100K | Anytime | GPU credits, academic/research programmes |
 | **Pre-seed** | $1–2M | After MVP validation | Architecture + eval harness + first dossier |
 | **Seed** | $4–8M | After design partners | Agent MVP in production use |
@@ -247,7 +253,7 @@ Slower, no dilution, no pressure to grow before the product is ready.
 
 | You spend | You get |
 |---|---|
-| **$0 payroll, $0–16K/yr** | **The entire system — all 12 layers, all capabilities — built by us** |
+| **$0 — no payroll, no recurring spend; storage drives only** | **The entire system — all 12 layers, all capabilities — built by us** |
 | *Funded reference:* $4–8M, 12 months | A working autonomous security operator in production, with vision v1 and self-teaching ingesting daily |
 | *Funded reference:* $14–30M, 18 months | **Best-in-domain model + system, self-teaching at scale, digital twins, with a data moat competitors can't copy** |
 | *Funded reference:* $58–119M, 3 years | Scaled product, certified, market-leading, 3D simulation, multiple platforms |
@@ -257,11 +263,16 @@ Slower, no dilution, no pressure to grow before the product is ready.
 
 ## 10.10 The bottom line
 
-> **Our budget right now: $0 payroll. The whole project is built by us — the 8–10 founding
-> members.**
+> **Our budget right now: $0. No payroll, no subscriptions, no paid APIs — nothing recurring,
+> ever.** The whole project is built by us — the 8–10 founding members.
 >
-> **Real out-of-pocket: $0 to ~$1.3K/month** (free tiers → comfortable), i.e.
-> **$0–16K/year.**
+> **The only money this project ever spends before the sale: extra storage, bought ad-hoc
+> when disks fill up.** Everything else — compute, CI, data, models, tooling — is free tiers
+> and our own hardware.
+>
+> **No money comes in until we sell the fully completed project.** When we sell: physical
+> upgrades for the team, payments to the 8–10 of us, better systems
+> ([§15.9–15.10](15-infrastructure-zero-budget.md)).
 >
 > The millions in this document are **post-commercialisation reference** — what a funded
 > company would spend to buy what we are building ourselves. They do not describe our current
