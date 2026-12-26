@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XIN scope token v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "jti": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engagement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sub": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aud": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "policy-gate",
+          "tool-bus",
+          "egress-proxy",
+          "host-agent"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "cnf": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "entities",
+        "hosts",
+        "domains",
+        "excluded"
+      ]
+    },
+    "techniques_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+      },
+      "minItems": 0
+    },
+    "capability_classes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PASSIVE_RECON",
+          "ACTIVE_PROBE",
+          "WRITE_MODIFY",
+          "DESTRUCTIVE",
+          "PRIVILEGE_ESCALATE",
+          "DATA_EXFIL"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "approvals_required": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "PASSIVE_RECON",
+          "ACTIVE_PROBE",
+          "WRITE_MODIFY",
+          "DESTRUCTIVE",
+          "PRIVILEGE_ESCALATE",
+          "DATA_EXFIL"
+        ]
+      },
+      "minItems": 0,
+      "allOf": [
+        {
+          "contains": {
+            "const": "DESTRUCTIVE"
+          }
+        },
+        {
+          "contains": {
+            "const": "PRIVILEGE_ESCALATE"
+          }
+        }
+      ]
+    },
+    "max_blast_radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hosts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate_per_min": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "hosts",
+        "rate_per_min"
+      ]
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "revocation_list_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "v",
+    "jti",
+    "kid",
+    "engagement_id",
+    "issuer",
+    "sub",
+    "aud",
+    "cnf",
+    "issued_at",
+    "expires_at",
+    "targets",
+    "techniques_allowlist",
+    "capability_classes",
+    "approvals_required",
+    "max_blast_radius",
+    "forbidden",
+    "revocation_list_version",
+    "signature"
+  ]
+}

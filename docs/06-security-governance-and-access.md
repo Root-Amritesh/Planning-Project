@@ -11,7 +11,8 @@ The gatekeeping model. This document defines who gets in, what they can do, and 
 Three non-negotiables:
 
 1. **No anonymous access.** Identity is verified at every session, not just at login.
-2. **No unscoped action.** Capability requires an issued scope token. Always.
+2. **No unscoped action.** Every action, including passive recon, requires an issued scope token
+   ([§6.4](#64-scope-token-rules-of-engagement-lifecycle)). Always.
 3. **No invisible action.** Every decision — allow *and* deny — is logged, hash-chained, and
    reviewable.
 
@@ -19,24 +20,29 @@ Three non-negotiables:
 
 ## 6.2 Roles
 
+This table is the **single source of truth** for roles. Other documents summarise it. Access tiers
+(T0–T3) say how far a person has been vetted; roles say what they may do.
+
 | Role | Can do | Cannot do |
 |---|---|---|
 | **Viewer** | Read reports, dashboards | Run anything |
-| **Analyst** | Passive recon, OSINT, intelligence briefs (L3) | Active probing, write actions |
-| **Operator** | Full C1–C4 within scope (L4) | Destructive actions, privilege escalation |
-| **IR Lead** | C5 incident response, host agent control (L3, approvals on destructive) | Out-of-engagement action |
-| **Red Team Lead** | C6 offensive ops within ROE (L3–L4) | Anything outside signed ROE |
+| **Analyst** | Passive recon, OSINT, intelligence briefs (A4) | Active probing, write actions |
+| **Operator** | Full C1–C4 within scope (A4) | Destructive actions, privilege escalation |
+| **IR Lead** | C5 incident response, host agent control (A3, approvals on destructive) | Out-of-engagement action |
+| **Red Team Lead** | C6 offensive ops within ROE (A3–A4) | Anything outside signed ROE |
 | **Architect** | C3 architecture + self-attack | Offensive capabilities |
-| **Approver** | Signs off on L2-gated actions | — (separation of duties) |
+| **Approver** | Signs off on A2-gated actions | — (separation of duties) |
 | **Admin** | User/scope management, kill switch | Cannot bypass audit; admin actions dual-logged |
 | **Auditor** | Read-only access to full audit trail | Cannot modify anything |
 
 ### Separation of duties
 
-- The person who **issues** a scope token ≠ the person who **approves** destructive actions
-  (for engagements above a threshold).
+- The person who **issues** a scope token ≠ the person who **approves** destructive actions.
 - **No single role can both authorize and execute a destructive action alone.**
-- Admin cannot disable the audit log. This is compiled in.
+- Admin cannot disable the audit log through the product. Host root is outside that guarantee, so
+  tampering is made *detectable* by external anchoring ([§6.5](#65-audit-architecture)).
+- **Dual control applies to every destructive or privilege-escalating action.** There is no size
+  threshold below which one person can both authorize and execute it.
 
 ---
 
@@ -55,6 +61,7 @@ Access is granted through a deliberate process, not a signup form.
 
 3. TECHNICAL SETUP
    ├─► hardware security key (FIDO2) enrolled — mandatory, no TOTP fallback
+   │    (founding lab only, own assets: a platform passkey is accepted until first revenue)
    ├─► device attestation registered
    └─► mTLS client certificate issued (short-lived, rotated)
 
@@ -98,33 +105,65 @@ window,              engagement                               retained
 approvals
 ```
 
+### Who issues, who holds the key
+
+| Component | Does | Must never |
+|---|---|---|
+| **Engagement record** | A Lead records targets, window, techniques and the owner's written authorization | Exist without the authorization attached |
+| **Token issuer** (separate service) | Mints short-lived tokens that are a subset of one engagement record | Accept requests to widen scope |
+| **Orchestrator** | Presents tokens | Hold a signing key or mint tokens |
+| **Verifiers** | Check signature, subject, audience, expiry, revocation | Trust the caller's own claims |
+
+**Passive work is scoped too.** A Lead signs one *passive* engagement record (named entities,
+`PASSIVE_RECON` only, expiry). The issuer then mints passive tokens from it automatically, so
+"recon acme corp" stays one command. No record for that entity means `DENY`.
+
 ### Token contents
+
+The machine-readable contract is [`contracts/scope-token.schema.json`](../contracts/scope-token.schema.json).
 
 ```jsonc
 {
+  "v": 1,
+  "jti": "tok_01HZX3",                  // unique, replay-checked
+  "kid": "issuer-key-1",                // signed with Ed25519, key held by the issuer only
   "engagement_id": "ENG-2026-0417",
   "issuer": "redteam-lead@org",
+  "sub": "analyst@org",                 // the one operator who may use it
+  "aud": ["policy-gate", "tool-bus", "egress-proxy", "host-agent"],
+  "cnf": "sha256-of-operator-client-cert",
   "issued_at": "2026-12-03T10:00:00Z",
-  "expires_at": "2026-12-10T10:00:00Z",
-  "targets": { "hosts": ["203.0.113.0/24"], "domains": ["acme.example"], "excluded": ["10.0.0.0/8"] },
-  "techniques_allowlist": ["T1595", "T1592", "T1190"],   // MITRE IDs
+  "expires_at": "2026-12-03T18:00:00Z",
+  "targets": { "entities": ["Acme Corp"], "hosts": ["203.0.113.0/24"], "domains": ["acme.example"], "excluded": [] },
+  "techniques_allowlist": ["T1595", "T1592"],   // MITRE IDs
   "capability_classes": ["PASSIVE_RECON", "ACTIVE_PROBE"],
   "approvals_required": ["DESTRUCTIVE", "PRIVILEGE_ESCALATE"],
   "max_blast_radius": { "hosts": 20, "rate_per_min": 30 },
   "forbidden": ["availability_impact", "data_exfiltration", "persistence_outside_scope"],
+  "revocation_list_version": 7,
   "signature": "..."
 }
 ```
 
-### Verification is triple-redundant
+### Verification is redundant
 
-| Layer | Why |
+| Point | Why |
 |---|---|
 | **L1 Policy Gate** | Primary enforcement |
-| **L5 Tool Bus** | Re-checks before dispatch — compromised orchestrator can't bypass |
-| **L7 Host Agent** | Re-checks every privileged RPC — compromised tool can't bypass |
+| **L5 Tool Bus** | Re-checks before dispatch, so a compromised orchestrator cannot bypass |
+| **L6 Egress proxy** | Allows only token targets, plus the registered provider hosts of passive connectors (kept by the policy gate); pins resolved IPs against DNS rebinding |
+| **L7 Host Agent** | Re-checks every privileged RPC |
 
-A forged or expired token fails at the lowest layer even if every upper layer is compromised.
+A forged, expired, replayed or wrong-subject token fails at the lowest point even if the layers
+above it are compromised.
+
+### What the allowlists can and cannot enforce
+
+- **Targets** are enforced by the network (egress proxy).
+- **Techniques** are enforced only through **typed tools**: each tool is registered with its MITRE
+  IDs, and the bus refuses a tool whose IDs are not in the token. A sandbox cannot recognise a
+  technique inside an arbitrary shell command, so free-form shell is never given network access to a
+  scoped target without per-command human approval.
 
 ---
 
@@ -150,8 +189,11 @@ AUDIT EVENT
 
 - **Append-only.** No update, no delete. Not even by Admin.
 - **Hash-chained.** Tampering with any event breaks the chain and is detected on next verify.
-- **Dual-written.** Local + remote sink (different trust domain) so compromising the host
-  doesn't erase history.
+- **Dual-written and anchored.** Local log plus a remote append-only sink in a different trust
+  domain. In the founding phase the sink is a second member's machine that receives the chain head
+  at least daily.
+- **No personal data in the chain.** Events hold references and hashes, so evidence can be erased
+  (crypto-shred its key) without breaking verification.
 - **Exportable.** Full chain verification tool for third-party auditors.
 - **Retention:** configurable per deployment; minimum 1 year, recommended 7 years for regulated.
 
@@ -199,6 +241,9 @@ AUDIT EVENT
 | Data in transit | mTLS 1.3 everywhere, no exceptions |
 | Multi-client isolation | Separate namespaces + separate keys; no cross-engagement queries without authorization |
 | Residency | Self-hosted (P0–P2); no client data leaves the deployment boundary |
+| Third-party model APIs | Router **fails closed**: only data classified `public` or `synthetic` may be sent. Client, personal and unclassified data stays on local models |
+| Training use | No client data in training or shared memory without written consent |
+| Deletion | Per-engagement keys; deleting the key erases the engagement's data |
 | Model weights | Encrypted, attested, anti-exfiltration monitoring |
 | Evidence integrity | Content-addressed + hash chain + object lock (WORM) |
 | PII / sensitive findings | Classified handling per engagement; redaction in shareable reports |
@@ -225,6 +270,9 @@ underground where you have no visibility. Controlled, audited, dual-controlled a
 air-gapped environment is the defensible middle path — and it's how serious red teams already
 operate.
 
+**Start gate:** the module is not built until counsel has reviewed it, an air-gapped machine exists
+and the organization has signed off. Its place in the product does not change.
+
 ---
 
 ## 6.10 Data acquisition governance (surface / deep / dark web)
@@ -240,6 +288,7 @@ Self-teaching ([12](12-self-learning-flywheel.md)) ingests from all three web la
 | **PII minimization** | Extract as references/hashes; bulk personal data retained only where engagement requires it |
 | **Anomaly monitoring** | Corpus-shift detection guards against deliberate poisoning |
 | **Promotion gate** | Nothing learned enters production without held-out eval pass + human approval |
+| **Start gate** | Deep/dark-web and credential-dump collection stays **off** until counsel has approved the matrix in writing. Surface sources run first |
 
 ---
 
@@ -252,4 +301,4 @@ Target posture for enterprise/government sales:
 - **External penetration test** of Xin itself — annually, before major releases
 - **Code signing + SBOM** for all shipped binaries
 - **Bug bounty / coordinated disclosure** program
-- **Independent audit of the policy gate** — prove L5 is unreachable
+- **Independent audit of the policy gate** — prove A5 is unreachable

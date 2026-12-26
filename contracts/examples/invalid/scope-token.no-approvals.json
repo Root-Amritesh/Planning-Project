@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "jti": "tok_01",
+  "kid": "issuer-key-1",
+  "engagement_id": "ENG-2026-0001",
+  "issuer": "lead@example.org",
+  "sub": "analyst@example.org",
+  "aud": [
+    "policy-gate",
+    "tool-bus",
+    "egress-proxy"
+  ],
+  "cnf": "sha256:example",
+  "issued_at": "2026-12-26T10:00:00Z",
+  "expires_at": "2026-12-26T10:15:00Z",
+  "targets": {
+    "entities": [
+      "Example Corp"
+    ],
+    "hosts": [],
+    "domains": [
+      "example.com"
+    ],
+    "excluded": []
+  },
+  "techniques_allowlist": [
+    "T1592"
+  ],
+  "capability_classes": [
+    "PASSIVE_RECON"
+  ],
+  "approvals_required": [],
+  "max_blast_radius": {
+    "hosts": 0,
+    "rate_per_min": 30
+  },
+  "forbidden": [
+    "availability_impact"
+  ],
+  "revocation_list_version": 0,
+  "signature": "example"
+}

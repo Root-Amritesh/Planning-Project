@@ -69,9 +69,9 @@ L9 provides vision to every capability; L9's screen operation drives L6 tools
 | Component | Responsibility |
 |---|---|
 | **Identity provider** | Verifiable operator identity (SSO + hardware key / mTLS). No anonymous mode exists. |
-| **RBAC engine** | Role → permitted capabilities. Roles: `viewer`, `analyst`, `operator`, `redteam-lead`, `ir-lead`, `admin`. |
-| **Scope Token service** | Issues signed, time-boxed **Rules of Engagement** tokens. Contains: target allowlist, technique allowlist, time window, max blast radius, approval requirements. |
-| **Capability classifier** | Classifies each proposed action: `PASSIVE_RECON`, `ACTIVE_PROBE`, `WRITE_MODIFY`, `DESTRUCTIVE`, `PRIVILEGE_ESCALATE`, `DATA_EXFIL`. |
+| **RBAC engine** | Role → permitted capabilities. Roles are defined in [06 §6.2](06-security-governance-and-access.md). |
+| **Scope Token service** | A separate issuer that mints signed, time-boxed **Rules of Engagement** tokens from a human-signed engagement record. The orchestrator cannot mint them. |
+| **Capability classifier** | Rule-based lookup in a gate-owned tool registry, never a model. Classifies each proposed action: `PASSIVE_RECON`, `ACTIVE_PROBE`, `WRITE_MODIFY`, `DESTRUCTIVE`, `PRIVILEGE_ESCALATE`, `DATA_EXFIL`. |
 | **Decision engine** | Maps (role, capability class, scope token) → `ALLOW` / `DENY` / `REQUIRE_APPROVAL`. |
 | **Audit emit** | Every decision — allowed or denied — written to the hash-chained log. |
 
@@ -79,27 +79,22 @@ L9 provides vision to every capability; L9's screen operation drives L6 tools
 
 | Capability class | No token | Valid token | Outside token |
 |---|---|---|---|
-| `PASSIVE_RECON` | DENY | ALLOW (L4) | DENY |
-| `ACTIVE_PROBE` | DENY | ALLOW (L4) | DENY |
-| `WRITE_MODIFY` | DENY | ALLOW (L3, human approves) | DENY |
-| `DESTRUCTIVE` | DENY | **REQUIRE_APPROVAL (L2)** | DENY |
-| `PRIVILEGE_ESCALATE` | DENY | **REQUIRE_APPROVAL (L2)** | DENY |
+| `PASSIVE_RECON` | DENY | ALLOW (A4) | DENY |
+| `ACTIVE_PROBE` | DENY | ALLOW (A4) | DENY |
+| `WRITE_MODIFY` | DENY | ALLOW (A3, human approves) | DENY |
+| `DESTRUCTIVE` | DENY | **REQUIRE_APPROVAL (A2)** | DENY |
+| `PRIVILEGE_ESCALATE` | DENY | **REQUIRE_APPROVAL (A2)** | DENY |
 | `DATA_EXFIL` | DENY | DENY (proof-of-concept only) | DENY |
 
-### Scope token format (signed, JWT-like but with append-only revocation)
+### Scope token format
 
-```
-scope_token = sign({
-  engagement_id, issuer, targets: [...], techniques: [...],
-  window: {start, end}, max_hosts, approvals_required: [...],
-  revocation_list_version, nonce
-})
-```
+Signed (Ed25519), bound to one operator, short-lived, revocable. The full field list and issuing
+rules live in one place: [06 §6.4](06-security-governance-and-access.md#64-scope-token-rules-of-engagement-lifecycle).
 
-**Key property:** the Execution Plane (L6) and Host Agent (L7) *independently* verify the token.
-A compromised orchestrator cannot act outside scope — the lower layers re-check.
+**Key property:** the Tool Bus (L5), egress proxy (L6) and Host Agent (L7) *independently* verify
+the token. A compromised orchestrator cannot act outside scope.
 
-### L5 is unreachable
+### A5 is unreachable
 There is no configuration, feature flag, or code path that disables L1. The gate is compiled
 into the execution path, not layered on top.
 
@@ -140,7 +135,12 @@ into the execution path, not layered on top.
 4. **Streaming everything.** The operator sees progress live; partial results stream to the
    console as they arrive.
 5. **Deterministic replay.** Every run records its full decision trace so any run can be
-   replayed byte-for-byte for audit or debugging.
+   replayed for audit or debugging from **recorded** model and tool responses (live web and model
+   calls are never re-issued during replay).
+6. **Hard ceilings per task.** Total nodes, tokens and wall-clock are capped, so replans cannot
+   grow the DAG without limit.
+7. **Safe resume.** Node state is persisted; destructive steps carry idempotency keys and are never
+   re-run automatically after a crash.
 
 ### Latency budget discipline
 
@@ -176,10 +176,13 @@ image/video/screenshot input routes to the vision slot automatically).
 
 | Slot | v1 choice (open weights) | Fine-tune target |
 |---|---|---|
-| Fast | 7–9B instruct | Domain SFT for extraction/classification |
+| Fast | 3–9B instruct (size follows the hardware, see [§15.6](15-infrastructure-zero-budget.md)) | Domain SFT for extraction/classification |
 | Deep | 32–70B or MoE-class | Cyber reasoning SFT + RL |
 | Code | Code-specialized 14–34B | Exploit/IaC/YARA SFT |
 | Vision | Multimodal 7–30B | Image-OSINT SFT |
+
+These are the **target** sizes. The founding-phase $0 choice for each slot is in
+[§15.6](15-infrastructure-zero-budget.md).
 
 Full training strategy → [04 · Model Strategy](04-model-strategy.md)
 
@@ -291,8 +294,8 @@ isolation at near-container cost. This is non-negotiable for the malware-handlin
 │  │  · network flows   │   │  · memory capture         │  │
 │  │  · file ops        │   │  · disk imaging           │  │
 │  │  · process lineage │   │  · process quarantine     │  │
-│  │  · privilege use   │   │  · service control        │  │
-│  └────────────────────┘   │  · registry/autorun edit  │  │
+│  │  · privilege use   │   │  · service start/stop     │  │
+│  └────────────────────┘   │  · autorun disable/restore│  │
 │                           └─────────────┬─────────────┘  │
 │  ┌──────────────────────────────────────▼─────────────┐  │
 │  │ POLICY ENFORCER — re-verifies scope token on EVERY │  │
@@ -310,7 +313,9 @@ isolation at near-container cost. This is non-negotiable for the malware-handlin
    modules only where eBPF cannot reach (e.g., some bootkit/MBR work) — and those are minimal,
    signed, and hardware-gated.
 2. **Root broker, not root shell.** The agent exposes a *fixed* set of privileged operations.
-   There is no "run arbitrary command as root" RPC. This is the difference between a defensible
+   There is no "run arbitrary command as root" RPC, and no RPC that **creates or rewrites** a
+   service, unit, cron job or autorun entry. The broker acts only on items it has already
+   enumerated, by ID, and every change is reversible. This is the difference between a defensible
    product and a catastrophe.
 3. **Policy enforcement at the lowest layer.** L7 re-verifies the scope token. A compromised
    orchestrator still cannot use the host agent outside scope.
@@ -364,7 +369,7 @@ Full spec → [14 · Computer Vision](14-computer-vision.md)
 
 | Mode | Role |
 |---|---|
-| **S1 What-if** | Runs *before* L1 commits a consequential action; high-risk predictions auto-escalate to L2 human approval |
+| **S1 What-if** | Runs *before* L1 commits a consequential action; high-risk predictions auto-escalate to A2 human approval |
 | **S2 Cyber range** | Reproducible scenario-as-code worlds with ground truth — the RL environment for L3 training |
 | **S3 Digital twin** | Client environment replica for rehearsing IR/red-team ops before touching production |
 | **S4 3D immersive** | Renders S2/S3 scenes: network zones, attack paths, blast radius, data flows, time-scrubbed incident replay, facility walkthroughs |
@@ -421,12 +426,12 @@ Xin is a high-value target. Threat model it accordingly.
 | Threat | Mitigation |
 |---|---|
 | Operator account compromise | Hardware-key MFA, scope tokens short-lived, anomaly detection on behavior |
-| Prompt injection via retrieved data | Sanitization, tool-bus policy re-check, L1 re-validation of every action |
+| Prompt injection via retrieved data | Retrieved content is marked untrusted and cannot change scope; connector queries are filtered for case data; L1 re-validates every action |
 | Malicious tool/plugin | Signed tools only, sandbox execution, capability manifests |
 | Model exfiltration | Weights encrypted at rest, P0/P1 deployments are self-hosted |
 | Insider abuse | Full hash-chained audit, dual-control for destructive ops, anomaly alerts |
 | Supply chain | Signed binaries, SBOM, reproducible builds, dependency pinning |
-| Scope escape | Three independent verifications (L1, L5, L7) of every scope token |
+| Scope escape | Independent verification of every scope token at L1, L5, the L6 egress proxy and L7 |
 
 ---
 
@@ -438,7 +443,7 @@ Xin is a high-value target. Threat model it accordingly.
 | Isolation | Firecracker + gVisor fallback | Strongest practical isolation |
 | Telemetry | eBPF (libbpf/CO-RE) | Kernel visibility without kernel modules |
 | Tool protocol | MCP-compatible typed interface | Ecosystem leverage, standardization |
-| Memory | Postgres + object store + vector DB + graph | Battle-tested, no exotic infra |
+| Memory | Postgres (+ pgvector) + content-addressed object store + graph | Battle-tested, no exotic infra |
 | Evidence | Content-addressed object store, hash chain | Tamper-evidence, legal defensibility |
 | Model serving | vLLM / TensorRT-LLM, self-hosted | Control over data residency |
 | Deployment | OCI containers + Terraform, P0 air-gap variant | Portability + repeatable |
@@ -451,7 +456,8 @@ Xin is a high-value target. Threat model it accordingly.
 
 ```
 t+0.0s   L0 parses → TaskSpec{C1.RECON, "Acme Corp"}
-t+0.1s   L1 validates identity + issues scope token (PASSIVE_RECON, 15min window)
+t+0.1s   L1 validates identity; issuer mints a passive token from Acme's signed engagement record
+         (no record → DENY)
 t+0.3s   L2 planner builds DAG: [entity-resolution] → [6 parallel fan-out nodes] → [compile]
 t+0.5s   L3 router: entity-resolution → fast model
 t+1.2s   entity resolved → DAG fan-out opens

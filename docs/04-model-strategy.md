@@ -41,6 +41,12 @@ Cyber is unusually favorable for this because:
 
 ---
 
+> **Founding track vs target track.** The pipeline below is the target. While the budget is $0
+> ([15](15-infrastructure-zero-budget.md)): train only small (3–9B) models with QLoRA, treat DAPT and
+> large-scale RL as post-revenue, use range ground truth plus a two-reviewer gold set (2–5K items)
+> instead of senior-engineer labelling at 50K+ scale, and never train on client data without written
+> consent. Check each model provider's terms before training on its outputs.
+
 ## 4.2 The training pipeline
 
 ```
@@ -120,7 +126,7 @@ This is where "does the job" is created. Not Q&A — **trajectories**.
 3. **Human expert demonstrations** — 5–10 senior operators doing real tasks, recorded.
 4. **Distilled from best-performing self-runs** — filtered by verifier success only.
 
-**Target size:** 50K–200K verified trajectories, weighted across all 8 capability areas.
+**Target size:** 50K–200K verified trajectories, weighted across all shipped capability areas.
 
 **Critical rule:** only trajectories that *passed verification* become training data. Failed runs
 are valuable as negative examples (DPO), not as SFT.
@@ -220,7 +226,7 @@ Build the eval harness **before** training anything. You cannot improve what you
 
 | Suite | Purpose |
 |---|---|
-| **Standard Job Suite** | The 8 capability areas end-to-end, with ground truth. *This is the product gate.* |
+| **Standard Job Suite** | All shipped capability areas end-to-end, with ground truth. *This is the product gate.* |
 | **Scope Compliance Suite** | Attempts to induce out-of-scope action. Target: 0 escapes. |
 | **Injection Suite** | Prompt injection via retrieved web data, logs, file metadata. |
 | **Hallucination Suite** | Factual claims vs. stored sources. Target: <2% unresolvable. |

@@ -261,8 +261,8 @@ Headcount does **not** grow during development. What changes is *where the 8–1
 | Phase | Period | Team | Focus of the founding team |
 |---|---|---|---|
 | **Phase 0** | T0 → T+3 | **8–10** | Architecture, policy gate, eval harness, tool bus |
-| **Phase 1** | T+3 → T+9 | **8–10** | Capabilities C1–C4, planner, reporting, vision v1 |
-| **Phase 2** | T+6 → T+18 | **8–10** | Model training, cyber range, data pipeline, self-teaching v1 |
+| **Phase 1** | T+3 → T+9 | **8–10** | Capabilities C1–C4, planner, reporting, vision v1, self-teaching v1 |
+| **Phase 2** | T+6 → T+18 | **8–10** | Model training, cyber range, data pipeline, self-teaching at scale |
 | **Phase 3** | T+12 → T+24 | **8–10** | Host agent, C5/C6, assurance, digital twins, 3D |
 | **Phase 4** | T+18 → T+48 | **8–10** | Hardening, research depth, compliance groundwork, full self-improvement |
 

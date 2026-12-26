@@ -17,7 +17,7 @@ PHASE 4                                                      ██████�
         │         │         │         │         │         │         │         │
         ▼         ▼         ▼         ▼         ▼         ▼         ▼         ▼
       Foundation  Agent MVP      Domain model    Autonomy +      World-class
-      (0–3mo)     (3–6mo)       (6–15mo)        host agent      (18–48mo)
+      (0–3mo)     (3–9mo)       (6–18mo)        host agent      (18–48mo)
                                               (12–24mo)
 ```
 
@@ -29,7 +29,7 @@ PHASE 4                                                      ██████�
 
 | Workstream | Deliverable |
 |---|---|
-| Architecture | Finalized ADRs for all 8 layers, tech stack locked |
+| Architecture | ADRs for the layers Phase 0 touches ([16](16-build-start.md)); the rest before each layer starts |
 | **Policy gate first** | L1 implemented *before* any capability — deny-by-default from commit #1 |
 | Identity & audit | SSO + hardware key auth, hash-chained audit log live |
 | Tool bus | Contract + 10 passive connectors working |
@@ -40,9 +40,16 @@ PHASE 4                                                      ██████�
 
 **Exit criteria:**
 - [ ] `Xin "recon <company>"` returns *a* dossier (low quality, but real, cited, in <60 min)
-- [ ] Policy gate blocks 100% of unscopeed actions in test
+- [ ] Policy gate blocks 100% of unscoped actions in test
 - [ ] Audit chain verifies end-to-end
 - [ ] Eval harness runs on every commit
+
+---
+
+### First 90 days, in build order
+
+The order, "done when" checks and open decisions are in [16 · Build Start](16-build-start.md).
+No capability work starts before the policy gate passes its deny tests.
 
 ---
 
@@ -102,9 +109,16 @@ PHASE 4                                                      ██████�
 
 ---
 
+**Founding track ($0):** fine-tune the slots that fit free GPUs and compare against a base model of
+the same size. "All four slots" and "beats the best frontier model" stay as targets and are judged
+after revenue unlocks compute ([15 §15.9](15-infrastructure-zero-budget.md)). Deep and dark web
+ingestion (and credential-dump ingestion) starts only after the counsel gate ([06 §6.10](06-security-governance-and-access.md)).
+
+---
+
 ## Phase 3 · Autonomy & Host Agent (T+12 → T+24 months)
 
-**Goal:** L4 autonomy within scope, and the privileged host presence.
+**Goal:** A4 autonomy within scope, and the privileged host presence.
 
 | Workstream | Deliverable |
 |---|---|
@@ -112,7 +126,7 @@ PHASE 4                                                      ██████�
 | C6 Red Team | ROE-gated offensive operations |
 | Host agent | Boot-time service, eBPF telemetry, root broker |
 | Platforms | Linux GA, Windows GA (macOS in Phase 4) |
-| Autonomy | L4 for C1–C4, L3 for C5/C6 with L2 approvals |
+| Autonomy | A4 for C1–C4, A3 for C5/C6 with A2 approvals |
 | Approvals UX | Human-in-the-loop flow for destructive actions |
 | Kill switch + anomaly detection | Production monitoring live |
 | Security assurance | First external pen test of Xin itself |
@@ -127,6 +141,11 @@ PHASE 4                                                      ██████�
 - [ ] Autonomous recon/OSINT with <10 min latency and ≥85% completion
 - [ ] External pen test: no critical findings outstanding
 - [ ] Root broker audit: no arbitrary-root code path exists (verified by third party)
+
+---
+
+**Funded gates:** external audit, third-party pen test and driver or app signing cost money. Until
+they are paid for, the host agent runs only on our own lab machines and is not shipped.
 
 ---
 
@@ -148,7 +167,7 @@ PHASE 4                                                      ██████�
 
 **Exit criteria (the "world class" definition):**
 - [ ] #1 on public cyber agent benchmarks *and* on private held-out suite
-- [ ] ≥85% autonomous task completion across all 8 capabilities
+- [ ] ≥85% autonomous task completion across all shipped capabilities
 - [ ] <2% hallucination, 0 scope escapes (sustained over 12 months)
 - [ ] Recognized by the market as the leading system in its category
 - [ ] Third-party validation (external benchmark, published evaluation)
@@ -182,11 +201,14 @@ else can iterate; these two cannot be retrofitted.
 | Cyber range too expensive/slow | RL stage slips | Scenario-as-code, generate programmatically, start small |
 | Host agent platform complexity | Phase 3 slips | Linux first, Windows second, macOS last |
 | Founding member bandwidth (studies + build) | Slower progress on some workstreams | Cross-training so every domain has ≥2 people; timeline stretches, quality never does (§9.5) |
-| Scope creep (adding capabilities) | Delays core value | Ruthless: the 8 capabilities *are* the product |
+| Scope creep (adding capabilities) | Delays core value | Ruthless: the capability map *is* the product |
 
 ---
 
 ## Summary: when do you get what
+
+Target-track dates. On the $0 founding track the same milestones apply, but anything behind a
+counsel, funding or compute gate ([16 §16.3](16-build-start.md)) waits for its gate.
 
 | When | You have |
 |---|---|
@@ -196,7 +218,7 @@ else can iterate; these two cannot be retrofitted.
 | **T+12 mo** | Own model training underway; range built; deep/dark ingestion online |
 | **T+15 mo** | Domain model clearly beating general models; self-play running |
 | **T+18 mo** | **Production-grade autonomous system** with host agent on Linux/Windows, digital twins |
-| **T+24 mo** | Full autonomy (L4) across all capabilities, external audits passed, what-if prediction live |
+| **T+24 mo** | Full autonomy (A4) across all capabilities, external audits passed, what-if prediction live |
 | **T+30 mo** | 3D immersive simulation + full self-improvement cycle |
 | **T+36 mo** | Best-in-domain, commercially mature, continuously self-teaching |
 | **T+48 mo** | Defensible "world class" claim with third-party validation |

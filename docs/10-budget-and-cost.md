@@ -152,7 +152,7 @@ by us on the founding budget (§10.1 🟡); the People rows are post-commerciali
 | **Data acquisition & expert verification** | $300–800K | $1–2.5M | ✅ mostly open sources |
 | **Evaluation infrastructure** | $200–500K | $600K–1.5M | ✅ built by us |
 | **Self-teaching ops** (web ingestion at scale, 3 layers, legal review) | $200–500K | $600K–1.5M | ✅ built by us |
-| **Subtotal — compute & programme** | **$3.2–9.3M** | **$12.2–29.5M** | founding tier: **$0** (free tiers + own hardware) |
+| **Subtotal — compute & programme** | **$3.2–9.3M** | **$11.7–29.5M** | founding tier: **$0** (free tiers + own hardware) |
 | **ML research team** (+15–25 specialists) ⚠️ | $5–9M | $16–27M | ❌ post-commercialisation |
 | **Simulation/3D + vision teams** (+6–10 specialists) ⚠️ | $1.5–2.5M | $4.5–7.5M | ❌ post-commercialisation |
 | **Incremental total (funded)** | **$10–22M** | **$32–65M** | |

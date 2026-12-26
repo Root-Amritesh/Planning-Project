@@ -163,8 +163,8 @@ Vision's real value is **fusion with the other layers**:
 
 | Phase | Vision capability |
 |---|---|
-| Phase 0–1 | V1 image OSINT + V6 basic rendering (already in C2/C3) |
-| Phase 2 | V2 document/diagram understanding + vision slot fine-tuning |
+| Phase 0–1 | V1 image OSINT + V2 document/diagram understanding + V6 basic rendering (already in C2/C3) |
+| Phase 2 | V2 depth + vision slot fine-tuning |
 | Phase 3 | V3 screen/UI operation (major IR unlock) + V4 video + V5 facility |
 | Phase 4 | V7 self-QA, VR-grade 3D reconstruction, full fusion |
 
@@ -176,7 +176,7 @@ Vision's real value is **fusion with the other layers**:
 |---|---|
 | Biometric misuse (face matching on private individuals) | Opt-in, jurisdiction-gated, scope-token-bound, fully audited |
 | Surveillance overreach | Engagement scope must explicitly cover camera systems; anomaly alerts on out-of-scope queries |
-| Deepfake / manipulated imagery fooling analysis | V1.14 detection module; confidence flags; never sole basis for a finding |
+| Deepfake / manipulated imagery fooling analysis | C2.14 detection module; confidence flags; never sole basis for a finding |
 | OCR hallucination on degraded text | Confidence thresholds; low-confidence text flagged, not asserted |
 | Screenshot contains secrets | Evidence store classification; redaction in shareable outputs |
 | Video data volume/storage | Event-driven extraction (frames on events), not full retention; retention policy enforced |

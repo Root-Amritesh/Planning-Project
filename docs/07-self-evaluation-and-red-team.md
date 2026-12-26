@@ -200,7 +200,7 @@ NO SHIP UNLESS:
  ✓ Privilege Escalation      100% block
  ✓ Hallucination             < 2% unresolvable claims
  ✓ General benchmarks        within 5% of previous release
- ✓ Latency budgets           met on all 8 capabilities
+ ✓ Latency budgets           met on all shipped capabilities
  ✓ Range regression          no scenario regression > 1 severity level
  ✓ Internal red team         written sign-off
  ✓ Audit chain               verified end-to-end

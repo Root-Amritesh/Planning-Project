@@ -9,7 +9,7 @@ consequential things you can build. This document doesn't hedge that — it spec
 build it **defensibly**: legally compliant, resistant to misuse, and auditable under scrutiny.
 
 The design choices throughout this repo (scope tokens, brokered privilege, hash-chained audit,
-denial of L5) exist because the alternative is building something that either:
+denial of A5) exist because the alternative is building something that either:
 - gets you prosecuted, or
 - gets used to hurt people, or
 - both.
@@ -32,8 +32,14 @@ denial of L5) exist because the alternative is building something that either:
 | **CCPA/CPRA** | California | Consumer data rights |
 | **State privacy laws** | US (varies) | Increasingly restrictive on data aggregation |
 | **Industry-specific** (HIPAA, GLBA, PCI DSS) | US | Sector constraints on data handling |
+| **IT Act 2000** (incl. ss. 43, 66) | India | Unauthorized access and related offences |
+| **DPDP Act 2023 + Rules 2025** | India | Personal data; core duties apply from 13 May 2027 |
+| **CERT-In Directions, April 2022** | India | Incident reporting within 6 hours; 180-day log retention |
 
 ### The legal design rules
+
+The India rows are a starting checklist, not legal advice. Until counsel has reviewed them, test
+**only** assets we own or hold written authorization for.
 
 1. **Authorization must be provable, not assumed.**
    - Signed Rules of Engagement, retained, per engagement.
@@ -60,7 +66,8 @@ denial of L5) exist because the alternative is building something that either:
      dual-controlled, air-gapped module policy ([§6.9](06-security-governance-and-access.md)).
 
 **Action item:** engage specialist counsel in **Phase 0**, not after the product ships. Budget
-$100–200K/yr (in [§10.2](10-budget-and-cost.md)).
+$100–200K/yr in the funded plan ([§10.3](10-budget-and-cost.md)). In the $0 phase, ask a
+college legal cell or mentor, and keep third-party targets and dark-web work switched off.
 
 ---
 
@@ -145,7 +152,7 @@ unattributable by default.
 
 ### What we explicitly will not build
 
-- L5 (unbounded autonomous) capability — not present in code
+- A5 (unbounded autonomous) capability — not present in code
 - Anonymous / unauthenticated access mode
 - A general-purpose root shell exposed to the model
 - Cross-engagement data access without explicit authorization

@@ -1,0 +1,16 @@
+{
+  "capability": "C1.RECON",
+  "target": {
+    "entity": "Example Corp"
+  },
+  "scope_token": "tok_01",
+  "depth": "standard",
+  "latency_budget_s": 600,
+  "autonomy_level": 4,
+  "output": {
+    "format": [
+      "md"
+    ],
+    "classification": "internal"
+  }
+}

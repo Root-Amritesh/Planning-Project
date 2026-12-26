@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XIN TaskSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "capability": {
+      "type": "string",
+      "pattern": "^C(1[01]|[1-9])(\\.[A-Z0-9_]+)?$"
+    },
+    "target": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "scope_token": {
+      "type": "string",
+      "minLength": 1
+    },
+    "depth": {
+      "enum": [
+        "quick",
+        "standard",
+        "deep"
+      ]
+    },
+    "latency_budget_s": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "autonomy_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "classification": {
+          "enum": [
+            "public",
+            "synthetic",
+            "internal",
+            "client-confidential",
+            "personal"
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "classification"
+      ]
+    }
+  },
+  "required": [
+    "capability",
+    "target",
+    "scope_token",
+    "autonomy_level",
+    "output"
+  ]
+}

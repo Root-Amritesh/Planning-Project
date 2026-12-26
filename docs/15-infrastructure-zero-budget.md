@@ -17,7 +17,7 @@
    no cloud — free tiers and our own machines only. **The one permitted spend: extra storage,
    bought ad-hoc when disks fill up** (~$30–100, logged and reimbursed from first revenue).
    Money only exists after the completed project is sold.
-5. **Revenue buys the physical upgrade** — and pays the 8–10 of us (§15.11).
+5. **Revenue buys the physical upgrade** — and pays the 8–10 of us (§15.10).
 
 ---
 
@@ -25,7 +25,7 @@
 
 | Asset | Specs | Role |
 |---|---|---|
-| **🖥️ "Xin-Server"** — HP Victus 15 *(extra system, dedicated)* | Ubuntu · Ryzen 5 5600H (6C/12T) · **16GB RAM** · **RTX 3050 (≈4GB VRAM)** · 512GB NVMe | Always-on dev server, CI runner, databases, evidence store, small-model inference, **Linux testbed for the host agent (L7)** |
+| **🖥️ "Xin-Server"** — HP Victus 15 *(extra system, dedicated)* | Ubuntu · Ryzen 5 5600H (6C/12T) · **16GB RAM** · **RTX 3050 (≈4GB VRAM)** · 512GB NVMe | Always-on dev server, databases, evidence store, small-model inference, **Linux testbed for the host agent (L7)** |
 | **💻 Founder machine** — Lenovo Legion 5 | Core Ultra 9 · **RTX 5070 (≈8GB VRAM)** · (RAM per config) | Primary dev station, heavier local inference (7–14B Q4), QLoRA experiments, Windows host-agent dev (VM) |
 | **💻 Team laptops** — every member | "Good laptops" (GPU-class, per member) | Dev stations, local tooling/tests, small-model inference, review |
 | **🐙 GitHub** | Free tier | Source of truth: code, issues, CI, secrets, releases, docs |
@@ -35,7 +35,7 @@
 **Honest limits of our gear (planned for, not denied):**
 - **No local big-model inference.** Even Ergo's smallest checkpoint is **626GB (MXFP4)** — it
   runs via **API only**, never on our machines. Local slots = quantized **3–14B** models.
-- **4–8GB VRAM** = QLoRA on 3–7B models locally; bigger training runs use free cloud GPUs.
+- **4–8GB VRAM** = QLoRA only on ~1–3B models on 4GB; 3–7B on the 8GB Legion; bigger training runs use free cloud GPUs.
 - **512GB disk** = curated datasets only. Raw web dumps are processed, distilled, discarded —
   which is what the self-teaching pipeline ([§12](12-self-learning-flywheel.md)) does anyway.
 
@@ -47,10 +47,10 @@ One Docker Compose stack, ~12GB of the 16GB allocated (zram + swap for headroom)
 
 | Service | Purpose |
 |---|---|
-| **GitHub Actions self-hosted runner** | **Unlimited free CI** — no per-minute charges ever |
+| **CI** | GitHub-hosted runners while the repo is public. A self-hosted runner is added only if the repo is private, inside a disposable VM with no access to the database or evidence store |
 | **PostgreSQL + pgvector** | Case files, knowledge graph, vector memory ([§L4](03-system-architecture.md)) |
-| **MinIO** (S3-compatible) | Evidence store — content-addressed, hash-chained ([§C7](02-capability-map.md)) |
-| **Ollama / llama.cpp** | Local 3–8B Q4 models: intent parsing, classification, embeddings, offline fallback |
+| **Evidence store** | Content-addressed files (SHA-256) + hash chain behind an S3-like interface ([§C7](02-capability-map.md)). Pick a maintained S3 server later; MinIO's community repo is archived |
+| **Ollama / llama.cpp** | Local 1–3B Q4 models (4GB VRAM): intent parsing, classification, embeddings, offline fallback |
 | **Uptime Kuma + Grafana** (optional) | Service health, run metrics |
 | **Restic backups** | Encrypted 3-2-1 backups (§15.5) |
 | **Linux testbed** | eBPF, root broker, sandbox (Firecracker) experiments for L7/L6 — the box we can safely break |
@@ -58,7 +58,7 @@ One Docker Compose stack, ~12GB of the 16GB allocated (zram + swap for headroom)
 **Access:** Tailscale/ZeroTier (free tiers) or self-hosted Headscale — **zero public ports**,
 no exposed SSH. Dynamic home IP doesn't matter behind the mesh VPN.
 
-**Why this box matters:** it's the only *always-on* machine — CI, databases and the evidence
+**Why this box matters:** it's the only *always-on* machine — databases and the evidence
 store must not depend on someone closing their laptop lid.
 
 ---
@@ -70,14 +70,14 @@ trouble:
 
 | Data | Where | Why |
 |---|---|---|
-| Source code, IaC, docs, issues, PRs | **GitHub** (private repos) | Built for it |
-| CI/CD | **GitHub Actions** (self-hosted runner on Victus = unlimited free) | 2,000 free min/mo backup if the box is down |
+| Source code, IaC, docs, issues, PRs | **GitHub** (keep private; check the current setting) | Built for it |
+| CI/CD | **GitHub Actions** | Hosted runners are free for public repos; private repos have a monthly free quota. Never attach a self-hosted runner to a public repo |
 | Secrets/keys | **GitHub Secrets** + SOPS/age encryption in-repo | Never in code |
 | Releases/binaries | **GitHub Releases** (≤2GB each) | Distribution |
 | Training datasets, corpora | **Hugging Face Datasets** (free, large) | GitHub: 100MB/file hard limit, ~1GB/repo warning |
 | Model weights (ours + downloaded) | **Hugging Face Hub** | Free weight hosting; never Git |
 | Large raw files | **Not GitHub.** HF/Zenodo (50GB, DOI) or local only | Git LFS free = 1GB total / 1GB per month — too tight to rely on |
-| Client evidence / sensitive data | **Victus local (MinIO)** + encrypted offsite copy | Never on third-party clouds |
+| Client evidence / sensitive data | **Victus local evidence store** + encrypted offsite copy | Never on third-party clouds |
 | Archives with DOI (public datasets we publish) | **Zenodo** (free, 50GB/record) | Citation-grade permanence |
 
 **Backup rule (3-2-1):** 3 copies · 2 media (NVMe + external) · 1 offsite (encrypted copy on a
@@ -97,7 +97,7 @@ We don't rent compute; we **orchestrate free capacity**:
 
 | Source | What we get | Used for |
 |---|---|---|
-| **Our laptops** (Victus + Legion + team) | Always available, 4–8GB VRAM each | Dev, tests, local 3–14B inference, QLoRA on 3–7B |
+| **Our laptops** (Victus + Legion + team) | Always available, 4–8GB VRAM each | Dev, tests, local 3–14B inference (size per machine), small QLoRA |
 | **Kaggle** | ~30 GPU-hrs/week (T4 class) | Fine-tuning runs, eval batches |
 | **Google Colab** (free tier) | Intermittent T4/L4 | Experiments, notebook training |
 | **HF Inference Providers** | Rate-limited free inference on open models | Lighter inference bursts |
@@ -127,7 +127,7 @@ know exactly what every capability costs.
 | **Hardware reality** | Weights: MXFP4 **626GB** · MXFP8 1.17TB · BF16 2.22TB → **API only for us**, self-hosting is a post-revenue option |
 | Access (post-sale) | Amazon Bedrock: **$1 in / $3 out per million tokens** ($0.03/M cached input) · also HuggingFace/OpenRouter endpoints — **paid access unlocks only after the first sale** |
 | Cost per Xin task (post-sale) | A full recon dossier ≈ **$0.30–0.80**; OSINT ≈ **$0.10–0.40**. Pennies per job |
-| Cost during founding | **$0** — free-tier APIs + local models serve every slot |
+| Cost during founding | **$0** — free-tier APIs (public/synthetic data) + local models serve every slot |
 
 ### How we use it without a budget
 
@@ -150,17 +150,22 @@ TASK ── router ──┼── FREE API tiers (Groq/Cerebras/Gemini/HF/OpenR
    (pennies) and distill them into our own small models trained on free GPUs
    ([§4.2 Stage 2–3](04-model-strategy.md)). Until then, free-tier models generate the
    trajectories — slower and smaller-scale, same pipeline.
-3. **Ergo never enters training data licensing trouble** — its license permits commercial use,
-   so products built on distillates are clean.
+3. **Check the licence before distilling.** It permits commercial use, but its acceptable-use
+   policy restricts some monitoring and system-attack uses. Read it against C2 and C6, and get
+   counsel before relying on Ergo for offensive or OSINT work.
 4. **Fallback chain (quality insurance):** Ergo → other open-weights APIs → local models.
    One provider's outage or price change never blocks us.
+
+**Data rule:** free and paid third-party APIs receive only `public` or `synthetic` data
+([06 §6.8](06-security-governance-and-access.md)). Anything else runs on local models, even if
+quality is lower.
 
 ### The free fleet (model slots, zero-budget edition)
 
 | Slot | Choice (founding phase, $0) | Run where | Fine-tune where |
 |---|---|---|---|
 | **Deep / long-context** | Free-tier API models now; **Amazon Ergo (paid API) after first sale** | HF/OpenRouter free → Bedrock post-sale | Never locally (626GB) — distill instead |
-| **Fast** | 7–9B open instruct (Qwen/Llama-class, permissive license) | Local Q4 on Victus + free APIs | QLoRA: Kaggle/Colab free GPUs |
+| **Fast** | 3B open instruct on Victus, 7–9B on the Legion (permissive license) | Local Q4 + free APIs (public/synthetic data only) | QLoRA: Kaggle/Colab free GPUs |
 | **Code** | Best free code model now; **Ergo API + 14B local fallback after first sale** | API + local | Code SFT on free GPUs |
 | **Vision** | Open multimodal 4–14B (Qwen3-VL/InternVL-class) — **because Ergo is text-only** | Local Q4 + HF free inference | Vision SFT on free GPUs |
 
@@ -174,7 +179,7 @@ Standard Job Suite before committing. Popularity is not a selection criterion.
 | Stage | Zero-budget route |
 |---|---|
 | **Data collection** | Self-teaching ingestion ([§12](12-self-learning-flywheel.md)) on our own bandwidth — free by definition |
-| **DAPT / SFT (3–9B)** | QLoRA on **Kaggle 30 GPU-hrs/week** + Colab; 14B only if free tiers allow, else distill from Ergo |
+| **SFT (3–9B)** | QLoRA on **Kaggle 30 GPU-hrs/week** + Colab. DAPT and 14B+ wait for revenue ([§4.2](04-model-strategy.md)) |
 | **Trajectory generation** | **Free-tier models as teacher now ($0)**; Ergo API as teacher **after first sale** — then a few dollars buys tens of thousands of verified examples |
 | **Eval runs** | Local models on Victus/Legion — evals are cheap, they're just runs |
 | **RL (Stage 3)** | Small-model RL in our cyber range on free GPUs at reduced scale; **full-scale RL waits for revenue** — and that's honest, not a downgrade: the eval gates don't move |
@@ -244,7 +249,7 @@ On the **first receipts**, allocate (then refine as revenue grows):
 | Victus disk failure (512GB, single disk) | Medium | 3-2-1 backups from day one; U1 adds second disk; HF/Zenodo for artifacts |
 | Home power/broadband outage | Medium | Everything restartable from GitHub; small UPS at U1; work continues offline (local models) |
 | Free-tier rate limits / queue times | High | Multi-provider fallback chain; Kaggle weekly quota planned around; local models absorb overflow |
-| Ergo paid-API unlock delayed or price change | Low | Founding phase needs it $0 anyway — free-tier models serve every slot; hard per-task token budgets + cost ledger once paid |
+| Ergo paid-API unlock delayed or price change | Low | Founding phase needs it $0 anyway — free-tier and local models serve every slot; hard per-task token budgets + cost ledger once paid |
 | GitHub outage | Low | Local clones on every machine; Victus mirrors; work is never blocked |
 | LFS/size limits hit by accident | Medium | Pre-commit size hooks (block >50MB files); datasets live on HF, not Git |
 | Single-maintainer bus factor | Medium | §9.3 backup seats; every domain ≥2 people |

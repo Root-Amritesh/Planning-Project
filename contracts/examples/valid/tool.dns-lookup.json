@@ -1,0 +1,11 @@
+{
+  "name": "dns_lookup",
+  "capability_class": "PASSIVE_RECON",
+  "techniques": [
+    "T1590.002"
+  ],
+  "network": "connectors",
+  "reversible": true,
+  "requires_approval": false,
+  "timeout_s": 30
+}

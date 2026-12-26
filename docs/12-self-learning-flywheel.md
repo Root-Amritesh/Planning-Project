@@ -105,6 +105,9 @@ operationally sensitive. Controls:
 | **Jurisdiction review** | Legal counsel reviews the collection matrix per deployment region (GDPR/CCPA implications are real) |
 | **Actor safety** | No collection that would expose vulnerable individuals or ongoing victim data to harm |
 
+**Start gate:** deep/dark-web collectors and credential-dump ingestion stay off until counsel approves
+the collection matrix in writing ([06 §6.10](06-security-governance-and-access.md)).
+
 ### Ingestion hygiene (applies to all three classes)
 
 ```

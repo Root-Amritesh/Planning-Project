@@ -111,9 +111,9 @@ operator knowledge.
 
 | Level | Content | Used for |
 |---|---|---|
-| L1 Logical | Services, ports, dependencies, IAM | Most IR/red team rehearsal |
-| L2 Behavioral | Traffic models, user behavior, timing | Detection tuning, anomaly work |
-| L3 Full | Complete VM/image replicas | Destructive operation validation |
+| F1 Logical | Services, ports, dependencies, IAM | Most IR/red team rehearsal |
+| F2 Behavioral | Traffic models, user behavior, timing | Detection tuning, anomaly work |
+| F3 Full | Complete VM/image replicas | Destructive operation validation |
 
 ---
 

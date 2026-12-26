@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-26T10:00:01Z",
+  "seq": 1,
+  "actor": "analyst@example.org",
+  "role": "analyst",
+  "session_id": "s1",
+  "device": "d1",
+  "engagement_id": "ENG-2026-0001",
+  "capability_class": "PASSIVE_RECON",
+  "tool": "dns_lookup",
+  "args_ref": "blob:1",
+  "decision": "ALLOW",
+  "rationale": "in scope",
+  "result": "success",
+  "evidence_hashes": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "previous_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "event_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

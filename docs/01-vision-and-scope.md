@@ -21,15 +21,17 @@ work, and drops to Level 1–2 for high-consequence actions.
 
 | Level | Name | Behavior |
 |---|---|---|
-| L0 | Manual | Operator drives every step |
-| L1 | Assisted | AI suggests, human executes |
-| L2 | Supervised | AI plans + executes, human approves key steps |
-| L3 | Delegated | AI executes full task, human reviews output **(default for recon/OSINT/reporting)** |
-| L4 | Autonomous | AI executes and self-corrects with no human in loop **(only within pre-authorized scope)** |
-| L5 | Unbounded | Full self-directed action — **never enabled** |
+| A0 | Manual | Operator drives every step |
+| A1 | Assisted | AI suggests, human executes |
+| A2 | Supervised | AI plans + executes, human approves key steps |
+| A3 | Delegated | AI executes full task, human reviews output **(default for recon/OSINT/reporting)** |
+| A4 | Autonomous | AI executes and self-corrects with no human in loop **(only within pre-authorized scope)** |
+| A5 | Unbounded | Full self-directed action — **never enabled** |
 
-**L5 is permanently disabled at the architecture level**, not by policy. The policy gate (L1 in
-the architecture) has no code path that permits unscopeed action.
+Autonomy levels are written **A0–A5** so they never collide with architecture layers L0–L11.
+
+**A5 is permanently disabled at the architecture level**, not by policy. The policy gate (L1 in
+the architecture) has no code path that permits unscoped action.
 
 ## 1.3 Definition of "world class"
 
@@ -106,15 +108,25 @@ deep inspection. The design decision is **how that privilege is shaped**:
 > gives you the same *operational* capability with a fraction of the risk — and it makes the
 > audit story defensible to any client's security team.
 
-## 1.8 Success criteria for the program (12 months)
+## 1.8 Success criteria
+
+Every target is kept. They are staged by what the $0 founding phase can reach
+([08](08-roadmap-timeline.md), [15](15-infrastructure-zero-budget.md)).
+
+### 12 months (founding, $0)
 
 - [ ] One-command recon dossier for a named company, <10 min, cited
 - [ ] One-command OSINT package (person or image), <5 min, cited
 - [ ] Architecture authoring with automated self-attack and patch cycle
-- [ ] Host agent ships on Linux + Windows, boots with system, passes third-party audit
 - [ ] Full audit trail: 100% of actions attributable to operator + scope token
-- [ ] Zero L5-capable code paths (verified by internal red team)
-- [ ] ≥3 paying/operational deployments in the target segment
+- [ ] Zero A5-capable code paths (verified by internal red team)
 - [ ] Self-teaching loop v1 live: ingestion → distill → auto-generated practice → gated eval
 - [ ] Cyber range running with ≥100 scenarios and automated scoring
-- [ ] Computer vision handling image OSINT + document/diagram comprehension in production
+- [ ] Computer vision in production for image OSINT + document/diagram comprehension
+- [ ] Linux host-agent prototype on our own lab machine
+- [ ] 2–3 design partners using it under written authorization
+
+### After first revenue
+
+- [ ] Host agent ships on Linux + Windows, boots with system, passes third-party audit
+- [ ] ≥3 paying/operational deployments in the target segment

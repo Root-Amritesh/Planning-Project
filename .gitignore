@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+*.age
+secrets/
+# data that must never be committed
+evidence/
+engagements/
+datasets/
+*.gguf
+*.safetensors
+# tooling
+__pycache__/
+.venv/
+node_modules/
+.DS_Store

@@ -10,7 +10,7 @@ Every capability broken into concrete modules. Each module has a defined **input
 **Input:** company name (optionally: domain, HQ, industry hint)
 **Output:** Structured recon dossier (JSON + rendered report)
 **Latency budget:** <10 minutes
-**Autonomy:** L4 (within scope)
+**Autonomy:** A4 (within scope)
 
 | # | Module | What it does |
 |---|---|---|
@@ -33,7 +33,7 @@ Every capability broken into concrete modules. Each module has a defined **input
 **Input:** name, username, email, phone, or image file
 **Output:** Identity intelligence package with social graph + confidence scoring
 **Latency budget:** <5 minutes
-**Autonomy:** L4
+**Autonomy:** A4
 
 ### C2-A · Textual / identity path
 
@@ -71,7 +71,7 @@ non-public personal data outside engagement scope.
 **Input:** requirements (plain language), constraints, compliance targets
 **Output:** Reference architecture + self-attack findings + hardened revision
 **Latency budget:** <15 min draft, <30 min full self-attack cycle
-**Autonomy:** L3 (draft), L4 (self-review)
+**Autonomy:** A3 (draft), A4 (self-review)
 
 | # | Module | What it does |
 |---|---|---|
@@ -100,7 +100,7 @@ non-public personal data outside engagement scope.
 **Input:** entity reference
 **Output:** Synthesized intelligence brief with citations and confidence
 **Latency budget:** <5 min (bounded), <20 min (exhaustive)
-**Autonomy:** L3–L4
+**Autonomy:** A3–A4
 
 | # | Module | What it does |
 |---|---|---|
@@ -118,7 +118,7 @@ non-public personal data outside engagement scope.
 **Input:** host reference + scope token (authorization to operate)
 **Output:** Cleaned system + full incident report / forensic timeline
 **Latency budget:** 30 min – 4 hrs (case dependent)
-**Autonomy:** L3 (execution), **L2 (destructive actions require approval)**
+**Autonomy:** A3 (execution), **A2 (destructive actions require approval)**
 
 | # | Module | What it does |
 |---|---|---|
@@ -153,7 +153,7 @@ INCIDENT REPORT
 **Input:** target + **signed Rules of Engagement token**
 **Output:** Attack path narrative, findings, evidence, defensive recommendations
 **Latency budget:** engagement-scoped
-**Autonomy:** L3–L4 (strictly within ROE)
+**Autonomy:** A3–A4 (strictly within ROE)
 
 | # | Module | What it does |
 |---|---|---|
@@ -169,7 +169,7 @@ INCIDENT REPORT
 **Hard limits (architectural, not advisory):**
 - No technique outside the ROE technique allowlist executes — the sandbox rejects it.
 - No target outside the ROE scope resolves — the egress proxy blocks it.
-- Destructive/availability-impacting actions require **L2 human approval**.
+- Destructive/availability-impacting actions require **A2 human approval**.
 - A kill switch terminates all live engagements instantly.
 
 ---

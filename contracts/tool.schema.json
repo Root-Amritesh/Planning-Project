@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XIN gate-owned tool registry entry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "capability_class": {
+      "enum": [
+        "PASSIVE_RECON",
+        "ACTIVE_PROBE",
+        "WRITE_MODIFY",
+        "DESTRUCTIVE",
+        "PRIVILEGE_ESCALATE",
+        "DATA_EXFIL"
+      ]
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"
+      },
+      "minItems": 0
+    },
+    "network": {
+      "enum": [
+        "none",
+        "connectors",
+        "in_scope_targets",
+        "per_command_approval"
+      ]
+    },
+    "reversible": {
+      "type": "boolean"
+    },
+    "requires_approval": {
+      "type": "boolean"
+    },
+    "timeout_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    }
+  },
+  "required": [
+    "name",
+    "capability_class",
+    "techniques",
+    "network",
+    "reversible",
+    "requires_approval",
+    "timeout_s"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capability_class": {
+            "enum": [
+              "DESTRUCTIVE",
+              "PRIVILEGE_ESCALATE",
+              "WRITE_MODIFY"
+            ]
+          }
+        },
+        "required": [
+          "capability_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requires_approval": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "network": {
+            "const": "per_command_approval"
+          }
+        },
+        "required": [
+          "network"
+        ]
+      },
+      "then": {
+        "properties": {
+          "requires_approval": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

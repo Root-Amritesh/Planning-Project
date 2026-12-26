@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XIN audit event",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1
+    },
+    "engagement_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_token_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "capability_class": {
+      "enum": [
+        "PASSIVE_RECON",
+        "ACTIVE_PROBE",
+        "WRITE_MODIFY",
+        "DESTRUCTIVE",
+        "PRIVILEGE_ESCALATE",
+        "DATA_EXFIL",
+        "UNREGISTERED"
+      ]
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "args_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "REQUIRE_APPROVAL"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "enum": [
+        "success",
+        "failure",
+        "not_run"
+      ]
+    },
+    "evidence_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "minItems": 0
+    },
+    "previous_event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "approver": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "timestamp",
+    "seq",
+    "actor",
+    "role",
+    "session_id",
+    "device",
+    "capability_class",
+    "tool",
+    "args_ref",
+    "decision",
+    "rationale",
+    "result",
+    "evidence_hashes",
+    "previous_event_hash",
+    "event_hash"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ALLOW"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "required": [
+          "engagement_id",
+          "scope_token_hash"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "ALLOW"
+          },
+          "capability_class": {
+            "enum": [
+              "DESTRUCTIVE",
+              "PRIVILEGE_ESCALATE",
+              "WRITE_MODIFY"
+            ]
+          }
+        },
+        "required": [
+          "decision",
+          "capability_class"
+        ]
+      },
+      "then": {
+        "required": [
+          "approver",
+          "approval_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "capability_class": {
+            "const": "UNREGISTERED"
+          }
+        },
+        "required": [
+          "capability_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "const": "DENY"
+          }
+        }
+      }
+    }
+  ]
+}

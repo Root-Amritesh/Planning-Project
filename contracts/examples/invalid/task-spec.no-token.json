@@ -1,0 +1,15 @@
+{
+  "capability": "C1.RECON",
+  "target": {
+    "entity": "Example Corp"
+  },
+  "depth": "standard",
+  "latency_budget_s": 600,
+  "autonomy_level": 4,
+  "output": {
+    "format": [
+      "md"
+    ],
+    "classification": "internal"
+  }
+}

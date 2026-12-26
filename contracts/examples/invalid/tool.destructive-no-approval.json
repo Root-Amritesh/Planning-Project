@@ -1,0 +1,11 @@
+{
+  "name": "wipe",
+  "capability_class": "DESTRUCTIVE",
+  "techniques": [
+    "T1590.002"
+  ],
+  "network": "connectors",
+  "reversible": true,
+  "requires_approval": false,
+  "timeout_s": 30
+}

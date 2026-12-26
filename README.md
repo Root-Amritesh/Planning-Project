@@ -10,11 +10,11 @@
 
 **Not a chatbot. Not a copilot. An operator.**
 
-[![Status](https://img.shields.io/badge/status-planning-22D3EE?style=for-the-badge&logo=terminal&logoColor=black)](#what-xin-is)
-[![Layers](https://img.shields.io/badge/architecture-12--layer-8B5CF6?style=for-the-badge)](#architecture)
-[![Docs](https://img.shields.io/badge/docs-15%20files-0EA5E9?style=for-the-badge)](#documentation)
-[![SelfTeaching](https://img.shields.io/badge/self--teaching-yes-10B981?style=for-the-badge&logo=openai&logoColor=black)](#the-four-pillars)
-[![Gate](https://img.shields.io/badge/access-gated%20%26%20scoped-F59E0B?style=for-the-badge&logo=lock&logoColor=black)](#access--governance)
+[![Status](https://img.shields.io/badge/status-planning-22D3EE?style=for-the-badge&logo=terminal&logoColor=black)](#-what-xin-is)
+[![Layers](https://img.shields.io/badge/architecture-12--layer-8B5CF6?style=for-the-badge)](#-architecture)
+[![Docs](https://img.shields.io/badge/docs-16%20files-0EA5E9?style=for-the-badge)](#-documentation)
+[![SelfTeaching](https://img.shields.io/badge/self--teaching-yes-10B981?style=for-the-badge&logo=openai&logoColor=black)](#-the-four-pillars)
+[![Gate](https://img.shields.io/badge/access-gated%20%26%20scoped-F59E0B?style=for-the-badge&logo=lock&logoColor=black)](#-access--governance)
 
 <img src="assets/banner.svg" alt="Xin banner" width="100%">
 
@@ -32,7 +32,8 @@ executes, verifies, and returns a finished, evidenced deliverable.
 > *"This machine is infected, take it"* → contained, cleaned, and a complete incident report.
 > *"Attack this system — you have authorization"* → an engagement-scoped red-team operation.
 
-**Every action is scoped, logged, and attributable. Nothing runs without a signed authorization.**
+**Every action is scoped, logged, and attributable. Nothing runs without a signed authorization** —
+passive recon included.
 
 ### The one-liner
 
@@ -132,7 +133,7 @@ It has eyes.
 ```mermaid
 flowchart TB
     OP["<b>L0 · OPERATOR</b><br/>Voice · CLI · Console — plain-language tasking"]
-    GATE["<b>L1 · POLICY GATE</b> ⛔<br/>RBAC · signed ROE tokens · deny-by-default<br/><i>the Constitution — L5 unbounded mode does not exist</i>"]
+    GATE["<b>L1 · POLICY GATE</b> ⛔<br/>RBAC · signed ROE tokens · deny-by-default<br/><i>the Constitution — A5 unbounded mode does not exist</i>"]
     ORCH["<b>L2 · ORCHESTRATION</b><br/>intent → task DAG → executor → verify → replan"]
     MODEL["<b>L3 · MODEL LAYER</b><br/>router: fast · deep · code · vision · long-context"]
     MEM["<b>L4 · MEMORY</b><br/>case files · evidence store · hash-chained"]
@@ -157,7 +158,7 @@ flowchart TB
     class VIS,SIM,LEARN newPillar
 ```
 
-> **Three independent verifications** of every scope token (L1 → L5 → L7). A compromised
+> **Four independent verifications** of every scope token (L1 → L5 → egress proxy → L7). A compromised
 > orchestrator *still* can't act outside authorization.
 
 Full detail → [System Architecture](docs/03-system-architecture.md)
@@ -185,12 +186,12 @@ gantt
     Autonomous ops + host agent             :a6, 2028-01-01, 12M
     3D immersive + full self-improvement    :a7, 2028-07-01, 12M
     section World class
-    Best-in-class + third-party validation  :a8, 2029-01-01, 18M
+    Best-in-class + third-party validation  :a8, 2029-01-01, 24M
 ```
 
 | Milestone | When |
 |:---|:---|
-| Working agent MVP (supervised) | **3–6 months** |
+| Working agent MVP (supervised) | **6–9 months** |
 | Self-teaching loop v1 | **6–12 months** |
 | Cyber range at scale + RL-trained model | **9–15 months** |
 | Digital twins + CV across all capabilities | **12–18 months** |
@@ -300,7 +301,7 @@ download.
 
 **📜 Five non-negotiables**
 
-1. **No unscopeed action** — enforced at 3 independent layers
+1. **No unscoped action** — verified at independent points (gate, tool bus, egress, host agent)
 2. **No ambient root** — a brokered, allowlisted privilege layer, never a root shell
 3. **Every action attributable** — hash-chained, append-only, dual-written audit
 4. **Kill switch** — tested quarterly, drops to read-only telemetry
@@ -372,6 +373,8 @@ download.
 | [13](docs/13-simulation-engine.md) | 🎮 **Simulation & 3D** | What-if · range · digital twin · immersive 3D |
 | [14](docs/14-computer-vision.md) | 👁️ **Computer Vision** | Vision as a first-class function |
 | [15](docs/15-infrastructure-zero-budget.md) | 🖥️ **Zero-Budget Infrastructure** | Our own systems + GitHub as servers + free-tier compute |
+| [16](docs/16-build-start.md) | 🚀 **Build Start** | Decisions, first 90 days, open questions |
+| [contracts](contracts/) | **Contracts** | Machine-checked schemas for task, token, tool, audit |
 
 </div>
 
@@ -395,6 +398,6 @@ status quo, and always traceable.
 
 `one command → one complete job`
 
-<sub>Planning Phase · Internal Documentation · Last updated 2026-12-03</sub>
+<sub>Planning Phase · Internal Documentation · Last updated 2026-12-26</sub>
 
 </div>

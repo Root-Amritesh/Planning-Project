@@ -26,7 +26,14 @@ def run(task_spec):
 
     while not plan.complete():
         node = plan.next_runnable()              # parallel-ready nodes
-        scope_gate.validate(node, task_spec.scope_token)   # L1
+        decision = scope_gate.decide(node, task_spec.scope_token)   # L1, deny by default
+        if decision == "REQUIRE_APPROVAL":
+            decision = approvals.request(node)             # a different human
+        if decision != "ALLOW":
+            plan.block(node, decision)
+            trace.record(node, None, decision)
+            continue
+
         result = executor.run(node, parallel=True)         # L5 tool bus → L6 sandbox
         verified = verifier.check(node.assertion, result)
 
@@ -45,6 +52,9 @@ def run(task_spec):
 
 **Key:** `verifier.check` is the difference between an agent and a liar. Every node declares what
 "success" means *before* it runs.
+
+Assertions come from the capability template as deterministic checks (schema, evidence hash
+present, expected field). A model-written assertion alone never counts as verification.
 
 ---
 
@@ -66,7 +76,10 @@ is only for genuinely novel requests.
 
 ## 5.4 Tool catalog (v1)
 
-### Passive intelligence (no scope token beyond identity required, but still audited)
+### Passive intelligence (requires a passive scope token, see [§6.4](06-security-governance-and-access.md); audited)
+
+Connectors call third-party services, so they have their own egress rules: queries may contain the
+scoped entity, never case data or secrets.
 
 | Tool | Function |
 |---|---|
@@ -111,8 +124,8 @@ is only for genuinely novel requests.
 
 | Tool | Function |
 |---|---|
-| `run_shell` | Shell in micro-VM, egress allowlisted |
-| `run_code` | Python/JS execution, isolated |
+| `run_shell` | Shell in micro-VM. **No network by default**; reaching a scoped target needs per-command human approval |
+| `run_code` | Python/JS execution, isolated, same network rule as `run_shell` |
 | `browse` | Headless browser with interception |
 | `render_arch` | Architecture diagram generation |
 | `render_report` | Report → MD/HTML/PDF/DOCX |
@@ -124,8 +137,8 @@ is only for genuinely novel requests.
 | `capture_memory` | Full RAM dump |
 | `capture_disk` | Forensic disk image |
 | `quarantine_process` | Isolate a running process |
-| `control_service` | Start/stop/disable service |
-| `edit_autorun` | Modify persistence points (registry/run keys, cron, systemd) |
+| `control_service` | Start, stop, disable or restore an **enumerated** service (no create or edit) |
+| `edit_autorun` | Disable, quarantine or restore an **enumerated** persistence entry (registry/run keys, cron, systemd). Restore only returns it to a recorded known-good value; no free-form create or rewrite |
 | `read_telemetry` | eBPF event stream query |
 
 > Note: **no `arbitrary_root_command` exists.** By design.
@@ -155,8 +168,9 @@ is only for genuinely novel requests.
 }
 ```
 
-**Every tool declares its own capability class.** The bus and L1 both use it. A tool that lies
-about its class is caught at code review + at runtime via behavior monitoring.
+**The policy gate owns the capability-class registry.** A tool may propose its class; the class is
+set at review and stored by the gate, together with the tool's MITRE technique IDs. An
+unregistered tool is denied. The contract is [`contracts/tool.schema.json`](../contracts/tool.schema.json).
 
 ---
 
@@ -167,7 +181,7 @@ about its class is caught at code review + at runtime via behavior monitoring.
 | Case state | PostgreSQL | Structured, transactional, per-engagement schema isolation |
 | Evidence | S3-compatible object store, content-addressed | SHA-256 keys, immutable (object lock) |
 | Semantic | pgvector or Qdrant | Entity index, lessons learned |
-| Graph | Neo4j or pgRouting | Relationship/social-graph queries |
+| Graph | Postgres tables first; Neo4j or Apache AGE if needed (licence review) | Relationship/social-graph queries |
 | Audit | Append-only Postgres table + hash chain | Queryable, exportable, tamper-evident |
 
 **Isolation rule:** engagements are separate schemas/namespaces. Cross-engagement queries
